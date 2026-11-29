@@ -1,0 +1,132 @@
+[🇺🇸 English](README.md) | [🇧🇷 Português (BR)](README.pt-BR.md)
+
+# SteelPact GunsPack (`v0.1-alpha`) & Steel Pact Tacz/SBW Tweaks (`v1.0.0`)
+
+Unified **Timeless and Classics Zero (TaCZ 1.1.8)** weapon pack and companion Forge 1.20.1 mod for the **Steel Pact** modpack.  
+16 weapon packs curated, deduplicated, balanced, and merged into a single ZIP (`SteelPact-GunsPack-0.1-Alpha.zip`) alongside **`steelpact-tacz-sbw-tweaks-1.0.0.jar`**, which resolves network packet limits, creative-tab issues, 3D GUI icon rendering, and adds in-game HUD toggles for both TaCZ and Superb Warfare.
+
+---
+
+## 📦 Pack Overview & Verified Statistics
+
+| Metric | Value |
+| :--- | :--- |
+| **Target Minecraft / Loader** | Minecraft `1.20.1` — Forge `47.x` |
+| **Target TaCZ Version** | `tacz-1.20.1-1.1.8-hotfix2` |
+| **Gunpack Namespace** | `steelpact` (`gunpack.meta.json`) |
+| **Total Weapons** | **665** |
+| **Ammo Types** | **278** |
+| **Attachments** | **367** |
+| **Sound Files (`.ogg`)** | **7,930** |
+| **Archive Entries** | **20,887** |
+| **Archive Size** | **438.81 MB** (`460,128,169` bytes) |
+
+### Weapons by Category
+
+| Category | Count |
+| :--- | :---: |
+| **Rifle** (`rifle`) | 227 |
+| **Pistol** (`pistol`) | 119 |
+| **SMG** (`smg`) | 89 |
+| **Sniper** (`sniper`) | 76 |
+| **Shotgun** (`shotgun`) | 62 |
+| **Machine Gun** (`mg`) | 60 |
+| **Launcher / RPG** (`rpg`) | 20 |
+| **DMR** (`dmr`) | 12 |
+| **Total** | **665** |
+
+### Weapons by Namespace (16 Merged Source Packs)
+
+| Namespace | Weapons | Source Pack |
+| :--- | :---: | :--- |
+| `maxstuff` | 93 | Maxstuff Legacy (`maxstuff-legacy-1.8.3_hotfix.jar`) |
+| `newpack` | 79 | Alex Kim Pack |
+| `suffuse` | 64 | Suffuse Gunpack |
+| `cib` | 55 | CIBR |
+| `wyyc1991` | 53 | Cold War from 1947–1991 |
+| `eft` | 51 | TaCZ from Tarkov v1.6 *(includes encrypted `recursion/taczpack.dat`)* |
+| `ww` | 47 | Enlisted / World War Pack |
+| `hamster` | 47 | Hamster / Tactical Pack |
+| `daffas_arsenal` | 43 | Daffa's Arsenal (`daffas_arsenal-3.8.0.2.jar`) |
+| `qkl` | 27 | ChocolateMan / QKL Pack |
+| `arpi` | 22 | ARPI / SXGun Pack |
+| `tacz` | 19 | TaCZ Default Gunpack *(curated base weapons)* |
+| `rainforest` | 17 | Cipacing / Rainforest Pack |
+| `rebel` | 14 | Rebel (`Rebel v1.0.8a.zip`) |
+| `antiques` | 14 | Relics & Antiques |
+| `kpp` | 8 | Gunpowder Revolution / KPP |
+| `rfp` | 8 | RFP / Rabasya (`RFP-v1.1.2-release.zip`) |
+| `rcp` | 3 | Cold War / RCP Launchers |
+| `bhp` | 1 | Browning Hi-Power (`bhp`) |
+
+---
+
+## 🛠️ Curation, Fixes & Balance Changes
+
+- **Deduplication & Cleanup:** Removed **163** duplicate, anime, meme, and cursed weapons across overlapping packs, and pruned **929** unused non-sound assets while keeping all **7,930** `.ogg` sound files intact.
+- **Tarkov v1.6 Encrypted Assets:** Preserved `recursion/taczpack.dat` at the root of the unified ZIP so all `eft:*` models and textures load without missing-texture (purple/black) errors.
+- **Accuracy-Only Rebalance:** Applied an accuracy-only rebalance pass across the 8 newly integrated packs so recoil/dispersion stays consistent with the core packs.
+- **Specific Item & Audio Fixes:**
+  - `eft:akmn` renamed to **`AKM (AKMN)`**.
+  - `cib:qlu11` renamed to **`QLU-131 (35mm)`**.
+  - `maxstuff:nailgun` base damage tuned to **`3`**.
+  - Cold War **AT4** and **M72** shoot sounds remapped to `rcp:rpg26/shoot`.
+
+---
+
+## ⚙️ Companion Mod: `Steel Pact Tacz/SBW Tweaks` (`v1.0.0`)
+
+Included in this repository ([`steelpact-tacz-sbw-tweaks/`](steelpact-tacz-sbw-tweaks)) and distributed alongside the gunpack as `steelpact-tacz-sbw-tweaks-1.0.0.jar`.
+
+### Features
+1. **In-Game HUD Toggles (`F8` or Mods → Config → `steelpact_tweaks-client.toml`):**
+   - **TaCZ:** Hide Crosshair, Hide Hitmarker, Hide Killfeed / Kill Amount.
+   - **Superb Warfare:** Hide Crosshair, Hide Hitmarker, Hide Killfeed (`KillMessage`).
+2. **Large Gunpack Network Limit Fix (`ClientboundCustomPayloadPacketMixin`, `CompressionDecoderMixin`):**
+   - Expands custom payload packet limit from `1 MB` (`1,048,576`) to **`32 MB`** (`33,554,432`) and compression decoder limit from `8 MB` (`8,388,608`) to **`64 MB`** (`67,108,864`).
+   - Prevents `Invalid player data` / `Payload may not be larger than 1048576 bytes` disconnects when joining worlds with 665+ TaCZ weapons.
+3. **TaCZ Creative Tab Fixes (`GunItemBuilderMixin` & `onBuildCreativeTabContents`):**
+   - Remaps removed base TaCZ creative tab icons (`tacz:m249` → `rfp:m249_t`, `tacz:hk_mp5a5` → `eft:mp5`, `tacz:ak47` → `daffas_arsenal:ak47`, `tacz:ai_awp` → `maxstuff:ai_awp`, `tacz:glock_17` → `eft:mp443`, `tacz:db_short` → `suffuse:spas12`).
+   - Strips any unregistered `GunId` stacks from creative tabs at `EventPriority.LOWEST` to prevent invisible/broken icons.
+4. **3D GUI Icons for Alex Kim Pack (`GunItemRendererWrapperMixin`):**
+   - Renders `newpack:*` weapons as 3D models inside inventory/creative slots (`1.05x` scale for pistols, `0.52x` for long guns) with OpenGL `RenderSystem.enableScissor` clipping so models never overlap neighboring slots.
+5. **Superb Warfare 2D Gunsight Letterboxing (`VehicleCrosshairOverlayMixin`):**
+   - Draws solid black (`0xFF000000`) letterbox borders around `tap_*` 2D vehicle gunsights (excluding `tap_jetcas`).
+
+### Building the Companion Mod from Source
+Requires **Java 17** and **Gradle 9.3.1** (or compatible Gradle with NeoForged ModDev `2.0.141`), plus local `compileOnly` references to `superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar` and `tacz-1.20.1-1.1.8-hotfix2.jar` in `steelpact-tacz-sbw-tweaks/build.gradle`:
+
+```powershell
+cd steelpact-tacz-sbw-tweaks
+gradle clean build --no-daemon
+```
+
+Output JAR: `steelpact-tacz-sbw-tweaks/build/libs/steelpact-tacz-sbw-tweaks-1.0.0.jar`.
+
+---
+
+## 🚀 Installation
+
+### Requirements
+- **Minecraft:** `1.20.1`
+- **Forge:** `47.x`
+- **Timeless and Classics Zero (TaCZ):** `1.1.8-hotfix2`
+- **Superb Warfare** *(optional, for SBW HUD & vehicle gunsight tweaks)*: `0.8.9.2`
+
+### Steps
+1. Download both assets from the [GitHub Release (`v0.1-alpha`)](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases/tag/v0.1-alpha):
+   - `SteelPact-GunsPack-0.1-Alpha.zip`
+   - `steelpact-tacz-sbw-tweaks-1.0.0.jar`
+2. Place `SteelPact-GunsPack-0.1-Alpha.zip` inside `<minecraft>/tacz/`.
+3. Place `steelpact-tacz-sbw-tweaks-1.0.0.jar` inside `<minecraft>/mods/`.
+4. **Clean up old packs/JARs** to avoid duplicates or ID conflicts:
+   - Remove the 16 old individual weapon pack ZIPs/folders from `<minecraft>/tacz/` *(keep the `tacz_default_gun/gunpack.meta.json` placeholder if present)*.
+   - Remove standalone `daffas_arsenal-3.8.0.2.jar` and `maxstuff-legacy-1.8.3_hotfix.jar` from `<minecraft>/mods/` (both are merged into `SteelPact-GunsPack-0.1-Alpha.zip`).
+5. Launch Minecraft `1.20.1` Forge. Press **`F8`** in-game (or go to **Mods → Steel Pact Tacz/SBW Tweaks → Config**) to customize HUD toggles.
+
+---
+
+## 🙏 Credits
+
+All original 3D models, animations, sounds, and weapon designs belong to the respective authors of the 16 merged TaCZ packs:  
+**TaCZ Team**, **Tarkov Pack (Recursion / EFT)**, **Cold War 1947–1991**, **Suffuse**, **Daffa's Arsenal**, **Maxstuff**, **RFP / Rabasya**, **Rebel**, **Cipacing**, **Alex Kim (`newpack`)**, **SXGun**, **CIBR**, **Relics & Antiques**, **ChocolateMan (`qkl`)**, **Gunpowder Revolution**, and **Enlisted (`ww`)**.

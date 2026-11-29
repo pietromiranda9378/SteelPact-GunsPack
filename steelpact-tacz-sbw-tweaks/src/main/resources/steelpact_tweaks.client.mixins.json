@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.steelpact.tweaks.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "steelpact_tweaks.refmap.json",
+  "mixins": [
+    "ClientboundCustomPayloadPacketMixin",
+    "CompressionDecoderMixin",
+    "GunItemBuilderMixin"
+  ],
+  "client": [
+    "TaczCrosshairMixin",
+    "TaczKillAmountMixin",
+    "SbwKillMessageMixin",
+    "SbwCrossHairMixin",
+    "GunItemRendererWrapperMixin",
+    "VehicleCrosshairOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

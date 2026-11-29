@@ -1,0 +1,57 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.141'
+}
+
+version = mod_version
+group = 'dev.steelpact'
+
+base {
+    archivesName = 'steelpact-tacz-sbw-tweaks'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+legacyForge {
+    version = "${mc_version}-${forge_version}"
+
+    mods {
+        steelpact_tweaks {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'steelpact_tweaks.refmap.json'
+    config 'steelpact_tweaks.client.mixins.json'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar')
+    compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/tacz-1.20.1-1.1.8-hotfix2.jar')
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'     : 'steelpact_tweaks',
+            'Specification-Vendor'    : 'Steelpact',
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : project.name,
+            'Implementation-Version'  : project.version,
+            'MixinConfigs'            : 'steelpact_tweaks.client.mixins.json'
+        ])
+    }
+}

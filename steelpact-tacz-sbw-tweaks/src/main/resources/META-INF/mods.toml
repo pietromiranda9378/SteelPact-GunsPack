@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="steelpact_tweaks"
+version="${file.jarVersion}"
+displayName="Steel Pact Tacz/SBW Tweaks"
+authors="Steelpact"
+displayTest="IGNORE_ALL_VERSION"
+description='''In-game configurable toggles to hide Killfeed, Hitmarker, and Crosshair for both TaCZ and Superb Warfare.'''
+
+[[dependencies.steelpact_tweaks]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.steelpact_tweaks]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"

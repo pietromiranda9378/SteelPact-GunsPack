@@ -1,0 +1,47 @@
+package dev.steelpact.tweaks;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+
+public final class TweaksConfig {
+    public static final ForgeConfigSpec SPEC;
+
+    public static final ForgeConfigSpec.BooleanValue HIDE_TACZ_CROSSHAIR;
+    public static final ForgeConfigSpec.BooleanValue HIDE_TACZ_HITMARKER;
+    public static final ForgeConfigSpec.BooleanValue HIDE_TACZ_KILLFEED;
+
+    public static final ForgeConfigSpec.BooleanValue HIDE_SBW_CROSSHAIR;
+    public static final ForgeConfigSpec.BooleanValue HIDE_SBW_HITMARKER;
+    public static final ForgeConfigSpec.BooleanValue HIDE_SBW_KILLFEED;
+
+    static {
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+
+        builder.push("tacz");
+        HIDE_TACZ_CROSSHAIR = builder
+            .comment("Hide TaCZ hip-fire crosshair")
+            .define("hideTaczCrosshair", true);
+        HIDE_TACZ_HITMARKER = builder
+            .comment("Hide TaCZ hitmarker and kill marker")
+            .define("hideTaczHitmarker", true);
+        HIDE_TACZ_KILLFEED = builder
+            .comment("Hide TaCZ killfeed / kill counter overlay")
+            .define("hideTaczKillfeed", true);
+        builder.pop();
+
+        builder.push("superbwarfare");
+        HIDE_SBW_CROSSHAIR = builder
+            .comment("Hide Superb Warfare gun crosshair")
+            .define("hideSbwCrosshair", true);
+        HIDE_SBW_HITMARKER = builder
+            .comment("Hide Superb Warfare hitmarker, headshot marker, and kill marker")
+            .define("hideSbwHitmarker", true);
+        HIDE_SBW_KILLFEED = builder
+            .comment("Hide Superb Warfare killfeed overlay")
+            .define("hideSbwKillfeed", true);
+        builder.pop();
+
+        SPEC = builder.build();
+    }
+
+    private TweaksConfig() {}
+}
