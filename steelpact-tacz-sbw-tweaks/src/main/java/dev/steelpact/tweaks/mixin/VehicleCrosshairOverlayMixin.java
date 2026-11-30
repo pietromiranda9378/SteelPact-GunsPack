@@ -3,16 +3,18 @@ package dev.steelpact.tweaks.mixin;
 import com.atsuishio.superbwarfare.client.overlay.RenderContext;
 import com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay;
 import com.atsuishio.superbwarfare.data.gun.GunData;
-import com.atsuishio.superbwarfare.data.gun.GunProp;
+import com.atsuishio.superbwarfare.data.vehicle.subdata.SeatInfo;
+import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.event.ClientEventHandler;
+import com.mojang.blaze3d.systems.RenderSystem;
+import dev.steelpact.tweaks.TweaksConfig;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.util.Mth;
+import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -20,11 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = VehicleCrosshairOverlay.class, remap = false)
 public class VehicleCrosshairOverlayMixin {
 
-    @Shadow
-    private static float scopeScale;
+    private static final ResourceLocation BVP_VIGNETTE = new ResourceLocation("steelpact_tweaks", "textures/gui/bvp_gunner_vignette.png");
 
     @Inject(method = "render(Lcom/atsuishio/superbwarfare/client/overlay/RenderContext;)V", at = @At("HEAD"))
-    private void sbwWtAim$fillTapGunsightBlackBorders(RenderContext context, CallbackInfo ci) {
+    private void steelpactTweaks$renderBvpGunnerVignette(RenderContext context, CallbackInfo ci) {
+        if (!TweaksConfig.BVP_GUNNER_VIGNETTE.get()) {
+            return;
+        }
         LocalPlayer player = context.getPlayer();
         if (player == null || !(player.getVehicle() instanceof VehicleEntity vehicle)) {
             return;
@@ -39,36 +43,25 @@ public class VehicleCrosshairOverlayMixin {
             return;
         }
 
-        String crosshair = gunData.get(GunProp.CROSSHAIR);
-        if (crosshair == null || "@Empty".equals(crosshair)) {
+        VehicleType vt = vehicle.getVehicleType();
+        if (vt == VehicleType.AIRPLANE || vt == VehicleType.HELICOPTER || vt == VehicleType.DRONE) {
             return;
         }
-        if (ClientEventHandler.zoomVehicle) {
-            String zooming = gunData.get(GunProp.CROSSHAIR_ZOOMING);
-            if (zooming != null && !"@Empty".equals(zooming)) {
-                crosshair = zooming;
-            }
+        SeatInfo seat = vehicle.getSeat(seatIndex);
+        if (seat == null || seat.getExposedToFire()) {
+            return;
         }
-        if (!crosshair.contains("tap_") || crosshair.contains("tap_jetcas")) {
+        boolean enclosed = seat.isEnclosed() != null ? Boolean.TRUE.equals(seat.isEnclosed()) : seat.getHidePassenger();
+        if (!enclosed) {
             return;
         }
 
-        float nextScale = Mth.lerp(context.getPartialTick(), scopeScale, 1.0f);
         int sw = context.getScreenWidth();
         int sh = context.getScreenHeight();
-        int size = Mth.floor(Math.min(sw, sh) * nextScale);
-        int x = (sw - size) / 2;
-        int y = (sh - size) / 2;
-
         GuiGraphics gg = context.getGuiGraphics();
-        int black = 0xFF000000;
-        if (x > 0) {
-            gg.fill(0, 0, x, sh, black);
-            gg.fill(x + size, 0, sw, sh, black);
-        }
-        if (y > 0) {
-            gg.fill(0, 0, sw, y, black);
-            gg.fill(0, y + size, sw, sh, black);
-        }
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        gg.blit(BVP_VIGNETTE, 0, 0, sw, sh, 0.0F, 0.0F, 1024, 571, 1024, 571);
+        RenderSystem.disableBlend();
     }
 }

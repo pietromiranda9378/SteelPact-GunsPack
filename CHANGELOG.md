@@ -1,5 +1,33 @@
 # Changelog
 
+## `[v0.2-alpha]` — 2026-11-30
+
+### 🇺🇸 English
+- **Added 13 AT / RPG / MANPADS Launchers (`SteelPact-GunsPack-0.2-Alpha.zip` — now `678` weapons total):**
+  - **Vanguard Armament (`ts`):** `ts:fim92` (FIM-92 Stinger), `ts:gustavm4` (Carl Gustaf M4 / MAAWS), `ts:fgm172` (FGM-172A SRAW), `ts:at4_he`, `ts:at4_laser`, `ts:m72law`.
+  - **Warsaw (`warsaw`):** `warsaw:mk153_bf4` (MK153 SMAW — `rorsch_mk1` intentionally excluded).
+  - **KhanPowder (`murasamet`):** `murasamet:at4` (AT-4 HEAT), `murasamet:boys` (Boys Anti-Tank Rifle), `murasamet:panzerfaust` (Panzerfaust HEAT), `murasamet:rpg7_og7he`, `murasamet:rpg7_pg7heat`, `murasamet:rpg7_pg7vr_tandem_heat` (only the 6 AT/RPG launchers kept; 63 non-launcher guns pruned).
+- **Fixed `tacz_tags` JSONs (Restored Extended Mags & Attachments):**
+  - Fixed 26 `tacz_tags/*.json` files that had `{"value": [...], "Count": N}` wrappers (`extended_mag.json`, `light_extended_mag.json`, `sniper_extended_mag.json`, etc.).
+  - Fixed 6 space-concatenated/blank tag entries (`ar_laser.json`, `grip.json`, `muzzle.json`, `scope.json`, `scope_sight.json`, `stock.json`) and 2 missing commas in `ww` (`m1928a1.json`, `m28s.json`) that caused `ResourceLocationException` on world load/creation.
+- **Companion Mod (`steelpact-tacz-sbw-tweaks-1.0.0.jar`):**
+  - Added **BVP Gunner Vignette** overlay (`bvp_gunner_vignette.png`) + `F8` toggle (`BVP: Vinheta de Gunner`) rendered underneath SBW's default vector reticle and HUD for enclosed ground/naval gunners (automatically excludes open-top technicals/external turrets and aircraft).
+  - Removed legacy `tap_*` 2D black letterbox border code from `VehicleCrosshairOverlayMixin` and updated compile target to `BVP-SBW`.
+
+### 🇧🇷 Português (BR)
+- **Adicionados 13 Launchers AT / RPG / MANPADS (`SteelPact-GunsPack-0.2-Alpha.zip` — agora `678` armas no total):**
+  - **Vanguard Armament (`ts`):** `ts:fim92` (FIM-92 Stinger), `ts:gustavm4` (Carl Gustaf M4 / MAAWS), `ts:fgm172` (FGM-172A SRAW), `ts:at4_he`, `ts:at4_laser`, `ts:m72law`.
+  - **Warsaw (`warsaw`):** `warsaw:mk153_bf4` (MK153 SMAW — `rorsch_mk1` excluído intencionalmente).
+  - **KhanPowder (`murasamet`):** `murasamet:at4` (AT-4 HEAT), `murasamet:boys` (Boys Anti-Tank Rifle), `murasamet:panzerfaust` (Panzerfaust HEAT), `murasamet:rpg7_og7he`, `murasamet:rpg7_pg7heat`, `murasamet:rpg7_pg7vr_tandem_heat` (mantidos apenas os 6 launchers; 63 armas não-launcher removidas).
+- **Correção das `tacz_tags` (Carregadores Estendidos & Acessórios):**
+  - Corrigidos 26 arquivos `tacz_tags/*.json` que estavam com wrapper `{"value": [...], "Count": N}` (`extended_mag.json`, `light_extended_mag.json`, `sniper_extended_mag.json`, etc.).
+  - Corrigidos 6 arquivos com IDs colados por espaço/vazios (`ar_laser.json`, `grip.json`, `muzzle.json`, `scope.json`, `scope_sight.json`, `stock.json`) e 2 arquivos sem vírgula no pack `ww` (`m1928a1.json`, `m28s.json`) que causavam `ResourceLocationException` ao criar/abrir mundos.
+- **Mod Complementar (`steelpact-tacz-sbw-tweaks-1.0.0.jar`):**
+  - Adicionada a **Vinheta de Gunner do BVP** (`bvp_gunner_vignette.png`) + toggle no menu `F8` (`BVP: Vinheta de Gunner`), renderizada por baixo do retículo vetorial e HUD padrão do BVP/SBW em assentos fechados de veículos terrestres/navais (excluindo technicals/torretas abertas e aeronaves).
+  - Removido o código antigo de borda preta `tap_*` do `VehicleCrosshairOverlayMixin` e atualizado o mod para compilar contra `BVP-SBW`.
+
+---
+
 ## `[v0.1-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.0.0` — 2026-11-29
 
 ### 🇺🇸 English

@@ -1,44 +1,46 @@
-# SteelPact GunsPack `v0.1-alpha` + Steel Pact Tacz/SBW Tweaks `v1.0.0`
+# SteelPact GunsPack `v0.2-alpha` + Steel Pact Tacz/SBW Tweaks `v1.0.0`
 
 ---
 
 ## 🇧🇷 Português (BR)
 
-Primeiro release unificado do **SteelPact GunsPack** para **TaCZ 1.1.8 (Minecraft 1.20.1 Forge)** acompanhado do mod complementar **`steelpact-tacz-sbw-tweaks-1.0.0.jar`**.
+Atualização `v0.2-alpha` do **SteelPact GunsPack** para **TaCZ 1.1.8 (Minecraft 1.20.1 Forge)** com novos lançadores antitanque/antiaéreos, correção completa das tags de acessórios/carregadores e vinheta de gunner para o BVP no **`steelpact-tacz-sbw-tweaks-1.0.0.jar`**.
 
-### Destaques
-- **665 armas** unificadas de **16 packs** (`227` Rifles, `119` Pistolas, `89` SMGs, `76` Snipers, `62` Shotguns, `60` MGs, `20` RPGs, `12` DMRs), **278 munições**, **367 acessórios** e **7.930 sons `.ogg`**.
-- **Tarkov v1.6 (`eft:*`) corrigido** com `recursion/taczpack.dat` preservado no ZIP.
-- **163 armas duplicadas/anime/meme/cursed removidas** e rebalanceamento de precisão aplicado.
-- **Mod Complementar (`steelpact-tacz-sbw-tweaks-1.0.0.jar`) incluso:**
-  - Toggles in-game (`F8` ou Mods → Config) para ocultar Crosshair, Hitmarker e Killfeed no TaCZ e Superb Warfare.
-  - Limite de pacotes de rede/compressão expandido (`32 MB` / `64 MB`) corrigindo `Invalid player data`.
-  - Ícones 3D com recorte OpenGL (scissor) para o Alex Kim Pack (`newpack:*`), correção de ícones das abas criativas do TaCZ e letterbox preto em miras 2D `tap_*` do SBW.
+### Novidades da `v0.2-alpha`
+- **+13 Launchers AT / RPG / MANPADS (`678` armas no total, `287` munições, `386` acessórios, `8.512` sons `.ogg`):**
+  - **Vanguard Armament (`ts`):** `FIM-92 Stinger`, `M3E1 MAAWS (Carl Gustaf M4)`, `FGM-172A SRAW`, `AT4 HE`, `AT4 Laser`, `M72 LAW`.
+  - **Warsaw (`warsaw`):** `MK153 SMAW` *(RORSCH Mk-1 excluído)*.
+  - **KhanPowder (`murasamet`):** `AT-4 HEAT`, `Boys Anti-Tank Rifle`, `Panzerfaust HEAT`, `RPG-7 OG-7 HE`, `RPG-7 PG-7V HEAT`, `RPG-7 PG-7VR Tandem HEAT`.
+- **Correção das `tacz_tags`:** corrigidos todos os arquivos de tags de carregadores estendidos (`extended_mag`, `light_extended_mag`, `sniper_extended_mag`), miras, grips, bocais, coronhas e lasers — agora os carregadores estendidos equipam normalmente no Tarkov (`eft:*`) e demais packs, sem erro ao criar mundos.
+- **`steelpact-tacz-sbw-tweaks-1.0.0.jar` atualizado:**
+  - Adicionada **Vinheta de Gunner do BVP** (aparece por baixo do retículo e HUD padrão em veículos fechados, ignorando technicals/torretas abertas e aeronaves; toggle no `F8`).
+  - Removido o código antigo de borda preta `tap_*`.
 
 ### Instalação Rápida
 1. Baixe os 2 arquivos abaixo.
-2. Coloque `SteelPact-GunsPack-0.1-Alpha.zip` em `.minecraft/tacz/` (e remova os 16 packs antigos).
-3. Coloque `steelpact-tacz-sbw-tweaks-1.0.0.jar` em `.minecraft/mods/` (e remova `daffas_arsenal` / `maxstuff-legacy` avulsos, se existirem).
+2. Substitua o `SteelPact-GunsPack-0.1-Alpha.zip` pelo `SteelPact-GunsPack-0.2-Alpha.zip` em `.minecraft/tacz/`.
+3. Atualize o `steelpact-tacz-sbw-tweaks-1.0.0.jar` em `.minecraft/mods/` *(certifique-se de ter `tacz-mesh-loader` + `Senkos-Mesh-Loader` para os novos launchers em `poly_mesh`)*.
 
 ---
 
 ## 🇺🇸 English
 
-First unified release of **SteelPact GunsPack** for **TaCZ 1.1.8 (Minecraft 1.20.1 Forge)** bundled with the companion mod **`steelpact-tacz-sbw-tweaks-1.0.0.jar`**.
+`v0.2-alpha` update for **SteelPact GunsPack** on **TaCZ 1.1.8 (Minecraft 1.20.1 Forge)** adding 13 AT/RPG/MANPADS launchers, full attachment/magazine tag fixes, and BVP gunner vignette support in **`steelpact-tacz-sbw-tweaks-1.0.0.jar`**.
 
-### Highlights
-- **665 weapons** merged from **16 packs** (`227` Rifles, `119` Pistols, `89` SMGs, `76` Snipers, `62` Shotguns, `60` MGs, `20` RPGs, `12` DMRs), **278 ammo types**, **367 attachments**, and **7,930 `.ogg` sounds**.
-- **Tarkov v1.6 (`eft:*`) fixed** with `recursion/taczpack.dat` preserved inside the ZIP.
-- **163 duplicate/anime/meme/cursed weapons removed** and accuracy-only rebalance applied.
-- **Companion Mod (`steelpact-tacz-sbw-tweaks-1.0.0.jar`) included:**
-  - In-game toggles (`F8` or Mods → Config) to hide Crosshair, Hitmarker, and Killfeed in both TaCZ and Superb Warfare.
-  - Expanded network packet/compression limits (`32 MB` / `64 MB`) fixing `Invalid player data` kicks.
-  - 3D GUI icons with OpenGL scissor clipping for Alex Kim Pack (`newpack:*`), TaCZ creative-tab icon/filter fixes, and black letterbox borders for SBW `tap_*` 2D vehicle gunsights.
+### What's New in `v0.2-alpha`
+- **+13 AT / RPG / MANPADS Launchers (`678` weapons total, `287` ammo types, `386` attachments, `8,512` `.ogg` sounds):**
+  - **Vanguard Armament (`ts`):** `FIM-92 Stinger`, `M3E1 MAAWS (Carl Gustaf M4)`, `FGM-172A SRAW`, `AT4 HE`, `AT4 Laser`, `M72 LAW`.
+  - **Warsaw (`warsaw`):** `MK153 SMAW` *(RORSCH Mk-1 excluded)*.
+  - **KhanPowder (`murasamet`):** `AT-4 HEAT`, `Boys Anti-Tank Rifle`, `Panzerfaust HEAT`, `RPG-7 OG-7 HE`, `RPG-7 PG-7V HEAT`, `RPG-7 PG-7VR Tandem HEAT`.
+- **`tacz_tags` Integrity Fix:** repaired all extended-mag (`extended_mag`, `light_extended_mag`, `sniper_extended_mag`), scope, grip, muzzle, stock, and laser tags — extended magazines now equip properly on Tarkov (`eft:*`) and all packs with zero `ResourceLocationException` on world creation.
+- **Updated `steelpact-tacz-sbw-tweaks-1.0.0.jar`:**
+  - Added **BVP Gunner Vignette** overlay rendered beneath SBW's default vector reticle and HUD for enclosed ground/naval vehicle gunners (auto-excludes open-top technicals/external turrets and aircraft; toggle via `F8`).
+  - Removed legacy `tap_*` black letterbox border code.
 
 ### Quick Install
 1. Download both assets below.
-2. Put `SteelPact-GunsPack-0.1-Alpha.zip` into `.minecraft/tacz/` (and remove the 16 old individual packs).
-3. Put `steelpact-tacz-sbw-tweaks-1.0.0.jar` into `.minecraft/mods/` (and remove standalone `daffas_arsenal` / `maxstuff-legacy` JARs if present).
+2. Replace `SteelPact-GunsPack-0.1-Alpha.zip` with `SteelPact-GunsPack-0.2-Alpha.zip` in `.minecraft/tacz/`.
+3. Update `steelpact-tacz-sbw-tweaks-1.0.0.jar` in `.minecraft/mods/` *(requires `tacz-mesh-loader` + `Senkos-Mesh-Loader` for the new `poly_mesh` launchers)*.
 
 ---
 
@@ -46,5 +48,5 @@ First unified release of **SteelPact GunsPack** for **TaCZ 1.1.8 (Minecraft 1.20
 
 | File | Size | SHA-256 |
 | :--- | :---: | :--- |
-| `SteelPact-GunsPack-0.1-Alpha.zip` | `438.81 MB` (`460,128,169` bytes) | `8980e5d49b63dbc4c565f08938af6da9dd531a6ace38b451f7f46ce857217008` |
-| `steelpact-tacz-sbw-tweaks-1.0.0.jar` | `22.55 KB` (`23,089` bytes) | `d874bf559224009def1b3943648cdb9d1f94c6948d99b41b8f81f3557fa1261c` |
+| `SteelPact-GunsPack-0.2-Alpha.zip` | `476.05 MB` (`499,173,296` bytes) | `45f6d5a4014500f7759c598bd6aeed06f2b4e0dd10457c6bb53e8d7cc3e428d9` |
+| `steelpact-tacz-sbw-tweaks-1.0.0.jar` | `84.18 KB` (`86,205` bytes) | `a3468af0be4eda667eec827678eeb421fb28d658c69d25cbad59660de9b3d0b3` |

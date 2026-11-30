@@ -34,7 +34,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar')
+    compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/BVP-SBWv1.0eval-hf5.jar')
     compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/tacz-1.20.1-1.1.8-hotfix2.jar')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }

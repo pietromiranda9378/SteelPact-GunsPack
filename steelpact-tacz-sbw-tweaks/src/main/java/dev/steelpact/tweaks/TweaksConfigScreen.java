@@ -21,7 +21,7 @@ public class TweaksConfigScreen extends Screen {
         int btnWidth = 260;
         int btnHeight = 20;
         int centerX = (this.width - btnWidth) / 2;
-        int startY = Math.max(40, this.height / 2 - 84);
+        int startY = Math.max(40, this.height / 2 - 96);
         int stepY = 24;
 
         addToggle(centerX, startY, btnWidth, btnHeight, "TaCZ: Ocultar Crosshair", TweaksConfig.HIDE_TACZ_CROSSHAIR);
@@ -31,10 +31,11 @@ public class TweaksConfigScreen extends Screen {
         addToggle(centerX, startY + stepY * 3 + 8, btnWidth, btnHeight, "SBW: Ocultar Crosshair", TweaksConfig.HIDE_SBW_CROSSHAIR);
         addToggle(centerX, startY + stepY * 4 + 8, btnWidth, btnHeight, "SBW: Ocultar Hitmarker", TweaksConfig.HIDE_SBW_HITMARKER);
         addToggle(centerX, startY + stepY * 5 + 8, btnWidth, btnHeight, "SBW: Ocultar Killfeed", TweaksConfig.HIDE_SBW_KILLFEED);
+        addToggle(centerX, startY + stepY * 6 + 8, btnWidth, btnHeight, "BVP: Vinheta de Gunner", TweaksConfig.BVP_GUNNER_VIGNETTE);
 
         this.addRenderableWidget(
             Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(this.width / 2 - 100, startY + stepY * 6 + 20, 200, 20)
+                .bounds(this.width / 2 - 100, startY + stepY * 7 + 20, 200, 20)
                 .build()
         );
     }
