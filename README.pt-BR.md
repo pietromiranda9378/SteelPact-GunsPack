@@ -1,9 +1,9 @@
 [🇧🇷 Português (BR)](README.pt-BR.md) | [🇺🇸 English](README.md)
 
-# SteelPact GunsPack (`v0.2-alpha`) & Steel Pact Tacz/SBW Tweaks (`v1.0.0`)
+# SteelPact GunsPack (`v0.3-alpha`) & Steel Pact Tacz/SBW Tweaks (`v1.1.0`)
 
 Pack unificado de armas para **Timeless and Classics Zero (TaCZ 1.1.8)** e mod complementar Forge 1.20.1 do modpack **Steel Pact**.  
-19 packs de armas foram curados, deduplicados, balanceados e unificados em um único ZIP (`SteelPact-GunsPack-0.2-Alpha.zip`) junto ao **`steelpact-tacz-sbw-tweaks-1.0.0.jar`**, que corrige limites de pacote de rede, ícones nas abas do criativo, renderização 3D no inventário, adiciona vinheta de gunner para veículos do BVP e toggles in-game de HUD para TaCZ e Superb Warfare (fork BVP).
+19 packs de armas foram curados, deduplicados, balanceados e unificados em um único ZIP (`SteelPact-GunsPack-0.3-Alpha.zip`) junto ao **`steelpact-tacz-sbw-tweaks-1.1.0.jar`**, que agora **embute `tacz-mesh-loader` (`0.1.6`) + `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`) via Forge Jar-in-Jar** para rodar **tanto `poly_mesh` quanto Bedrock `cubes` padrão** ao mesmo tempo, além de corrigir limites de pacote de rede, abas do criativo, ícones 3D, vinheta de gunner do BVP e toggles de HUD.
 
 ---
 
@@ -79,12 +79,15 @@ Pack unificado de armas para **Timeless and Classics Zero (TaCZ 1.1.8)** e mod c
 
 ---
 
-## ⚙️ Mod Complementar: `Steel Pact Tacz/SBW Tweaks` (`v1.0.0`)
+## ⚙️ Mod Complementar: `Steel Pact Tacz/SBW Tweaks` (`v1.1.0`)
 
-Incluído neste repositório ([`steelpact-tacz-sbw-tweaks/`](steelpact-tacz-sbw-tweaks)) e distribuído junto ao gunpack como `steelpact-tacz-sbw-tweaks-1.0.0.jar`.
+Incluído neste repositório ([`steelpact-tacz-sbw-tweaks/`](steelpact-tacz-sbw-tweaks)) e distribuído junto ao gunpack como `steelpact-tacz-sbw-tweaks-1.1.0.jar`.
 
 ### Funcionalidades
-1. **Toggles de HUD In-Game (`F8` ou Mods → Config → `steelpact_tweaks-client.toml`):**
+1. **Mesh Loaders Híbridos Embutidos (`Jar-in-Jar`):**
+   - Integra **`tacz-mesh-loader` (`0.1.6`)** e **`Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`)** diretamente dentro de `META-INF/jarjar/`.
+   - Roda **tanto** packs em `poly_mesh` (Vanguard Armament, Warsaw, KhanPowder, etc.) **quanto** packs normais em Bedrock `cubes` (incluindo Tarkov v1.6 e as outras 665 armas) juntos, sem precisar baixar os mesh loaders separados.
+2. **Toggles de HUD In-Game (`F8` ou Mods → Config → `steelpact_tweaks-client.toml`):**
    - **TaCZ:** Ocultar Crosshair (mira), Hitmarker e Killfeed / Kill Amount.
    - **Superb Warfare (BVP):** Ocultar Crosshair (mira), Hitmarker, Killfeed (`KillMessage`) e ligar/desligar a **Vinheta de Gunner do BVP**.
 2. **Correção de Limite de Pacote/Compressão (`ClientboundCustomPayloadPacketMixin`, `CompressionDecoderMixin`):**
@@ -116,20 +119,18 @@ JAR gerado em: `steelpact-tacz-sbw-tweaks/build/libs/steelpact-tacz-sbw-tweaks-1
 - **Minecraft:** `1.20.1`
 - **Forge:** `47.x`
 - **Timeless and Classics Zero (TaCZ):** `1.1.8-hotfix2`
-- **Mesh Loaders do TaCZ** *(obrigatórios para os novos launchers `ts`, `warsaw` e `murasamet` em `poly_mesh`)*:
-  - `tacz-mesh-loader` (`0.1.6+`)
-  - `Senkos-Mesh-Loader` (`0.8.0+`)
+- **Mesh Loaders do TaCZ:** **já embutidos no `steelpact-tacz-sbw-tweaks-1.1.0.jar`** *(remova versões avulsas de `tacz-mesh-loader` e `Senkos-Mesh-Loader` de `<minecraft>/mods/`, se existirem)*.
 - **Superb Warfare (fork BVP)** *(opcional, para tweaks de HUD e vinheta de gunner)*: `BVP-SBW` (`0.8.9-bvp.1`)
 
 ### Passo a Passo
-1. Baixe os dois arquivos na [Release do GitHub (`v0.2-alpha`)](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases/tag/v0.2-alpha):
-   - `SteelPact-GunsPack-0.2-Alpha.zip`
-   - `steelpact-tacz-sbw-tweaks-1.0.0.jar`
-2. Coloque `SteelPact-GunsPack-0.2-Alpha.zip` dentro de `<minecraft>/tacz/`.
-3. Coloque `steelpact-tacz-sbw-tweaks-1.0.0.jar` dentro de `<minecraft>/mods/`.
+1. Baixe os dois arquivos na [Release do GitHub (`v0.3-alpha`)](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases/tag/v0.3-alpha):
+   - `SteelPact-GunsPack-0.3-Alpha.zip`
+   - `steelpact-tacz-sbw-tweaks-1.1.0.jar`
+2. Coloque `SteelPact-GunsPack-0.3-Alpha.zip` dentro de `<minecraft>/tacz/`.
+3. Coloque `steelpact-tacz-sbw-tweaks-1.1.0.jar` dentro de `<minecraft>/mods/`.
 4. **Limpe packs/JARs antigos** para evitar duplicatas ou conflitos de ID:
-   - Remova o `SteelPact-GunsPack-0.1-Alpha.zip` e quaisquer ZIPs/pastas antigos individuais de `<minecraft>/tacz/` *(mantenha o placeholder `tacz_default_gun/gunpack.meta.json`, se existir)*.
-   - Remova os mods avulsos `daffas_arsenal-3.8.0.2.jar` e `maxstuff-legacy-1.8.3_hotfix.jar` de `<minecraft>/mods/` (ambos já estão integrados no `SteelPact-GunsPack-0.2-Alpha.zip`).
+   - Remova o `SteelPact-GunsPack-0.2-Alpha.zip` / `0.1-Alpha.zip` e quaisquer ZIPs/pastas antigos individuais de `<minecraft>/tacz/` *(mantenha o placeholder `tacz_default_gun/gunpack.meta.json`, se existir)*.
+   - Remova o `steelpact-tacz-sbw-tweaks-1.0.0.jar`, `tacz-mesh-loader` e `Senkos-Mesh-Loader` avulsos, além de `daffas_arsenal-3.8.0.2.jar` e `maxstuff-legacy-1.8.3_hotfix.jar` de `<minecraft>/mods/`.
 5. Inicie o Minecraft `1.20.1` Forge. Pressione **`F8`** dentro do jogo (ou acesse **Mods → Steel Pact Tacz/SBW Tweaks → Config**) para ajustar as opções de HUD e a vinheta de gunner.
 
 ---

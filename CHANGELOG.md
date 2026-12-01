@@ -1,5 +1,23 @@
 # Changelog
 
+## `[v0.3-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.1.0` — 2026-12-01
+
+### 🇺🇸 English
+- **Integrated Mesh Loaders inside `steelpact-tacz-sbw-tweaks-1.1.0.jar` (Forge Jar-in-Jar):**
+  - Bundled `tacz-mesh-loader` (`0.1.6`) and `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`) directly inside `META-INF/jarjar/`.
+  - No separate mesh loader JARs needed in `mods/` — supports **hybrid rendering** for both `poly_mesh` packs (`ts`, `warsaw`, `murasamet`, etc.) and standard Bedrock `cubes` packs (including Tarkov v1.6 and all other 665 weapons).
+- **Gunpack (`SteelPact-GunsPack-0.3-Alpha.zip`):**
+  - Version bump to `0.3-Alpha` (`678` weapons, `287` ammo types, `386` attachments, `8,512` `.ogg` sounds) paired with `steelpact-tacz-sbw-tweaks-1.1.0.jar`.
+
+### 🇧🇷 Português (BR)
+- **Mesh Loaders integrados dentro de `steelpact-tacz-sbw-tweaks-1.1.0.jar` (Forge Jar-in-Jar):**
+  - Embutidos `tacz-mesh-loader` (`0.1.6`) e `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`) diretamente em `META-INF/jarjar/`.
+  - Não exige mais baixar os mesh loaders separados em `mods/` — suporta **renderização híbrida**, rodando tanto packs em `poly_mesh` (`ts`, `warsaw`, `murasamet`, etc.) quanto packs normais em Bedrock `cubes` (incluindo Tarkov v1.6 e as outras 665 armas).
+- **Gunpack (`SteelPact-GunsPack-0.3-Alpha.zip`):**
+  - Atualizado para `0.3-Alpha` (`678` armas, `287` munições, `386` acessórios, `8.512` sons `.ogg`) em conjunto com o `steelpact-tacz-sbw-tweaks-1.1.0.jar`.
+
+---
+
 ## `[v0.2-alpha]` — 2026-11-30
 
 ### 🇺🇸 English

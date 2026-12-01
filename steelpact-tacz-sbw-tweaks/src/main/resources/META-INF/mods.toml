@@ -8,7 +8,7 @@ version="${file.jarVersion}"
 displayName="Steel Pact Tacz/SBW Tweaks"
 authors="Steelpact"
 displayTest="IGNORE_ALL_VERSION"
-description='''In-game configurable toggles to hide Killfeed, Hitmarker, and Crosshair for both TaCZ and Superb Warfare.'''
+description='''In-game configurable toggles to hide Killfeed, Hitmarker, and Crosshair for both TaCZ and Superb Warfare (BVP), plus TaCZ/SBW fixes, BVP gunner vignette, and bundled tacz-mesh-loader + Senkos-Mesh-Loader (Jar-in-Jar) for hybrid poly_mesh + standard Bedrock gunpack support.'''
 
 [[dependencies.steelpact_tweaks]]
 modId="forge"
