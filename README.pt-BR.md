@@ -1,9 +1,11 @@
 [🇧🇷 Português (BR)](README.pt-BR.md) | [🇺🇸 English](README.md)
 
-# SteelPact GunsPack (`v0.3-alpha`) & Steel Pact Tacz/SBW Tweaks (`v1.1.0`)
+# SteelPact GunsPack (`v0.4-alpha`) & Steel Pact Tacz/SBW Tweaks (`v1.1.0`)
 
 Pack unificado de armas para **Timeless and Classics Zero (TaCZ 1.1.8)** e mod complementar Forge 1.20.1 do modpack **Steel Pact**.  
-19 packs de armas foram curados, deduplicados, balanceados e unificados em um único ZIP (`SteelPact-GunsPack-0.3-Alpha.zip`) junto ao **`steelpact-tacz-sbw-tweaks-1.1.0.jar`**, que agora **embute `tacz-mesh-loader` (`0.1.6`) + `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`) via Forge Jar-in-Jar** para rodar **tanto `poly_mesh` quanto Bedrock `cubes` padrão** ao mesmo tempo, além de corrigir limites de pacote de rede, abas do criativo, ícones 3D, vinheta de gunner do BVP e toggles de HUD.
+19 packs de armas foram curados, deduplicados, balanceados e unificados em um único ZIP (`SteelPact-GunsPack-0.4-Alpha.zip`) junto ao **`steelpact-tacz-sbw-tweaks-1.1.0.jar`**, que **embute `tacz-mesh-loader` (`0.1.6`) + `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`) via Forge Jar-in-Jar** para rodar **tanto `poly_mesh` quanto Bedrock `cubes` padrão** ao mesmo tempo, além de corrigir limites de pacote de rede, abas do criativo, ícones 3D, vinheta de gunner do BVP e toggles de HUD.
+
+A partir da **`v0.4-alpha`**, os mods **`Arcana-1.1.4-loader-hybrid.jar`** (**TacZ: Arcana**) e **`simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`** são distribuídos diretamente na release e documentados como **dependências obrigatórias** para que todas as armas do **Tarkov (`eft:*`)** sejam descriptografadas de `recursion/taczpack.dat` sem ficar preto e roxo (sem textura).
 
 ---
 
@@ -19,7 +21,7 @@ Pack unificado de armas para **Timeless and Classics Zero (TaCZ 1.1.8)** e mod c
 | **Acessórios (Attachments)** | **386** |
 | **Arquivos de Som (`.ogg`)** | **8.512** |
 | **Entradas no Arquivo ZIP** | **22.350** |
-| **Tamanho do ZIP** | **476,05 MB** (`499.173.296` bytes) |
+| **Tamanho do ZIP** | **476,39 MB** (`499.530.889` bytes) |
 
 ### Armas por Categoria
 
@@ -69,7 +71,8 @@ Pack unificado de armas para **Timeless and Classics Zero (TaCZ 1.1.8)** e mod c
 - **Deduplicação e Limpeza:** Removidas **163** armas duplicadas, de anime, meme ou cursed entre os packs, e removidos **929** assets não utilizados (sem apagar nenhum dos **8.512** arquivos `.ogg` de som).
 - **Novos Launchers AT / RPG / MANPADS (`v0.2-alpha`):** Adicionados 13 lançadores (`ts:fim92` Stinger, `ts:gustavm4` MAAWS, `ts:fgm172` SRAW, `ts:at4_he`, `ts:at4_laser`, `ts:m72law`, `warsaw:mk153_bf4` MK153 SMAW e do KhanPowder `murasamet:at4`, `boys`, `panzerfaust`, `rpg7_og7he`, `rpg7_pg7heat`, `rpg7_pg7vr_tandem_heat`).
 - **Correção de Integridade nas `tacz_tags` (`v0.2-alpha`):** Corrigidos 26+ arquivos JSON em `tacz_tags` (incluindo `extended_mag.json`, `light_extended_mag.json`, `sniper_extended_mag.json`, `scope.json`, `grip.json`, `muzzle.json`, `stock.json`, `ar_laser.json` e tags das Thompson do pack `ww`), restaurando 100% da compatibilidade de carregadores estendidos e acessórios nas armas do Tarkov (`eft:*`) e de todo o pack.
-- **Assets Criptografados do Tarkov v1.6:** Preservado `recursion/taczpack.dat` na raiz do ZIP unificado para que todos os modelos e texturas `eft:*` carreguem corretamente (sem textura roxa/preta).
+- **Assets Criptografados do Tarkov v1.6 (`v0.4-alpha`):** `recursion/taczpack.dat` (`21.920.901` bytes) está preservado intacto na raiz do ZIP unificado. Como o Tarkov v1.6 criptografa todos os modelos, animações e texturas `eft:*` dentro desse arquivo, **`Arcana-1.1.4-loader-hybrid.jar`** + **`simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`** são **obrigatórios em `mods/`** (sem eles, as armas do Tarkov ficam preto e roxo).
+- **Correção de JSONs de Idioma (`v0.4-alpha`):** Corrigidas vírgulas faltantes em `assets/antiques/lang/en_us.json` e `assets/ww/lang/en_us.json` que causavam `MalformedJsonException` ao iniciar o jogo, com reempacotamento limpo via `ZipOutputStream`.
 - **Rebalanceamento de Precisão:** Aplicado rebalanceamento focado apenas em precisão nos 8 packs adicionados posteriormente para manter consistência com o restante do modpack.
 - **Correções Pontuais de Itens e Áudio:**
   - `eft:akmn` renomeada para **`AKM (AKMN)`**.
@@ -90,15 +93,15 @@ Incluído neste repositório ([`steelpact-tacz-sbw-tweaks/`](steelpact-tacz-sbw-
 2. **Toggles de HUD In-Game (`F8` ou Mods → Config → `steelpact_tweaks-client.toml`):**
    - **TaCZ:** Ocultar Crosshair (mira), Hitmarker e Killfeed / Kill Amount.
    - **Superb Warfare (BVP):** Ocultar Crosshair (mira), Hitmarker, Killfeed (`KillMessage`) e ligar/desligar a **Vinheta de Gunner do BVP**.
-2. **Correção de Limite de Pacote/Compressão (`ClientboundCustomPayloadPacketMixin`, `CompressionDecoderMixin`):**
+3. **Correção de Limite de Pacote/Compressão (`ClientboundCustomPayloadPacketMixin`, `CompressionDecoderMixin`):**
    - Expande o limite de custom payload de `1 MB` (`1.048.576`) para **`32 MB`** (`33.554.432`) e o limite do decodificador de compressão de `8 MB` (`8.388.608`) para **`64 MB`** (`67.108.864`).
    - Evita desconexões com `Invalid player data` / `Payload may not be larger than 1048576 bytes` ao entrar em mundos com 678+ armas no TaCZ.
-3. **Correções nas Abas do Criativo do TaCZ (`GunItemBuilderMixin` e `onBuildCreativeTabContents`):**
+4. **Correções nas Abas do Criativo do TaCZ (`GunItemBuilderMixin` e `onBuildCreativeTabContents`):**
    - Remapeia ícones de abas cujas armas base foram removidas (`tacz:m249` → `rfp:m249_t`, `tacz:hk_mp5a5` → `eft:mp5`, `tacz:ak47` → `daffas_arsenal:ak47`, `tacz:ai_awp` → `maxstuff:ai_awp`, `tacz:glock_17` → `eft:mp443`, `tacz:db_short` → `suffuse:spas12`).
    - Remove itens com `GunId` não registrado nas abas criativas em `EventPriority.LOWEST`, evitando ícones invisíveis/quebrados.
-4. **Ícones 3D no Inventário para o Alex Kim Pack (`GunItemRendererWrapperMixin`):**
+5. **Ícones 3D no Inventário para o Alex Kim Pack (`GunItemRendererWrapperMixin`):**
    - Renderiza armas `newpack:*` como modelos 3D nos slots da GUI (`1.05x` para pistolas e `0.52x` para armas longas) com recorte OpenGL `RenderSystem.enableScissor` para não invadir os slots vizinhos.
-5. **Vinheta de Gunner para Veículos do BVP (`VehicleCrosshairOverlayMixin`):**
+6. **Vinheta de Gunner para Veículos do BVP (`VehicleCrosshairOverlayMixin`):**
    - Renderiza `bvp_gunner_vignette.png` por baixo do retículo vetorial e do HUD padrão do BVP/SBW em assentos fechados de veículos terrestres/navais (`isEnclosed` / `HidePassenger == true` e `ExposedToFire == false`), excluindo automaticamente technicals/torretas abertas e aeronaves (`AIRPLANE`, `HELICOPTER`, `DRONE`). Ligável/desligável via `F8`.
 
 ### Compilando o Mod Complementar a partir do Código-Fonte
@@ -109,7 +112,7 @@ cd steelpact-tacz-sbw-tweaks
 gradle clean build --no-daemon
 ```
 
-JAR gerado em: `steelpact-tacz-sbw-tweaks/build/libs/steelpact-tacz-sbw-tweaks-1.0.0.jar`.
+JAR gerado em: `steelpact-tacz-sbw-tweaks/build/libs/steelpact-tacz-sbw-tweaks-1.1.0.jar`.
 
 ---
 
@@ -119,18 +122,24 @@ JAR gerado em: `steelpact-tacz-sbw-tweaks/build/libs/steelpact-tacz-sbw-tweaks-1
 - **Minecraft:** `1.20.1`
 - **Forge:** `47.x`
 - **Timeless and Classics Zero (TaCZ):** `1.1.8-hotfix2`
+- **TacZ: Arcana + SimpleBedrockModel Arcana Compat (OBRIGATÓRIOS para o Tarkov `eft:*`):**
+  - `Arcana-1.1.4-loader-hybrid.jar` *(coremod Forge ModLauncher `ITransformationService` / `IModLocator` — não pode ser embutido via Jar-in-Jar, por isso precisa ficar direto em `<minecraft>/mods/`)*
+  - `simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`
+  - Ambos os JARs já vão anexados na Release do GitHub! Sem eles, as armas do Tarkov (`eft:*`) ficam preto e roxo porque suas texturas e modelos ficam criptografados em `recursion/taczpack.dat`.
 - **Mesh Loaders do TaCZ:** **já embutidos no `steelpact-tacz-sbw-tweaks-1.1.0.jar`** *(remova versões avulsas de `tacz-mesh-loader` e `Senkos-Mesh-Loader` de `<minecraft>/mods/`, se existirem)*.
 - **Superb Warfare (fork BVP)** *(opcional, para tweaks de HUD e vinheta de gunner)*: `BVP-SBW` (`0.8.9-bvp.1`)
 
 ### Passo a Passo
-1. Baixe os dois arquivos na [Release do GitHub (`v0.3-alpha`)](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases/tag/v0.3-alpha):
-   - `SteelPact-GunsPack-0.3-Alpha.zip`
+1. Baixe os 4 arquivos na [Release do GitHub (`v0.4-alpha`)](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases/tag/v0.4-alpha):
+   - `SteelPact-GunsPack-0.4-Alpha.zip`
    - `steelpact-tacz-sbw-tweaks-1.1.0.jar`
-2. Coloque `SteelPact-GunsPack-0.3-Alpha.zip` dentro de `<minecraft>/tacz/`.
-3. Coloque `steelpact-tacz-sbw-tweaks-1.1.0.jar` dentro de `<minecraft>/mods/`.
+   - `Arcana-1.1.4-loader-hybrid.jar`
+   - `simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`
+2. Coloque `SteelPact-GunsPack-0.4-Alpha.zip` dentro de `<minecraft>/tacz/`.
+3. Coloque `steelpact-tacz-sbw-tweaks-1.1.0.jar`, `Arcana-1.1.4-loader-hybrid.jar` e `simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar` dentro de `<minecraft>/mods/`.
 4. **Limpe packs/JARs antigos** para evitar duplicatas ou conflitos de ID:
-   - Remova o `SteelPact-GunsPack-0.2-Alpha.zip` / `0.1-Alpha.zip` e quaisquer ZIPs/pastas antigos individuais de `<minecraft>/tacz/` *(mantenha o placeholder `tacz_default_gun/gunpack.meta.json`, se existir)*.
-   - Remova o `steelpact-tacz-sbw-tweaks-1.0.0.jar`, `tacz-mesh-loader` e `Senkos-Mesh-Loader` avulsos, além de `daffas_arsenal-3.8.0.2.jar` e `maxstuff-legacy-1.8.3_hotfix.jar` de `<minecraft>/mods/`.
+   - Remova o `SteelPact-GunsPack-0.3-Alpha.zip` / `0.2-Alpha.zip` / `0.1-Alpha.zip` e quaisquer ZIPs/pastas antigos individuais de `<minecraft>/tacz/` *(mantenha o placeholder `tacz_default_gun/gunpack.meta.json`, se existir)*.
+   - Remova o `steelpact-tacz-sbw-tweaks-1.0.0.jar`, `tacz-mesh-loader` e `Senkos-Mesh-Loader` avulsos, versão padrão do `simplebedrockmodel` (se houver duplicata), além de `daffas_arsenal-3.8.0.2.jar` e `maxstuff-legacy-1.8.3_hotfix.jar` de `<minecraft>/mods/`.
 5. Inicie o Minecraft `1.20.1` Forge. Pressione **`F8`** dentro do jogo (ou acesse **Mods → Steel Pact Tacz/SBW Tweaks → Config**) para ajustar as opções de HUD e a vinheta de gunner.
 
 ---

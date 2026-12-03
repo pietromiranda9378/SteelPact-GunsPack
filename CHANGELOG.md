@@ -1,5 +1,25 @@
 # Changelog
 
+## `[v0.4-alpha]` — 2026-12-03
+
+### 🇺🇸 English
+- **Tarkov (`eft:*`) Missing Texture / Model Root-Cause Fix (Arcana Dependency Bundle):**
+  - Verified that all `1,221` Tarkov v1.6 entries and `recursion/taczpack.dat` (`21,920,901` bytes) in the unified ZIP are bit-for-bit intact; purple-and-black missing textures occurred when launching without **TacZ: Arcana** (`Arcana-1.1.4-loader-hybrid.jar`) and **`simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`**.
+  - Because `Arcana-1.1.4-loader-hybrid.jar` is a Forge ModLauncher `ITransformationService` / `IModLocator` coremod, it cannot be loaded via Jar-in-Jar inside `steelpact-tacz-sbw-tweaks-1.1.0.jar`. Both mandatory JARs are now bundled directly in the `v0.4-alpha` GitHub Release assets and documented in Requirements & Installation.
+- **Gunpack Clean Rebuild & Lang JSON Fixes (`SteelPact-GunsPack-0.4-Alpha.zip`):**
+  - Fixed missing trailing commas in `assets/antiques/lang/en_us.json` and `assets/ww/lang/en_us.json` (which caused `MalformedJsonException` warnings on startup).
+  - Rebuilt the entire `22,350`-entry archive cleanly via Java `ZipOutputStream` (`499,530,889` bytes) and verified with strict `ZipFile` + `ZipInputStream` validation.
+
+### 🇧🇷 Português (BR)
+- **Correção das Armas Preto e Roxo do Tarkov (`eft:*`) — Dependências do Arcana na Release:**
+  - Confirmado que todos os `1.221` arquivos do Tarkov v1.6 e o `recursion/taczpack.dat` (`21.920.901` bytes) já estão 100% íntegros no ZIP unificado; as armas ficavam preto e roxo (sem textura/modelo) quando o jogo rodava sem o **TacZ: Arcana** (`Arcana-1.1.4-loader-hybrid.jar`) e o **`simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`**.
+  - Como o `Arcana-1.1.4-loader-hybrid.jar` é um coremod ModLauncher (`ITransformationService` / `IModLocator`), ele não pode ser embutido via Jar-in-Jar dentro do `steelpact-tacz-sbw-tweaks-1.1.0.jar`. Os dois JARs obrigatórios agora acompanham diretamente os assets da release `v0.4-alpha` e estão documentados nos requisitos/instalação.
+- **Reempacotamento Limpo & Correção de JSONs de Idioma (`SteelPact-GunsPack-0.4-Alpha.zip`):**
+  - Corrigidas vírgulas faltantes em `assets/antiques/lang/en_us.json` e `assets/ww/lang/en_us.json` (que geravam erros de `MalformedJsonException` no log ao iniciar).
+  - Arquivo ZIP (`22.350` entradas, `499.530.889` bytes) reconstruído de forma limpa via Java `ZipOutputStream` e validado com `ZipFile` + `ZipInputStream`.
+
+---
+
 ## `[v0.3-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.1.0` — 2026-12-01
 
 ### 🇺🇸 English
