@@ -3,7 +3,7 @@
 # SteelPact GunsPack (`v0.5-alpha`) & Steel Pact Tacz/SBW Tweaks (`v1.2.0`)
 
 Pack unificado de armas para **Timeless and Classics Zero (TaCZ 1.1.8)** e mod complementar Forge 1.20.1 do modpack **Steel Pact**.  
-19 packs de armas foram curados, deduplicados, balanceados e unificados em um único ZIP (`SteelPact-GunsPack-0.5-Alpha.zip`) junto ao **`steelpact-tacz-sbw-tweaks-1.2.0.jar`**, que **embute `tacz-mesh-loader` (`0.1.6`), `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`), `TaCZ Overhaul` (`2.1`, customizado) e `LesRaisins Tactical Equipments` (`0.4.3`, customizado) via Forge Jar-in-Jar**, além de corrigir limites de pacote de rede, abas do criativo, ícones 3D, vinheta de gunner do BVP e toggles de HUD.
+19 packs de armas foram curados, deduplicados, balanceados e unificados em um único ZIP (`SteelPact-GunsPack-0.5-Alpha.zip`) junto ao **`steelpact-tacz-sbw-tweaks-1.2.0.jar`**, que **embute `tacz-mesh-loader` (`0.1.6`), `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`), `TaCZ Overhaul` (`2.1`, customizado) e `LesRaisins Tactical Equipments` (`0.4.4`, customizado e adaptado para o TaCZ 1.1.8) via Forge Jar-in-Jar**, além de corrigir limites de pacote de rede, abas do criativo, ícones 3D, vinheta de gunner do BVP e toggles de HUD.
 
 A partir da **`v0.4-alpha`**, os mods **`Arcana-1.1.4-loader-hybrid.jar`** (**TacZ: Arcana**) e **`simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`** são distribuídos diretamente na release e documentados como **dependências obrigatórias** para que todas as armas do **Tarkov (`eft:*`)** sejam descriptografadas de `recursion/taczpack.dat` sem ficar preto e roxo (sem textura).
 
@@ -88,7 +88,7 @@ Incluído neste repositório ([`steelpact-tacz-sbw-tweaks/`](steelpact-tacz-sbw-
 
 ### Funcionalidades
 1. **Mesh Loaders e Addons Integrados (`Jar-in-Jar`):**
-   - Integra **`tacz-mesh-loader` (`0.1.6`)**, **`Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`)**, **`TaCZ Overhaul` (`2.1`)** e **`LesRaisins Tactical Equipments` (`0.4.3`)** diretamente dentro de `META-INF/jarjar/`.
+   - Integra **`tacz-mesh-loader` (`0.1.6`)**, **`Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`)**, **`TaCZ Overhaul` (`2.1`)** e **`LesRaisins Tactical Equipments` (`0.4.4`)** diretamente dentro de `META-INF/jarjar/`.
    - **Customizações no `TaCZ Overhaul` (`2.1`):**
      - **PiP:** opcional e **desabilitado por padrão** (`fakePipEnabled = false`).
      - **Physical Item Drops:** **desabilitado por padrão** (`physicalItemDrop = false`).
@@ -96,7 +96,7 @@ Incluído neste repositório ([`steelpact-tacz-sbw-tweaks/`](steelpact-tacz-sbw-
      - **Gun Durability / Desgaste / Travamento:** **desabilitado por padrão**, ativável no `F8` / `steelpact_tweaks-common.toml` (`enableGunDurability`).
      - **Advanced Health System** e **Free Aim:** **habilitados por padrão**.
      - **Experimental Voxel Gore:** **removido completamente** (mixins removidos e toggle bloqueado).
-   - **Customizações no `LesRaisins Tactical Equipments` (`0.4.3`):**
+   - **Customizações no `LesRaisins Tactical Equipments` (`0.4.4`, adaptado para o TaCZ `1.1.8-hotfix2`):**
      - **Karambit:** **removida** (arquivos/receita removidos e ícone da aba criativa trocado para `lrtactical:dagger`).
      - **Flash Shield:** deixa o jogador **50% mais lento** (`-0.50` `MULTIPLY_TOTAL` em `MOVEMENT_SPEED`) na mão principal e secundária.
 2. **Toggles de HUD & Overhaul In-Game (`F8` ou Mods → Config):**

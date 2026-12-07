@@ -3,7 +3,7 @@
 # SteelPact GunsPack (`v0.5-alpha`) & Steel Pact Tacz/SBW Tweaks (`v1.2.0`)
 
 Unified **Timeless and Classics Zero (TaCZ 1.1.8)** weapon pack and companion Forge 1.20.1 mod for the **Steel Pact** modpack.  
-19 weapon packs curated, deduplicated, balanced, and merged into a single ZIP (`SteelPact-GunsPack-0.5-Alpha.zip`) alongside **`steelpact-tacz-sbw-tweaks-1.2.0.jar`**, which **bundles `tacz-mesh-loader` (`0.1.6`), `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`), `TaCZ Overhaul` (`2.1`, customized), and `LesRaisins Tactical Equipments` (`0.4.3`, customized) via Forge Jar-in-Jar**, plus network fixes, creative-tab fixes, 3D GUI icons, BVP gunner vignette, and in-game HUD toggles.
+19 weapon packs curated, deduplicated, balanced, and merged into a single ZIP (`SteelPact-GunsPack-0.5-Alpha.zip`) alongside **`steelpact-tacz-sbw-tweaks-1.2.0.jar`**, which **bundles `tacz-mesh-loader` (`0.1.6`), `Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`), `TaCZ Overhaul` (`2.1`, customized), and `LesRaisins Tactical Equipments` (`0.4.4`, customized & backported for TaCZ 1.1.8) via Forge Jar-in-Jar**, plus network fixes, creative-tab fixes, 3D GUI icons, BVP gunner vignette, and in-game HUD toggles.
 
 Starting in **`v0.4-alpha`**, **TacZ: Arcana** (`Arcana-1.1.4-loader-hybrid.jar`) and **SimpleBedrockModel Arcana Compat** (`simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar`) are distributed directly in the release and documented as **mandatory dependencies** so all **Tarkov (`eft:*`)** weapons decrypt cleanly from `recursion/taczpack.dat` without purple-and-black missing textures.
 
@@ -88,7 +88,7 @@ Included in this repository ([`steelpact-tacz-sbw-tweaks/`](steelpact-tacz-sbw-t
 
 ### Features
 1. **Bundled Hybrid Mesh Loaders & Gameplay Addons (`Jar-in-Jar`):**
-   - Integrates **`tacz-mesh-loader` (`0.1.6`)**, **`Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`)**, **`TaCZ Overhaul` (`2.1`)**, and **`LesRaisins Tactical Equipments` (`0.4.3`)** directly inside `META-INF/jarjar/`.
+   - Integrates **`tacz-mesh-loader` (`0.1.6`)**, **`Senkos-Mesh-Loader` (`0.8.0-beta.9-scope-pass-fix`)**, **`TaCZ Overhaul` (`2.1`)**, and **`LesRaisins Tactical Equipments` (`0.4.4`)** directly inside `META-INF/jarjar/`.
    - **TaCZ Overhaul (`2.1`) customizations:**
      - **PiP Scopes:** optional and **disabled by default** (`fakePipEnabled = false`).
      - **Physical Item Drops:** **disabled by default** (`physicalItemDrop = false`).

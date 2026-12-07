@@ -26,7 +26,8 @@
     "OverhaulDofSettingsMixin",
     "OverhaulStandaloneBodyMixin",
     "OverhaulConditionBarMixin",
-    "OverhaulExtrasScreenMixin"
+    "OverhaulExtrasScreenMixin",
+    "TaczBedrockAnimatedModelCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

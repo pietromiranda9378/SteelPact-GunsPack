@@ -10,7 +10,8 @@
   - **Gun Durability / Wear / Jamming:** **disabled by default** and configurable via `F8` / `steelpact_tweaks-common.toml` (`enableGunDurability`).
   - **Advanced Health System** & **Free Aim:** **enabled by default**.
   - **Experimental Voxel Gore:** **completely removed** (6 voxel gore mixins stripped from `taczoverhaul.mixins.json`, `ExtrasRev104.gore()` locked off).
-- **Integrated `LesRaisins Tactical Equipments 0.4.3` inside `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+- **Integrated `LesRaisins Tactical Equipments 0.4.4` (backported for TaCZ `1.1.8-hotfix2`) inside `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+  - **TaCZ 1.1.8 compatibility layer:** patched `mods.toml` (`[1.1.5,)`), stripped TaCZ 1.2.0-only `CreativePackFiltersMixin`, bridged `GunTime` (`TaczGunTimeCompat`) & `AnimationRenderContext` (`TaczAnimationRenderContextCompat`) without JPMS split packages, and added `BedrockAnimatedModel.render(...)` 6-arg overload (`TaczBedrockAnimatedModelCompatMixin`).
   - **Karambit removed:** stripped Karambit index, recipe, model, animation, and textures; replaced creative tab & `smith_table.json` icons with `lrtactical:dagger`.
   - **Flash Shield:** applies **50% movement speed reduction** (`-0.50` `MULTIPLY_TOTAL`) when held in main hand or offhand.
 - **Gunpack (`SteelPact-GunsPack-0.5-Alpha.zip`):**
@@ -24,7 +25,8 @@
   - **Gun Durability / Desgaste / Travamento:** **desabilitado por padrão**, com opção no `F8` / `steelpact_tweaks-common.toml` (`enableGunDurability`).
   - **Advanced Health System** e **Free Aim:** **habilitados por padrão**.
   - **Experimental Voxel Gore:** **removido completamente** (6 mixins de voxel gore removidos do `taczoverhaul.mixins.json` e `ExtrasRev104.gore()` bloqueado).
-- **Integração do `LesRaisins Tactical Equipments 0.4.3` dentro do `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+- **Integração do `LesRaisins Tactical Equipments 0.4.4` (adaptado para o TaCZ `1.1.8-hotfix2`) dentro do `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+  - **Camada de compatibilidade TaCZ 1.1.8:** ajustado `mods.toml` (`[1.1.5,)`), removido `CreativePackFiltersMixin` (exclusivo do 1.2.0), redirecionados `GunTime` (`TaczGunTimeCompat`) e `AnimationRenderContext` (`TaczAnimationRenderContextCompat`) sem split packages JPMS, e adicionada a sobrecarga de 6 argumentos de `BedrockAnimatedModel.render(...)` (`TaczBedrockAnimatedModelCompatMixin`).
   - **Karambit removida:** removidos index, receita, modelo, animação e texturas; ícones da aba criativa e `smith_table.json` trocados para `lrtactical:dagger`.
   - **Flash Shield:** deixa o jogador **50% mais lento** (`-0.50` `MULTIPLY_TOTAL` em `MOVEMENT_SPEED`) tanto na mão principal quanto na secundária.
 - **Gunpack (`SteelPact-GunsPack-0.5-Alpha.zip`):**
