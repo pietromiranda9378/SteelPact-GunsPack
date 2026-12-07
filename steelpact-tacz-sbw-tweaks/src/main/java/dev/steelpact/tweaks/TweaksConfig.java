@@ -12,7 +12,6 @@ public final class TweaksConfig {
     public static final ForgeConfigSpec.BooleanValue HIDE_SBW_CROSSHAIR;
     public static final ForgeConfigSpec.BooleanValue HIDE_SBW_HITMARKER;
     public static final ForgeConfigSpec.BooleanValue HIDE_SBW_KILLFEED;
-    public static final ForgeConfigSpec.BooleanValue BVP_GUNNER_VIGNETTE;
 
     public static final ForgeConfigSpec.BooleanValue ENABLE_FIRST_PERSON_BODY;
 
@@ -41,9 +40,6 @@ public final class TweaksConfig {
         HIDE_SBW_KILLFEED = builder
             .comment("Hide Superb Warfare killfeed overlay")
             .define("hideSbwKillfeed", true);
-        BVP_GUNNER_VIGNETTE = builder
-            .comment("Show periscope/optics vignette overlay for enclosed BVP vehicle gunners (excludes open-top/technical turrets).")
-            .define("bvpGunnerVignette", true);
         builder.pop();
 
         builder.push("tacz_overhaul");

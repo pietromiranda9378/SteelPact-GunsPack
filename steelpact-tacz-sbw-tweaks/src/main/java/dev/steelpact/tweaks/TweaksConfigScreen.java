@@ -31,14 +31,13 @@ public class TweaksConfigScreen extends Screen {
         addToggle(centerX, startY + stepY * 3 + 6, btnWidth, btnHeight, "SBW: Ocultar Crosshair", TweaksConfig.HIDE_SBW_CROSSHAIR, TweaksConfig.SPEC);
         addToggle(centerX, startY + stepY * 4 + 6, btnWidth, btnHeight, "SBW: Ocultar Hitmarker", TweaksConfig.HIDE_SBW_HITMARKER, TweaksConfig.SPEC);
         addToggle(centerX, startY + stepY * 5 + 6, btnWidth, btnHeight, "SBW: Ocultar Killfeed", TweaksConfig.HIDE_SBW_KILLFEED, TweaksConfig.SPEC);
-        addToggle(centerX, startY + stepY * 6 + 6, btnWidth, btnHeight, "BVP: Vinheta de Gunner", TweaksConfig.BVP_GUNNER_VIGNETTE, TweaksConfig.SPEC);
 
-        addToggle(centerX, startY + stepY * 7 + 12, btnWidth, btnHeight, "Overhaul: First Person Body", TweaksConfig.ENABLE_FIRST_PERSON_BODY, TweaksConfig.SPEC);
-        addToggle(centerX, startY + stepY * 8 + 12, btnWidth, btnHeight, "Overhaul: Gun Durability", TweaksCommonConfig.ENABLE_GUN_DURABILITY, TweaksCommonConfig.SPEC);
+        addToggle(centerX, startY + stepY * 6 + 12, btnWidth, btnHeight, "Overhaul: First Person Body", TweaksConfig.ENABLE_FIRST_PERSON_BODY, TweaksConfig.SPEC);
+        addToggle(centerX, startY + stepY * 7 + 12, btnWidth, btnHeight, "Overhaul: Gun Durability", TweaksCommonConfig.ENABLE_GUN_DURABILITY, TweaksCommonConfig.SPEC);
 
         this.addRenderableWidget(
             Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(this.width / 2 - 100, startY + stepY * 9 + 22, 200, 20)
+                .bounds(this.width / 2 - 100, startY + stepY * 8 + 22, 200, 20)
                 .build()
         );
     }

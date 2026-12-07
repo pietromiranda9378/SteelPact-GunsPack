@@ -22,7 +22,6 @@
     "SbwKillMessageMixin",
     "SbwCrossHairMixin",
     "GunItemRendererWrapperMixin",
-    "VehicleCrosshairOverlayMixin",
     "OverhaulDofSettingsMixin",
     "OverhaulStandaloneBodyMixin",
     "OverhaulConditionBarMixin",
