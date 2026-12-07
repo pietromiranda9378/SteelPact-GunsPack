@@ -7,7 +7,14 @@
   "mixins": [
     "ClientboundCustomPayloadPacketMixin",
     "CompressionDecoderMixin",
-    "GunItemBuilderMixin"
+    "GunItemBuilderMixin",
+    "OverhaulPhysicalToggleMixin",
+    "OverhaulWeaponConditionMixin",
+    "OverhaulGunJamMixin",
+    "OverhaulGunRepairMixin",
+    "OverhaulExtrasMixin",
+    "LrFlashShieldMixin",
+    "LrModItemsMixin"
   ],
   "client": [
     "TaczCrosshairMixin",
@@ -15,7 +22,11 @@
     "SbwKillMessageMixin",
     "SbwCrossHairMixin",
     "GunItemRendererWrapperMixin",
-    "VehicleCrosshairOverlayMixin"
+    "VehicleCrosshairOverlayMixin",
+    "OverhaulDofSettingsMixin",
+    "OverhaulStandaloneBodyMixin",
+    "OverhaulConditionBarMixin",
+    "OverhaulExtrasScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

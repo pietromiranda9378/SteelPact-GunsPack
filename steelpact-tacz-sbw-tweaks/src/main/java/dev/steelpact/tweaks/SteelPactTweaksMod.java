@@ -33,6 +33,7 @@ public class SteelPactTweaksMod {
 
     public SteelPactTweaksMod() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, TweaksConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TweaksCommonConfig.SPEC);
 
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(EventPriority.LOWEST, this::onBuildCreativeTabContents);
@@ -54,6 +55,12 @@ public class SteelPactTweaksMod {
         List<ItemStack> toRemove = new ArrayList<>();
         for (Map.Entry<ItemStack, net.minecraft.world.item.CreativeModeTab.TabVisibility> entry : event.getEntries()) {
             ItemStack stack = entry.getKey();
+            if (stack.hasTag() && stack.getTag().contains("MeleeWeaponId")) {
+                if ("lrtactical:karambit".equals(stack.getTag().getString("MeleeWeaponId"))) {
+                    toRemove.add(stack);
+                    continue;
+                }
+            }
             if (stack.hasTag() && stack.getTag().contains("GunId")) {
                 ResourceLocation gunId = ResourceLocation.tryParse(stack.getTag().getString("GunId"));
                 if (gunId != null

@@ -1,5 +1,37 @@
 # Changelog
 
+## `[v0.5-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-07
+
+### 🇺🇸 English
+- **Integrated `TaCZ Overhaul 2.1` inside `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+  - **PiP Scopes:** optional and **disabled by default** (`fakePipEnabled = false`).
+  - **Physical Item Drops:** **disabled by default** (`physicalItemDrop = false`).
+  - **First-Person Body:** **enabled by default** and configurable via `F8` / `steelpact_tweaks-client.toml` (`enableFirstPersonBody`).
+  - **Gun Durability / Wear / Jamming:** **disabled by default** and configurable via `F8` / `steelpact_tweaks-common.toml` (`enableGunDurability`).
+  - **Advanced Health System** & **Free Aim:** **enabled by default**.
+  - **Experimental Voxel Gore:** **completely removed** (6 voxel gore mixins stripped from `taczoverhaul.mixins.json`, `ExtrasRev104.gore()` locked off).
+- **Integrated `LesRaisins Tactical Equipments 0.4.3` inside `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+  - **Karambit removed:** stripped Karambit index, recipe, model, animation, and textures; replaced creative tab & `smith_table.json` icons with `lrtactical:dagger`.
+  - **Flash Shield:** applies **50% movement speed reduction** (`-0.50` `MULTIPLY_TOTAL`) when held in main hand or offhand.
+- **Gunpack (`SteelPact-GunsPack-0.5-Alpha.zip`):**
+  - Version bump to `0.5-Alpha` paired with `steelpact-tacz-sbw-tweaks-1.2.0.jar`.
+
+### 🇧🇷 Português (BR)
+- **Integração do `TaCZ Overhaul 2.1` dentro do `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+  - **PiP:** opcional e **desabilitado por padrão** (`fakePipEnabled = false`).
+  - **Physical Item Drops:** **desabilitado por padrão** (`physicalItemDrop = false`).
+  - **First-Person Body:** **habilitado por padrão**, com opção para desabilitar no `F8` / `steelpact_tweaks-client.toml` (`enableFirstPersonBody`).
+  - **Gun Durability / Desgaste / Travamento:** **desabilitado por padrão**, com opção no `F8` / `steelpact_tweaks-common.toml` (`enableGunDurability`).
+  - **Advanced Health System** e **Free Aim:** **habilitados por padrão**.
+  - **Experimental Voxel Gore:** **removido completamente** (6 mixins de voxel gore removidos do `taczoverhaul.mixins.json` e `ExtrasRev104.gore()` bloqueado).
+- **Integração do `LesRaisins Tactical Equipments 0.4.3` dentro do `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Forge Jar-in-Jar):**
+  - **Karambit removida:** removidos index, receita, modelo, animação e texturas; ícones da aba criativa e `smith_table.json` trocados para `lrtactical:dagger`.
+  - **Flash Shield:** deixa o jogador **50% mais lento** (`-0.50` `MULTIPLY_TOTAL` em `MOVEMENT_SPEED`) tanto na mão principal quanto na secundária.
+- **Gunpack (`SteelPact-GunsPack-0.5-Alpha.zip`):**
+  - Atualizado para `0.5-Alpha` em conjunto com o `steelpact-tacz-sbw-tweaks-1.2.0.jar`.
+
+---
+
 ## `[v0.4-alpha]` — 2026-12-03
 
 ### 🇺🇸 English

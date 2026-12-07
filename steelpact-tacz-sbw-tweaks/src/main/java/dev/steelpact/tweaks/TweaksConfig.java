@@ -14,6 +14,8 @@ public final class TweaksConfig {
     public static final ForgeConfigSpec.BooleanValue HIDE_SBW_KILLFEED;
     public static final ForgeConfigSpec.BooleanValue BVP_GUNNER_VIGNETTE;
 
+    public static final ForgeConfigSpec.BooleanValue ENABLE_FIRST_PERSON_BODY;
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
@@ -42,6 +44,12 @@ public final class TweaksConfig {
         BVP_GUNNER_VIGNETTE = builder
             .comment("Show periscope/optics vignette overlay for enclosed BVP vehicle gunners (excludes open-top/technical turrets).")
             .define("bvpGunnerVignette", true);
+        builder.pop();
+
+        builder.push("tacz_overhaul");
+        ENABLE_FIRST_PERSON_BODY = builder
+            .comment("Enable TaCZ Overhaul first-person body rendering.")
+            .define("enableFirstPersonBody", true);
         builder.pop();
 
         SPEC = builder.build();

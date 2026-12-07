@@ -23,6 +23,30 @@
       },
       "path": "META-INF/jarjar/Senkos-Mesh-Loader-forge-1.20.1-0.8.0-beta.9-scope-pass-fix.jar",
       "isObfuscated": true
+    },
+    {
+      "identifier": {
+        "group": "vn.taczdof",
+        "artifact": "taczoverhaul"
+      },
+      "version": {
+        "range": "[2.1,)",
+        "artifactVersion": "2.1"
+      },
+      "path": "META-INF/jarjar/TaCZ_Overhaul_2.1.jar",
+      "isObfuscated": true
+    },
+    {
+      "identifier": {
+        "group": "me.xjqsh",
+        "artifact": "lrtactical"
+      },
+      "version": {
+        "range": "[0.4.3,)",
+        "artifactVersion": "0.4.3"
+      },
+      "path": "META-INF/jarjar/lrtactical-1.20.1-0.4.3.jar",
+      "isObfuscated": true
     }
   ]
 }
