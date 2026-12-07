@@ -37,6 +37,7 @@ public class SteelPactTweaksMod {
 
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(EventPriority.LOWEST, this::onBuildCreativeTabContents);
+        MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ModLoadingContext.get().registerExtensionPoint(
@@ -86,8 +87,14 @@ public class SteelPactTweaksMod {
         event.register(openConfigKey);
     }
 
+    private void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        TarkovRecoilStandardizer.ensureApplied();
+    }
+
     private void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        TarkovRecoilStandardizer.ensureApplied();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
         while (openConfigKey != null && openConfigKey.consumeClick()) {

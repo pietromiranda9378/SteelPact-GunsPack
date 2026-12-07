@@ -27,7 +27,8 @@
     "OverhaulStandaloneBodyMixin",
     "OverhaulConditionBarMixin",
     "OverhaulExtrasScreenMixin",
-    "TaczBedrockAnimatedModelCompatMixin"
+    "TaczBedrockAnimatedModelCompatMixin",
+    "GunAnimationStateContextMixin"
   ],
   "injectors": {
     "defaultRequire": 1
