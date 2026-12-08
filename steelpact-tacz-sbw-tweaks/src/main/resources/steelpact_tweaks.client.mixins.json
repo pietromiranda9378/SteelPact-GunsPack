@@ -31,6 +31,7 @@
     "TaczBedrockAnimatedModelCompatMixin",
     "TaczLocalPlayerDataHolderCompatMixin",
     "TaczClientAssetsManagerCompatMixin",
+    "TaczTimelessApiCompatMixin",
     "GunAnimationStateContextMixin"
   ],
   "injectors": {
