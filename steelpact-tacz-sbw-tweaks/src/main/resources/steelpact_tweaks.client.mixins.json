@@ -26,6 +26,7 @@
     "OverhaulStandaloneBodyMixin",
     "OverhaulConditionBarMixin",
     "OverhaulExtrasScreenMixin",
+    "OverhaulScopeClientConfigMixin",
     "OverhaulFreeAimConfigMixin",
     "OverhaulAimRecoilMixin",
     "TaczAdditionsFreeAimMixin",

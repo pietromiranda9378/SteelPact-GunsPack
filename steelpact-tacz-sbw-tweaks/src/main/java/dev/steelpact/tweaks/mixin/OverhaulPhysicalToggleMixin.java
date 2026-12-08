@@ -1,5 +1,6 @@
 package dev.steelpact.tweaks.mixin;
 
+import dev.steelpact.tweaks.TweaksConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -18,7 +19,11 @@ public abstract class OverhaulPhysicalToggleMixin {
     )
     private static String steelpact$defaultPhysicalDropFalse(Properties props, String key, String defaultValue) {
         if ("physicalItemDrop".equals(key)) {
-            return props.getProperty(key, "false");
+            try {
+                return String.valueOf(TweaksConfig.ENABLE_PHYSICAL_ITEM_DROPS.get());
+            } catch (Exception ignored) {
+                return "false";
+            }
         }
         return props.getProperty(key, defaultValue);
     }

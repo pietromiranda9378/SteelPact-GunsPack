@@ -1,5 +1,6 @@
 package dev.steelpact.tweaks.mixin;
 
+import dev.steelpact.tweaks.TweaksConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +15,18 @@ public abstract class OverhaulDofSettingsMixin {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void steelpact$disablePipByDefault(CallbackInfo ci) {
-        this.fakePipEnabled = false;
+        try {
+            this.fakePipEnabled = TweaksConfig.ENABLE_PIP_SCOPES.get();
+        } catch (Exception ignored) {
+            this.fakePipEnabled = false;
+        }
+    }
+
+    @Inject(method = "load", at = @At("TAIL"))
+    private void steelpact$syncPipOnLoad(CallbackInfo ci) {
+        try {
+            this.fakePipEnabled = TweaksConfig.ENABLE_PIP_SCOPES.get();
+        } catch (Exception ignored) {
+        }
     }
 }

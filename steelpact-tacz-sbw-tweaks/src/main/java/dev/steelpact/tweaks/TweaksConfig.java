@@ -14,6 +14,8 @@ public final class TweaksConfig {
     public static final ForgeConfigSpec.BooleanValue HIDE_SBW_KILLFEED;
 
     public static final ForgeConfigSpec.BooleanValue ENABLE_FIRST_PERSON_BODY;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_PIP_SCOPES;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_PHYSICAL_ITEM_DROPS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -46,6 +48,12 @@ public final class TweaksConfig {
         ENABLE_FIRST_PERSON_BODY = builder
             .comment("Enable TaCZ Overhaul first-person body rendering.")
             .define("enableFirstPersonBody", true);
+        ENABLE_PIP_SCOPES = builder
+            .comment("Enable TaCZ Overhaul PiP scopes.")
+            .define("enablePipScopes", false);
+        ENABLE_PHYSICAL_ITEM_DROPS = builder
+            .comment("Enable TaCZ Overhaul physical item drops.")
+            .define("enablePhysicalItemDrops", false);
         builder.pop();
 
         SPEC = builder.build();
