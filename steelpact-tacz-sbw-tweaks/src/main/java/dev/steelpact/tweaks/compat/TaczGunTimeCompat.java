@@ -10,4 +10,8 @@ public final class TaczGunTimeCompat {
     public static long epoch() {
         return 0L;
     }
+
+    public static boolean shouldTick() {
+        return true;
+    }
 }

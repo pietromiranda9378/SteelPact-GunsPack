@@ -55,6 +55,6 @@ Atualização `v0.5-alpha` integrando **`TaCZ Overhaul 2.1`** e **`LesRaisins Ta
 | File | Size | SHA-256 |
 | :--- | :---: | :--- |
 | `SteelPact-GunsPack-0.5-Alpha.zip` | `476.39 MB` (`499,530,889` bytes) | `1a103bd6f4be84f015846ec62195cc6f59529784edb0469270daa70398a7081a` |
-| `steelpact-tacz-sbw-tweaks-1.2.0.jar` | `7.90 MB` (`8,283,165` bytes) | `1531657a3ada82d772e74664894f3d0e303c0da8ab0be8555963a5413a116a64` |
+| `steelpact-tacz-sbw-tweaks-1.2.0.jar` | `7.85 MB` (`8,228,041` bytes) | `bd9b8fedccc505ec9ffa3a2f4ef0af44c2ed75ad71175359f8a244ff6aa0b6e5` |
 | `Arcana-1.1.4-loader-hybrid.jar` | `7.46 MB` (`7,826,332` bytes) | `b0a9ba0cc00de886a0b7162dff5073b9255910e951b5f5a2655c01490eee7dfa` |
 | `simplebedrockmodel-2.5.2-forge-mc1.20.1-arcana-compat.jar` | `1.06 MB` (`1,110,357` bytes) | `2137e552f04c8fafe221e6373e4ec27ec971c73c2a3098b598eaf9cf177fd8b1` |
