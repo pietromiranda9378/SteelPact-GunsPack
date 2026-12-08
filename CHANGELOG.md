@@ -1,5 +1,25 @@
 # Changelog
 
+## `[v0.7-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-08
+
+### 🇺🇸 English
+- **Ballistics & Bullet Drop Fix:**
+  - Disabled `TaCZ Overhaul`'s `GameplayProfileMixin`, `GameSpeedRev7Mixin`, `AbsoluteSpeedStatRev12Mixin`, and `AbsoluteSpeedShotRev12Mixin` in `taczoverhaul.mixins.json` so weapons preserve vanilla TaCZ `1.2.0` + gunpack bullet gravity and velocity (fixing excessive bullet drop).
+- **Complete `TaCZ 1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix` Stack (Summary from v0.6 -> v0.7):**
+  - Migrated companion mod & bundled dependencies to `tacz-forge-1.20.1-1.2.0-hotfix2.jar` (which bundles `simplebedrockmodel-2.6.3`), `Arcana-1.4.2-loader-hybrid-hotfix.jar`, and `tacz-mesh-loader-forge-1.20.1-0.3.0.jar`.
+  - Bundled `TaCZ_Overhaul_2.1.jar` (Voxel Gore stripped, `InspectRunnerAudio199` & `HeavyBlastRev99Mixin` conflicts resolved, `strongerRecoil` off by default), `lrtactical-forge-1.20.1-0.4.4.jar` (Karambit removed, Flash Shield `-50%` speed), and `taczadditions-forge-1.20.1-1.3.7-hotfix2.jar` via Forge Jar-in-Jar inside `steelpact-tacz-sbw-tweaks-1.2.0.jar`.
+  - Added **Weapon Immersion System** selector (`1 = TaCZ Additions`, `2 = TaCZ Overhaul` default), unified 3-tab `F8` configuration (`Geral / HUD`, `TaCZ Overhaul`, `TaCZ Additions`), `HoldToCrawl = false` prone toggle, and `ScopeClientConfig` redirect.
+
+### 🇧🇷 Português (BR)
+- **Correção de Balística e Bullet Drop:**
+  - Desativados `GameplayProfileMixin`, `GameSpeedRev7Mixin`, `AbsoluteSpeedStatRev12Mixin` e `AbsoluteSpeedShotRev12Mixin` em `taczoverhaul.mixins.json`, restaurando a gravidade e a velocidade originais das armas no TaCZ `1.2.0` + gunpack (eliminando a queda exagerada dos projéteis).
+- **Resumo consolidado da stack `TaCZ 1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix` (v0.6 -> v0.7):**
+  - Migração completa para `tacz-forge-1.20.1-1.2.0-hotfix2.jar` (com `simplebedrockmodel-2.6.3` embutido), `Arcana-1.4.2-loader-hybrid-hotfix.jar` e `tacz-mesh-loader-forge-1.20.1-0.3.0.jar`.
+  - Embutidos via Forge Jar-in-Jar dentro do `steelpact-tacz-sbw-tweaks-1.2.0.jar`: `TaCZ_Overhaul_2.1.jar` (sem Voxel Gore, sem conflitos em `InspectRunnerAudio199` e `HeavyBlastRev99Mixin` ao disparar RPG, e `strongerRecoil` desligado por padrão), `lrtactical-forge-1.20.1-0.4.4.jar` (sem Karambit + Flash Shield `-50%` velocidade) e `taczadditions-forge-1.20.1-1.3.7-hotfix2.jar`.
+  - Adicionado seletor **Weapon Immersion System** (`1 = TaCZ Additions`, `2 = TaCZ Overhaul` padrão), tela `F8` unificada em 3 abas (`Geral / HUD`, `TaCZ Overhaul`, `TaCZ Additions`), `HoldToCrawl = false` (prone sem precisar segurar `C`) e redirecionamento do `ScopeClientConfig` para o `TweaksConfigScreen`.
+
+---
+
 ## `[v0.6-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-08
 
 ### 🇺🇸 English
