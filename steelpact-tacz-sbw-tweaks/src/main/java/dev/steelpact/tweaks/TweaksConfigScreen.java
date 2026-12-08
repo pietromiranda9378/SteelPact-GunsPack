@@ -21,7 +21,7 @@ public class TweaksConfigScreen extends Screen {
         int btnWidth = 260;
         int btnHeight = 20;
         int centerX = (this.width - btnWidth) / 2;
-        int startY = Math.max(32, this.height / 2 - 118);
+        int startY = Math.max(24, this.height / 2 - 128);
         int stepY = 22;
 
         addToggle(centerX, startY, btnWidth, btnHeight, "TaCZ: Ocultar Crosshair", TweaksConfig.HIDE_TACZ_CROSSHAIR, TweaksConfig.SPEC);
@@ -36,8 +36,18 @@ public class TweaksConfigScreen extends Screen {
         addToggle(centerX, startY + stepY * 7 + 12, btnWidth, btnHeight, "Overhaul: Gun Durability", TweaksCommonConfig.ENABLE_GUN_DURABILITY, TweaksCommonConfig.SPEC);
 
         this.addRenderableWidget(
+            CycleButton.<Integer>builder(val -> Component.literal(val == 1 ? "1 (TaCZ Additions)" : "2 (TaCZ Overhaul)"))
+                .withValues(1, 2)
+                .withInitialValue(TweaksCommonConfig.WEAPON_IMMERSION_SYSTEM.get())
+                .create(centerX, startY + stepY * 8 + 12, btnWidth, btnHeight, Component.literal("Weapon Immersion System"), (btn, val) -> {
+                    TweaksCommonConfig.WEAPON_IMMERSION_SYSTEM.set(val);
+                    TweaksCommonConfig.SPEC.save();
+                })
+        );
+
+        this.addRenderableWidget(
             Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(this.width / 2 - 100, startY + stepY * 8 + 22, 200, 20)
+                .bounds(this.width / 2 - 100, startY + stepY * 9 + 22, 200, 20)
                 .build()
         );
     }

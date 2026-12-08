@@ -26,6 +26,9 @@
     "OverhaulStandaloneBodyMixin",
     "OverhaulConditionBarMixin",
     "OverhaulExtrasScreenMixin",
+    "OverhaulFreeAimConfigMixin",
+    "OverhaulAimRecoilMixin",
+    "TaczAdditionsFreeAimMixin",
     "GunAnimationStateContextMixin"
   ],
   "injectors": {

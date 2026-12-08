@@ -8,6 +8,9 @@
 - **Launcher & HUD Cleanups:**
   - Disabled sideways sneak/crouch tilt (pointside-aiming) on launcher (`rpg`) weapons.
   - Removed legacy 2D BVP gunner vignette (now handled in 3D inside `SteelPact-SuperbWarfare`).
+- **Weapon Immersion System Toggle (`F8` & `steelpact_tweaks-common.toml`):**
+  - Added **Weapon Immersion System** (`weaponImmersionSystem`, `1 = TaCZ Additions`, `2 = TaCZ Overhaul`, default `2`) so players and servers can choose between `TaCZ Additions 1.3.7-hotfix2` (Free Aim / Recoil Kick / Sway) and `TaCZ Overhaul 2.1` (default).
+  - Updated `taczadditions-forge-1.20.1-1.3.7-hotfix2.jar` compatibility for `TaCZ 1.2.0-hotfix2` with gated `GunMovementMixin` and `FreeAimHandler` hooks.
 - **Migrated Companion & Bundled Stack to `TaCZ 1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix`:**
   - Updated `build.gradle` to compile against `tacz-forge-1.20.1-1.2.0-hotfix2.jar` and paired with official `Arcana-1.4.2-loader-hybrid-hotfix.jar` (TaCZ 1.2.0 already bundles `simplebedrockmodel-2.6.3-forge-mc1.20.1.jar`).
   - Upgraded bundled `tacz-mesh-loader` to `0.3.0` (`tacz-mesh-loader-forge-1.20.1-0.3.0.jar`).
@@ -19,6 +22,9 @@
 - **Ajustes em Launchers e HUD:**
   - Desabilitada a inclinação lateral ao agachar (pointside-aiming) em armas `rpg` / launchers.
   - Removida a vinheta 2D legada de artilheiro do BVP (agora tratada em 3D dentro do `SteelPact-SuperbWarfare`).
+- **Seletor Weapon Immersion System (`F8` e `steelpact_tweaks-common.toml`):**
+  - Adicionada a opção **Weapon Immersion System** (`weaponImmersionSystem`, `1 = TaCZ Additions`, `2 = TaCZ Overhaul`, padrão `2`) para jogadores/servidores escolherem entre o sistema de Free Aim / Recoil Kick / Sway do `TaCZ Additions 1.3.7-hotfix2` ou do `TaCZ Overhaul 2.1` (padrão).
+  - Integrado suporte ao `taczadditions-forge-1.20.1-1.3.7-hotfix2.jar` nativo do `TaCZ 1.2.0-hotfix2` com controle via `GunMovementMixin` e `FreeAimHandler`.
 - **Migração completa para `TaCZ 1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix`:**
   - `build.gradle` atualizado para compilar contra `tacz-forge-1.20.1-1.2.0-hotfix2.jar`, em conjunto com o `Arcana-1.4.2-loader-hybrid-hotfix.jar` oficial (o TaCZ 1.2.0 já embute o `simplebedrockmodel-2.6.3-forge-mc1.20.1.jar`).
   - `tacz-mesh-loader` integrado atualizado para a versão `0.3.0` (`tacz-mesh-loader-forge-1.20.1-0.3.0.jar`).
