@@ -1,5 +1,31 @@
 # Changelog
 
+## `[v0.6-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-08
+
+### 🇺🇸 English
+- **EFT Recoil Standardization (`TarkovRecoilStandardizer`):**
+  - Standardized modern TaCZ weapon recoil curves to the EFT (Tarkov) pattern by category (`rifle`, `mg`, `smg`, `pistol`, `shotgun`, `sniper`, `rpg`), preserving bolt-action rifles and WWII-or-earlier firearms.
+- **Launcher & HUD Cleanups:**
+  - Disabled sideways sneak/crouch tilt (pointside-aiming) on launcher (`rpg`) weapons.
+  - Removed legacy 2D BVP gunner vignette (now handled in 3D inside `SteelPact-SuperbWarfare`).
+- **TaCZ `1.1.8-hotfix2` Compatibility Fixes for `TaCZ Overhaul 2.1` & `LRTactical 0.4.4`:**
+  - Remapped `GunTime`, `GunFirePostEvent` (including method descriptors), and `ClientAttachmentVariantIndex` (`TaczTimelessApiCompatMixin`).
+  - Converted 6 Java 21 (`65.0`) classes in `TaCZ_Overhaul_2.1.jar` to Java 17 (`61.0`), relaxed Mixin `require` targets, and stripped `InspectRunnerAudio199` to resolve `@Redirect` conflicts with `taczexpands`.
+  - Added TaCZ 1.2.0 API shims for `LocalPlayerDataHolder` (`clientReloadStarting`, `autoReloadSuppressed`, `cancelShootFutures`, `hasPendingShoot`), `GunDisplayInstance` (`getDisplayId`, `getShellModel`, `getShellTextureLocation`), `BedrockPart.render(..., MultiBufferSource)`, `ClientAssetsManager`, `AttachmentData`, and `EntityUtil`.
+
+### 🇧🇷 Português (BR)
+- **Padronização de Recoil EFT (`TarkovRecoilStandardizer`):**
+  - Curvas de recoil de armas modernas do TaCZ padronizadas no estilo EFT (Tarkov) por categoria (`rifle`, `mg`, `smg`, `pistol`, `shotgun`, `sniper`, `rpg`), preservando rifles de ferrolho e armas da 2ª Guerra Mundial ou anteriores.
+- **Ajustes em Launchers e HUD:**
+  - Desabilitada a inclinação lateral ao agachar (pointside-aiming) em armas `rpg` / launchers.
+  - Removida a vinheta 2D legada de artilheiro do BVP (agora tratada em 3D dentro do `SteelPact-SuperbWarfare`).
+- **Correções de compatibilidade TaCZ `1.1.8-hotfix2` para `TaCZ Overhaul 2.1` e `LRTactical 0.4.4`:**
+  - Remapeados `GunTime`, `GunFirePostEvent` (incluindo descritores de método) e `ClientAttachmentVariantIndex` (`TaczTimelessApiCompatMixin`).
+  - Convertidas 6 classes Java 21 (`65.0`) do `TaCZ_Overhaul_2.1.jar` para Java 17 (`61.0`), relaxados `require` de Mixins e removido `InspectRunnerAudio199` para eliminar o conflito de `@Redirect` com o `taczexpands`.
+  - Adicionados shims da API 1.2.0 em `LocalPlayerDataHolder`, `GunDisplayInstance`, `BedrockPart`, `ClientAssetsManager`, `AttachmentData` e `EntityUtil`.
+
+---
+
 ## `[v0.5-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-07
 
 ### 🇺🇸 English
