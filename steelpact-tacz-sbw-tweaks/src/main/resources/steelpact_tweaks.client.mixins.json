@@ -14,8 +14,7 @@
     "OverhaulGunRepairMixin",
     "OverhaulExtrasMixin",
     "LrFlashShieldMixin",
-    "LrModItemsMixin",
-    "TaczAttachmentDataCompatMixin"
+    "LrModItemsMixin"
   ],
   "client": [
     "TaczCrosshairMixin",
@@ -27,11 +26,6 @@
     "OverhaulStandaloneBodyMixin",
     "OverhaulConditionBarMixin",
     "OverhaulExtrasScreenMixin",
-    "TaczBedrockAnimatedModelCompatMixin",
-    "TaczBedrockPartCompatMixin",
-    "TaczLocalPlayerDataHolderCompatMixin",
-    "TaczClientAssetsManagerCompatMixin",
-    "TaczGunDisplayInstanceCompatMixin",
     "GunAnimationStateContextMixin"
   ],
   "injectors": {

@@ -8,10 +8,10 @@
 - **Launcher & HUD Cleanups:**
   - Disabled sideways sneak/crouch tilt (pointside-aiming) on launcher (`rpg`) weapons.
   - Removed legacy 2D BVP gunner vignette (now handled in 3D inside `SteelPact-SuperbWarfare`).
-- **TaCZ `1.1.8-hotfix2` Compatibility Fixes for `TaCZ Overhaul 2.1` & `LRTactical 0.4.4`:**
-  - Remapped `GunTime`, `GunFirePostEvent` (including method descriptors), and `ClientAttachmentVariantIndex` (`TaczTimelessApiCompatMixin`).
-  - Converted 6 Java 21 (`65.0`) classes in `TaCZ_Overhaul_2.1.jar` to Java 17 (`61.0`), relaxed Mixin `require` targets, and stripped `InspectRunnerAudio199` to resolve `@Redirect` conflicts with `taczexpands`.
-  - Added TaCZ 1.2.0 API shims for `LocalPlayerDataHolder` (`clientReloadStarting`, `autoReloadSuppressed`, `cancelShootFutures`, `hasPendingShoot`), `GunDisplayInstance` (`getDisplayId`, `getShellModel`, `getShellTextureLocation`), `BedrockPart.render(..., MultiBufferSource)`, `ClientAssetsManager`, `AttachmentData`, and `EntityUtil`.
+- **Migrated Companion & Bundled Stack to `TaCZ 1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix`:**
+  - Updated `build.gradle` to compile against `tacz-forge-1.20.1-1.2.0-hotfix2.jar` and paired with official `Arcana-1.4.2-loader-hybrid-hotfix.jar` (TaCZ 1.2.0 already bundles `simplebedrockmodel-2.6.3-forge-mc1.20.1.jar`).
+  - Upgraded bundled `tacz-mesh-loader` to `0.3.0` (`tacz-mesh-loader-forge-1.20.1-0.3.0.jar`).
+  - `TaCZ Overhaul 2.1` (Voxel Gore stripped, Java 17 bytecode) and `LRTactical 0.4.4` (Karambit removed, Flash Shield `-50%` speed) now run natively on TaCZ 1.2.0 without 1.1.8 compatibility shims.
 
 ### 🇧🇷 Português (BR)
 - **Padronização de Recoil EFT (`TarkovRecoilStandardizer`):**
@@ -19,10 +19,10 @@
 - **Ajustes em Launchers e HUD:**
   - Desabilitada a inclinação lateral ao agachar (pointside-aiming) em armas `rpg` / launchers.
   - Removida a vinheta 2D legada de artilheiro do BVP (agora tratada em 3D dentro do `SteelPact-SuperbWarfare`).
-- **Correções de compatibilidade TaCZ `1.1.8-hotfix2` para `TaCZ Overhaul 2.1` e `LRTactical 0.4.4`:**
-  - Remapeados `GunTime`, `GunFirePostEvent` (incluindo descritores de método) e `ClientAttachmentVariantIndex` (`TaczTimelessApiCompatMixin`).
-  - Convertidas 6 classes Java 21 (`65.0`) do `TaCZ_Overhaul_2.1.jar` para Java 17 (`61.0`), relaxados `require` de Mixins e removido `InspectRunnerAudio199` para eliminar o conflito de `@Redirect` com o `taczexpands`.
-  - Adicionados shims da API 1.2.0 em `LocalPlayerDataHolder`, `GunDisplayInstance`, `BedrockPart`, `ClientAssetsManager`, `AttachmentData` e `EntityUtil`.
+- **Migração completa para `TaCZ 1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix`:**
+  - `build.gradle` atualizado para compilar contra `tacz-forge-1.20.1-1.2.0-hotfix2.jar`, em conjunto com o `Arcana-1.4.2-loader-hybrid-hotfix.jar` oficial (o TaCZ 1.2.0 já embute o `simplebedrockmodel-2.6.3-forge-mc1.20.1.jar`).
+  - `tacz-mesh-loader` integrado atualizado para a versão `0.3.0` (`tacz-mesh-loader-forge-1.20.1-0.3.0.jar`).
+  - `TaCZ Overhaul 2.1` (sem Voxel Gore, bytecode Java 17) e `LRTactical 0.4.4` (sem Karambit, Flash Shield `-50%` velocidade) agora rodam nativamente no TaCZ 1.2.0, sem shims de 1.1.8.
 
 ---
 

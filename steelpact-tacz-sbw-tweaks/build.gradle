@@ -35,7 +35,7 @@ repositories {
 
 dependencies {
     compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/SteelPact-SuperbWarfare-0.8.9-spvp.1-mc1.20.1.jar')
-    compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/tacz-1.20.1-1.1.8-hotfix2.jar')
+    compileOnly files('C:/Users/deadg/AppData/Roaming/.minecraft/versions/steelpact 1.20.1/mods/tacz-forge-1.20.1-1.2.0-hotfix2.jar')
     compileOnly files('src/main/resources/META-INF/jarjar/TaCZ_Overhaul_2.1.jar')
     compileOnly files('src/main/resources/META-INF/jarjar/lrtactical-forge-1.20.1-0.4.4.jar')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'

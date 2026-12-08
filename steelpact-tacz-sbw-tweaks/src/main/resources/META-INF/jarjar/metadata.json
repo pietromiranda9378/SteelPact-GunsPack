@@ -6,10 +6,10 @@
         "artifact": "tacz-mesh-loader"
       },
       "version": {
-        "range": "[0.1.6,)",
-        "artifactVersion": "0.1.6"
+        "range": "[0.3.0,)",
+        "artifactVersion": "0.3.0"
       },
-      "path": "META-INF/jarjar/tacz-mesh-loader-forge-1.20.1-0.1.6.jar",
+      "path": "META-INF/jarjar/tacz-mesh-loader-forge-1.20.1-0.3.0.jar",
       "isObfuscated": true
     },
     {
