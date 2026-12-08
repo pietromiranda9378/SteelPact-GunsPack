@@ -4,7 +4,6 @@ import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.client.resource.index.ClientAttachmentIndex;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 
 import java.util.Optional;
 
@@ -15,8 +14,7 @@ import java.util.Optional;
 @Mixin(value = TimelessAPI.class, remap = false)
 public class TaczTimelessApiCompatMixin {
 
-    @Unique
-    private static Optional<ClientAttachmentIndex> getClientAttachmentVariantIndex(ItemStack stack) {
+    public static Optional<ClientAttachmentIndex> getClientAttachmentVariantIndex(ItemStack stack) {
         return Optional.empty();
     }
 }

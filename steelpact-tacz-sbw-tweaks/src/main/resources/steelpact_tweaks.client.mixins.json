@@ -29,8 +29,10 @@
     "OverhaulConditionBarMixin",
     "OverhaulExtrasScreenMixin",
     "TaczBedrockAnimatedModelCompatMixin",
+    "TaczBedrockPartCompatMixin",
     "TaczLocalPlayerDataHolderCompatMixin",
     "TaczClientAssetsManagerCompatMixin",
+    "TaczGunDisplayInstanceCompatMixin",
     "TaczTimelessApiCompatMixin",
     "GunAnimationStateContextMixin"
   ],
