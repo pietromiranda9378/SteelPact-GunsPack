@@ -20,6 +20,8 @@
     "OverhaulLimbStateMixin",
     "OverhaulLrMedicalMixin",
     "OverhaulMedicalRev101Mixin",
+    "OverhaulMagazinesMixin",
+    "OverhaulMagDataMixin",
     "ConsumableItemMixin",
     "ConsumableItemBarMixin",
     "ExplosionOverhaulCommonConfigMixin"
