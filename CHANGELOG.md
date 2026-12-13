@@ -1,5 +1,33 @@
 # Changelog
 
+## `[v0.8-alpha]` & `SteelPact-SuperbWarfare` Gun Rule — 2026-12-12
+
+### 🇺🇸 English
+- **Global Ammo Deduplication & EFT Debloat (`SteelPact-GunsPack-0.8-Alpha.zip`):**
+  - Applied the dedicated **Ammo Priority List**: `suffuse` (1) → `tacz` (2) → `cib` (3) → `arpi` (4) → `daffas_arsenal` (5) → `rfp` (6) → `qkl` (7) → `wyyc1991` (8) → `newpack` (9) → `ww` (10) → `hamster` (11) → `rebel` (12) → `rainforest` (13) → `maxstuff` (14) → `antiques` (15) → `kpp` (16) → `bhp` (17) → `eft` (18 - last).
+  - **EFT Ammo Debloat (`119` → `6` ammo IDs, `113` removed):** Removed 109 EFT ammo IDs covered by higher-priority packs (including `eft:127x54_sts130*` unified into `suffuse:12.7x55`) and 4 extra `9x21` variants; kept **`eft:9x21_sp10`** (`9x21mm Gyurza SP-10 (AP)`), **`eft:9x21_sp11`** (`9x21mm Gyurza SP-11 (FMJ)`), and all 4 **`.366 TKM`** rounds (`eft:366_ap` → `.366 TKM AP-M (AP)`, `eft:366_tkm_fmj` → `.366 TKM (FMJ)`, `eft:366_tkm_eko`, `eft:366_tkm_shotshell`).
+  - **Cross-Pack Deduplication:** Removed 24 duplicate ammo IDs from `newpack`, `tacz`, `arpi`, `cib`, `rfp`, `wyyc1991`, `daffas_arsenal`, `ww`, and `hamster`, plus unused `daffas_arsenal:water`, while preserving all other `0`-gun reserved IDs and all launcher/AT ammo (`rcp:at4msl`, `rcp:rpg26msl`, etc.).
+  - **106 Weapons Remapped:** Rebound 49 `eft`, 17 `newpack`, 7 `maxstuff`, 6 `cib`, 6 `hamster`, 6 `wyyc1991`, 5 `ww` (including `t100`/`t100l`/`t14` → `cib:8x22` 8x22mm Nambu), 4 `daffas_arsenal`, 4 `rfp`, 1 `arpi`, and 1 `tacz` (`taurus943` → `suffuse:.22wmr`) weapons (`375` redundant ammo index/data/recipe files removed).
+- **TaCZ `1.2.0` `ak12` & Launcher Priority:**
+  - Kept `tacz:ak12` alongside `maxstuff:ak12` and renamed `tacz:ak12` to **`AK-12 (MOD. 2012)`**.
+  - Formalized absolute top priority for `ts` (Vanguard), `murasamet` (KhanPowder), `rcp`, and `warsaw` on AT/RPG launchers.
+- **Superb Warfare (`SteelPact-SuperbWarfare`) Gun & Recipe Rule:**
+  - Hid 39 SBW guns from creative tabs/REI (keeping only `igla_9k38` and `javelin` visible) and removed all 41 SBW gun smithing & blueprint crafting recipes (`123` recipe files removed) ahead of future HBM Assembly Machine integration.
+
+### 🇧🇷 Português (BR)
+- **Deduplicação Global de Munições & Debloat do EFT (`SteelPact-GunsPack-0.8-Alpha.zip`):**
+  - Aplicada a **Lista de Prioridade de Munições**: `suffuse` (1) → `tacz` (2) → `cib` (3) → `arpi` (4) → `daffas_arsenal` (5) → `rfp` (6) → `qkl` (7) → `wyyc1991` (8) → `newpack` (9) → `ww` (10) → `hamster` (11) → `rebel` (12) → `rainforest` (13) → `maxstuff` (14) → `antiques` (15) → `kpp` (16) → `bhp` (17) → `eft` (18 - último).
+  - **Debloat do EFT (`119` → `6` munições, `113` removidas):** Removidas 109 munições cobertas por packs acima na prioridade (incluindo `eft:127x54_sts130*` unificada em `suffuse:12.7x55`) e 4 variantes extras de `9x21`; mantidas **`eft:9x21_sp10`** (`9x21mm Gyurza SP-10 (AP)`), **`eft:9x21_sp11`** (`9x21mm Gyurza SP-11 (FMJ)`) e todas as 4 de **`.366 TKM`** (`eft:366_ap` → `.366 TKM AP-M (AP)`, `eft:366_tkm_fmj` → `.366 TKM (FMJ)`, `eft:366_tkm_eko`, `eft:366_tkm_shotshell`).
+  - **Deduplicação entre todos os packs:** Removidos 24 IDs duplicados (`newpack`, `tacz`, `arpi`, `cib`, `rfp`, `wyyc1991`, `daffas_arsenal`, `ww`, `hamster`) e `daffas_arsenal:water`, preservando todas as demais munições mortas (`0 guns`) e todas as munições de launchers/ATs (`rcp:at4msl`, `rcp:rpg26msl`, etc.).
+  - **106 armas remapeadas:** `eft` (49), `newpack` (17), `maxstuff` (7), `cib` (6), `hamster` (6), `wyyc1991` (6), `ww` (5 — incluindo `t100`/`t100l`/`t14` → `cib:8x22`), `daffas_arsenal` (4), `rfp` (4), `arpi` (1) e `tacz` (1 — `taurus943` → `suffuse:.22wmr`), removendo `375` arquivos redundantes de index/data/recipe de munição.
+- **`tacz:ak12` (TaCZ 1.2.0) & Prioridade de Launchers:**
+  - Mantida `tacz:ak12` ao lado de `maxstuff:ak12`, renomeada para **`AK-12 (MOD. 2012)`**.
+  - Formalizada prioridade absoluta de `ts` (Vanguard), `murasamet` (KhanPowder), `rcp` e `warsaw` para lançadores/ATs.
+- **Regra do Superb Warfare (`SteelPact-SuperbWarfare`):**
+  - Ocultadas 39 armas do SBW das abas criativas/REI (mantendo apenas `igla_9k38` e `javelin` visíveis) e removidas todas as 41 receitas/blueprints de armas do SBW (`123` arquivos de receita removidos) para futura integração na Assembly Machine do HBM.
+
+---
+
 ## `[v0.7-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-08
 
 ### 🇺🇸 English

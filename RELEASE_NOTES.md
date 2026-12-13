@@ -1,17 +1,15 @@
-# SteelPact GunsPack `v0.7-alpha` + `Steel Pact Tacz/SBW Tweaks v1.2.0`
+# SteelPact GunsPack `v0.8-alpha`
 
 ### 🇺🇸 English
-- **Ballistics & Bullet Drop Fix:** Disabled `TaCZ Overhaul`'s `GameplayProfileMixin`, `GameSpeedRev7Mixin`, `AbsoluteSpeedStatRev12Mixin`, and `AbsoluteSpeedShotRev12Mixin` so weapons keep native TaCZ `1.2.0` + gunpack bullet gravity and velocity.
-- **TaCZ `1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix`:**
-  - Pairs `tacz-forge-1.20.1-1.2.0-hotfix2.jar` (bundles `simplebedrockmodel-2.6.3`) with `Arcana-1.4.2-loader-hybrid-hotfix.jar` and `tacz-mesh-loader-forge-1.20.1-0.3.0.jar`.
-- **All-in-One `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Jar-in-Jar):**
-  - Bundles `TaCZ_Overhaul_2.1.jar` (Voxel Gore removed, `InspectRunnerAudio199` & `HeavyBlastRev99Mixin` RPG crash fixed, `strongerRecoil` off by default), `lrtactical-forge-1.20.1-0.4.4.jar` (Karambit removed, Flash Shield `-50%` speed), `taczadditions-forge-1.20.1-1.3.7-hotfix2.jar`, and `tacz-mesh-loader-0.3.0`.
-  - Unified 3-tab `F8` menu (`Geral / HUD`, `TaCZ Overhaul`, `TaCZ Additions`), **Weapon Immersion System** selector (`1 = TaCZ Additions`, `2 = TaCZ Overhaul` default), and `HoldToCrawl = false` prone toggle.
+- **Global Ammo Deduplication & EFT Debloat (`SteelPact-GunsPack-0.8-Alpha.zip`):**
+  - Applied dedicated **Ammo Priority List** (`suffuse` #1 → `tacz` #2 → `cib` #3 → ... → `eft` #18), reducing EFT from `119` ammo IDs down to `6` (`eft:9x21_sp10` `9x21mm Gyurza SP-10 (AP)`, `eft:9x21_sp11` `9x21mm Gyurza SP-11 (FMJ)`, and all 4 `.366 TKM` variants).
+  - Removed 24 duplicate ammo IDs across `newpack`, `tacz`, `arpi`, `cib`, `rfp`, `wyyc1991`, `daffas_arsenal`, `ww`, and `hamster` plus `daffas_arsenal:water`, remapping **106 weapons** across 11 namespaces (`375` redundant ammo files removed) while keeping all launcher/AT and reserved `0`-gun ammo IDs.
+- **`tacz:ak12` Renamed:** Kept `tacz:ak12` from TaCZ `1.2.0` alongside `maxstuff:ak12` and renamed it to **`AK-12 (MOD. 2012)`**.
+- **Superb Warfare (`SteelPact-SuperbWarfare`):** Hid 39 SBW guns from creative tabs/REI (keeping only `igla_9k38` and `javelin` visible) and removed all 41 SBW gun crafting/blueprint recipes (`123` files) for future HBM Assembly Machine integration.
 
 ### 🇧🇷 Português (BR)
-- **Correção de Balística e Bullet Drop:** Desativados `GameplayProfileMixin`, `GameSpeedRev7Mixin`, `AbsoluteSpeedStatRev12Mixin` e `AbsoluteSpeedShotRev12Mixin` do `TaCZ Overhaul`, restaurando a gravidade e velocidade originais das balas.
-- **Stack `TaCZ 1.2.0-hotfix2` + `Arcana 1.4.2-loader-hybrid-hotfix`:**
-  - Roda com `tacz-forge-1.20.1-1.2.0-hotfix2.jar` (já embute `simplebedrockmodel-2.6.3`), `Arcana-1.4.2-loader-hybrid-hotfix.jar` e `tacz-mesh-loader-forge-1.20.1-0.3.0.jar`.
-- **Tudo embutido em `steelpact-tacz-sbw-tweaks-1.2.0.jar` (Jar-in-Jar):**
-  - Inclui `TaCZ_Overhaul_2.1.jar` (sem Voxel Gore, sem crash de RPG, `strongerRecoil` desligado por padrão), `lrtactical-forge-1.20.1-0.4.4.jar` (sem Karambit, Flash Shield `-50%` velocidade), `taczadditions-forge-1.20.1-1.3.7-hotfix2.jar` e `tacz-mesh-loader-0.3.0`.
-  - Menu `F8` unificado em 3 abas (`Geral / HUD`, `TaCZ Overhaul`, `TaCZ Additions`), seletor **Weapon Immersion System** (`1 = TaCZ Additions`, `2 = TaCZ Overhaul` padrão) e toggle de prone (`C` sem segurar).
+- **Deduplicação Global de Munições & Debloat do EFT (`SteelPact-GunsPack-0.8-Alpha.zip`):**
+  - Aplicada a **Lista de Prioridade de Munições** (`suffuse` #1 → `tacz` #2 → `cib` #3 → ... → `eft` #18), reduzindo o EFT de `119` para `6` munições (`eft:9x21_sp10` `9x21mm Gyurza SP-10 (AP)`, `eft:9x21_sp11` `9x21mm Gyurza SP-11 (FMJ)` e todas as 4 de `.366 TKM`).
+  - Removidas 24 munições duplicadas nos demais packs + `daffas_arsenal:water`, remapeando **106 armas** (`375` arquivos redundantes removidos) e mantendo todas as munições de launchers/ATs e reservas (`0 guns`).
+- **`tacz:ak12` Renomeada:** `tacz:ak12` (TaCZ `1.2.0`) mantida ao lado de `maxstuff:ak12` e renomeada para **`AK-12 (MOD. 2012)`**.
+- **Superb Warfare (`SteelPact-SuperbWarfare`):** 39 armas do SBW ocultadas das abas criativas/REI (mantendo apenas `igla_9k38` e `javelin` visíveis) e todas as 41 receitas/blueprints de armas do SBW removidas (`123` arquivos) para futura integração na Assembly Machine do HBM.
