@@ -50,7 +50,32 @@ public final class AmmoDebloatManager {
         if ("eft".equals(id.getNamespace())) {
             return !EFT_KEEP_AMMO.contains(id.getPath());
         }
+        if ("hamster".equals(id.getNamespace())) {
+            String p = id.getPath();
+            if (p.startsWith("compact_ammo") || p.startsWith("medium_ammo") || p.startsWith("long_ammo")) {
+                return true;
+            }
+        }
         return OTHER_REMOVE_AMMO.contains(id.toString());
+    }
+
+    public static ResourceLocation remapHamsterGunAmmo(ResourceLocation gunId) {
+        if (gunId == null || !"hamster".equals(gunId.getNamespace())) return null;
+        return switch (gunId.getPath()) {
+            case "sks" -> new ResourceLocation("tacz", "762x39");
+            case "berthier", "lebel1886", "mosin91", "martinihenry" -> new ResourceLocation("tacz", "762x54");
+            case "gew98", "mg1417", "madsen", "luger1906", "type4", "type99" -> new ResourceLocation("tacz", "792x57");
+            case "gras1874", "krag", "m1903", "m1garand", "p17", "sharps", "win1894" -> new ResourceLocation("tacz", "30_06");
+            case "smle_mk3" -> new ResourceLocation("ww", "303");
+            case "hellriegelm1915", "lugerp08", "mp18", "smg0818" -> new ResourceLocation("tacz", "9mm");
+            case "makarov" -> new ResourceLocation("wyyc1991", "9x18");
+            case "annihilator", "colt1873", "m1879revolver", "remington1875", "remington1890",
+                 "sw_mk2", "sw_mk2_41", "webley" -> new ResourceLocation("tacz", "45acp");
+            case "coltm1851", "coltm1892", "coltm1892pair", "nagantcarbine", "nagantm1895",
+                 "pedersendevicegun", "win1873" -> new ResourceLocation("tacz", "357mag");
+            case "bergman1896" -> new ResourceLocation("tacz", "762x25");
+            default -> null;
+        };
     }
 
     public static ResourceLocation remapAmmo(ResourceLocation id) {
@@ -137,7 +162,7 @@ public final class AmmoDebloatManager {
     private static void remapCommonGuns() {
         try {
             for (Map.Entry<ResourceLocation, CommonGunIndex> entry : TimelessAPI.getAllCommonGunIndex()) {
-                remapGunData(entry.getValue().getGunData());
+                remapGunData(entry.getKey(), entry.getValue().getGunData());
             }
         } catch (Throwable ignored) {
         }
@@ -147,16 +172,19 @@ public final class AmmoDebloatManager {
         try {
             ClientIndexManager.AMMO_INDEX.keySet().removeIf(AmmoDebloatManager::isRemovedAmmo);
             for (Map.Entry<ResourceLocation, ClientGunIndex> entry : ClientIndexManager.getAllGuns()) {
-                remapGunData(entry.getValue().getGunData());
+                remapGunData(entry.getKey(), entry.getValue().getGunData());
             }
         } catch (Throwable ignored) {
         }
     }
 
-    private static void remapGunData(GunData data) {
+    private static void remapGunData(ResourceLocation gunId, GunData data) {
         if (data == null) return;
         ResourceLocation cur = data.getAmmoId();
-        ResourceLocation mapped = remapAmmo(cur);
+        ResourceLocation mapped = remapHamsterGunAmmo(gunId);
+        if (mapped == null) {
+            mapped = remapAmmo(cur);
+        }
         if (mapped == null || mapped.equals(cur)) return;
         if (ammoIdField == null && !fieldLookupFailed) {
             try {

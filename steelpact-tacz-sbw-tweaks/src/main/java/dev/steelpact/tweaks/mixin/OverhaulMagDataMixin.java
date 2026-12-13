@@ -1,5 +1,6 @@
 package dev.steelpact.tweaks.mixin;
 
+import com.tacz.guns.resource.index.CommonGunIndex;
 import dev.steelpact.tweaks.MagazineFamilyRegistry;
 import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Final;
@@ -19,6 +20,13 @@ public abstract class OverhaulMagDataMixin {
     @Shadow
     @Final
     private int capacity;
+
+    @Inject(method = "supported", at = @At("HEAD"), cancellable = true)
+    private static void steelpact$disableMagForHamsterSks(ResourceLocation gunId, CommonGunIndex index, CallbackInfoReturnable<Boolean> cir) {
+        if (gunId != null && "hamster".equals(gunId.getNamespace()) && "sks".equals(gunId.getPath())) {
+            cir.setReturnValue(false);
+        }
+    }
 
     @Inject(method = "name", at = @At("HEAD"), cancellable = true)
     private void steelpact$familyMagDisplayName(CallbackInfoReturnable<String> cir) {

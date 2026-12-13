@@ -79,20 +79,29 @@ public final class BallisticsStandardizer {
 
             Map<InaccuracyType, Float> inacc = data.getInaccuracy();
             if (inacc != null) {
-                float maxAim = switch (type) {
-                    case "sniper" -> 0.004f;
-                    case "rifle" -> 0.012f;
-                    case "mg" -> 0.020f;
-                    case "smg" -> 0.030f;
-                    case "pistol" -> 0.045f;
-                    case "shotgun" -> 0.080f;
-                    default -> 0.015f;
-                };
-                clampMax(inacc, InaccuracyType.AIM, maxAim);
-                clampMax(inacc, InaccuracyType.STAND, "shotgun".equals(type) ? 1.4f : 0.75f);
-                clampMax(inacc, InaccuracyType.MOVE, "shotgun".equals(type) ? 1.6f : 0.90f);
-                clampMax(inacc, InaccuracyType.SNEAK, "shotgun".equals(type) ? 1.1f : 0.45f);
-                clampMax(inacc, InaccuracyType.LIE, "shotgun".equals(type) ? 0.8f : 0.15f);
+                boolean isBuckshot = "shotgun".equals(type) && bullet != null && bullet.getBulletAmount() > 1;
+                if (isBuckshot) {
+                    clampMinMax(inacc, InaccuracyType.AIM, 1.85f, 3.20f);
+                    clampMinMax(inacc, InaccuracyType.STAND, 2.60f, 4.20f);
+                    clampMinMax(inacc, InaccuracyType.MOVE, 3.00f, 4.60f);
+                    clampMinMax(inacc, InaccuracyType.SNEAK, 2.20f, 3.60f);
+                    clampMinMax(inacc, InaccuracyType.LIE, 1.90f, 3.20f);
+                } else {
+                    float maxAim = switch (type) {
+                        case "sniper" -> 0.004f;
+                        case "rifle" -> 0.012f;
+                        case "mg" -> 0.020f;
+                        case "smg" -> 0.030f;
+                        case "pistol" -> 0.045f;
+                        case "shotgun" -> 0.080f;
+                        default -> 0.015f;
+                    };
+                    clampMax(inacc, InaccuracyType.AIM, maxAim);
+                    clampMax(inacc, InaccuracyType.STAND, "shotgun".equals(type) ? 1.4f : 0.75f);
+                    clampMax(inacc, InaccuracyType.MOVE, "shotgun".equals(type) ? 1.6f : 0.90f);
+                    clampMax(inacc, InaccuracyType.SNEAK, "shotgun".equals(type) ? 1.1f : 0.45f);
+                    clampMax(inacc, InaccuracyType.LIE, "shotgun".equals(type) ? 0.8f : 0.15f);
+                }
             }
             updated++;
         }
@@ -100,6 +109,14 @@ public final class BallisticsStandardizer {
         if (updated > 0) {
             LOGGER.info("[SteelPact Tweaks] Normalized ballistics (real speed, gravity=0.0245, ADS accuracy) for {} firearms", updated);
         }
+    }
+
+    private static void clampMinMax(Map<InaccuracyType, Float> map, InaccuracyType key, float minVal, float maxVal) {
+        Float cur = map.get(key);
+        float v = cur == null ? minVal : cur;
+        if (v < minVal) v = minVal;
+        if (v > maxVal) v = maxVal;
+        map.put(key, v);
     }
 
     private static void clampMax(Map<InaccuracyType, Float> map, InaccuracyType key, float maxVal) {

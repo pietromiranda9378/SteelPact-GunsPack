@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HumanoidArmorLayerMixin {
     @Inject(method = "setPartVisibility", at = @At("TAIL"))
     private void steelpact$hideFppUniformSleeves(HumanoidModel<?> model, EquipmentSlot slot, CallbackInfo ci) {
-        if (slot == EquipmentSlot.CHEST && FppArmHider.isRenderingOwnFppBodyWithGun()) {
+        if ((slot == EquipmentSlot.CHEST || slot == EquipmentSlot.LEGS) && FppArmHider.isRenderingOwnFppBodyWithGun()) {
             model.leftArm.visible = false;
             model.rightArm.visible = false;
         }

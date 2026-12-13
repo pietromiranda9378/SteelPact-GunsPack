@@ -1,5 +1,21 @@
 # Changelog
 
+## `[v0.14-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-13
+
+### 🇺🇸 English
+- **`hamster:sks` Magazine Exception:** Disabled TaCZ Overhaul magazines specifically for `hamster:sks` (internal box / loose ammo), keeping all other SKS models on magazines.
+- **`hamster` Real Caliber Remap:** Remapped 40 `hamster` guns from generic `compact_ammo` / `medium_ammo` / `long_ammo` to real calibers (`tacz:762x39`, `tacz:762x54`, `tacz:792x57`, `tacz:30_06`, `ww:303`, `tacz:9mm`, `wyyc1991:9x18`, `tacz:45acp`, `tacz:357mag`, `tacz:762x25`) in both the content pack and `AmmoDebloatManager`, purging the generic ammo IDs.
+- **Buckshot Spread Fix:** Enforced minimum pellet dispersion (`AIM >= 1.85`, `STAND >= 2.60`) in `BallisticsStandardizer` for multi-pellet buckshot shotguns while keeping slug shotguns accurate.
+- **FPP Uniform Sleeves & `SteelPact Uniforms` Jar-in-Jar:** Fixed `TapArmorClientHelper` resetting arm visibility after `setPartVisibility` and expanded `HumanoidArmorLayerMixin` (`CHEST` + `LEGS`) so uniform sleeves stay invisible in first-person when holding TaCZ/SBW firearms; renamed Ganesha Uniforms to **SteelPact Uniforms** and embedded `tap-ganesha-armors-1.0.0.jar` Jar-in-Jar inside `steelpact-tacz-sbw-tweaks-1.2.0.jar`.
+
+### 🇧🇷 Português (BR)
+- **Exceção de Magazine na `hamster:sks`:** Desativado o uso de magazines do TaCZ Overhaul apenas para a `hamster:sks` (alimentação direta por munição), mantendo as demais SKS com carregador.
+- **Remapeamento Real do Pack `hamster`:** Remapeadas 40 armas do pack `hamster` de `compact_ammo` / `medium_ammo` / `long_ammo` para calibres reais (`tacz:762x39`, `tacz:762x54`, `tacz:792x57`, `tacz:30_06`, `ww:303`, `tacz:9mm`, `wyyc1991:9x18`, `tacz:45acp`, `tacz:357mag`, `tacz:762x25`) no ZIP e no `AmmoDebloatManager`, removendo as munições genéricas.
+- **Dispersão de Buckshot nas Shotguns:** Garantida dispersão mínima (`AIM >= 1.85`, `STAND >= 2.60`) no `BallisticsStandardizer` para shotguns de múltiplos projéteis (*buckshot*), preservando precisão em *slugs*.
+- **Mangas FPP Invisíveis & `SteelPact Uniforms` Embutido:** Corrigido `TapArmorClientHelper` (que reativava os braços após `setPartVisibility`) e expandido `HumanoidArmorLayerMixin` (`CHEST` + `LEGS`) para ocultar as mangas dos uniformes em 1ª pessoa ao segurar armas TaCZ/SBW; renomeado para **SteelPact Uniforms** e embutido via Jar-in-Jar dentro do `steelpact-tacz-sbw-tweaks-1.2.0.jar`.
+
+---
+
 ## `[v0.13-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-13
 
 ### 🇺🇸 English
