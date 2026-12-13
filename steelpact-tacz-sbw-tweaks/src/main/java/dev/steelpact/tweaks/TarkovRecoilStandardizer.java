@@ -89,8 +89,9 @@ public final class TarkovRecoilStandardizer {
 
             GunRecoil template = resolveTemplate(index.getType());
             if (template != null) {
-                target.setPitch(copyFrames(template.getPitch()));
-                target.setYaw(copyFrames(template.getYaw()));
+                float scale = gunId.getPath().toLowerCase(Locale.ROOT).contains("fal") ? 0.62f : 1.0f;
+                target.setPitch(copyFrames(template.getPitch(), scale));
+                target.setYaw(copyFrames(template.getYaw(), scale));
                 applied++;
             }
         }
@@ -209,14 +210,18 @@ public final class TarkovRecoilStandardizer {
         return recoil;
     }
 
-    private static GunRecoilKeyFrame[] copyFrames(GunRecoilKeyFrame[] src) {
+    private static GunRecoilKeyFrame[] copyFrames(GunRecoilKeyFrame[] src, float scale) {
         if (src == null) {
             return new GunRecoilKeyFrame[0];
         }
         GunRecoilKeyFrame[] copy = new GunRecoilKeyFrame[src.length];
         for (int i = 0; i < src.length; i++) {
             float[] val = src[i].getValue();
-            copy[i] = kf(src[i].getTime(), val != null && val.length > 0 ? val[0] : 0f, val != null && val.length > 1 ? val[1] : 0f);
+            copy[i] = kf(
+                src[i].getTime(),
+                val != null && val.length > 0 ? val[0] * scale : 0f,
+                val != null && val.length > 1 ? val[1] * scale : 0f
+            );
         }
         return copy;
     }

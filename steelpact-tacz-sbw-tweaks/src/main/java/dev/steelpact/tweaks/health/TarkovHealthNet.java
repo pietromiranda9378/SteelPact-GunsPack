@@ -39,6 +39,11 @@ public final class TarkovHealthNet {
             .decoder(SelectLimbPacket::decode)
             .consumerMainThread(SelectLimbPacket::handle)
             .add();
+        CHANNEL.messageBuilder(BlackoutPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(BlackoutPacket::encode)
+            .decoder(BlackoutPacket::decode)
+            .consumerMainThread(BlackoutPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -52,6 +57,11 @@ public final class TarkovHealthNet {
 
     public static void sendSelectLimb(int limb) {
         CHANNEL.sendToServer(new SelectLimbPacket(limb));
+    }
+
+    public static void sendBlackout(ServerPlayer player, int fadeInTicks, int holdTicks, int fadeOutTicks) {
+        if (player == null) return;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BlackoutPacket(fadeInTicks, holdTicks, fadeOutTicks));
     }
 
     public static final class SyncPacket {
@@ -153,6 +163,35 @@ public final class TarkovHealthNet {
                     TarkovHealthHandler.setPreferredLimb(player, msg.limb);
                 }
             });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static final class BlackoutPacket {
+        private final int fadeInTicks;
+        private final int holdTicks;
+        private final int fadeOutTicks;
+
+        public BlackoutPacket(int fadeInTicks, int holdTicks, int fadeOutTicks) {
+            this.fadeInTicks = fadeInTicks;
+            this.holdTicks = holdTicks;
+            this.fadeOutTicks = fadeOutTicks;
+        }
+
+        public static void encode(BlackoutPacket msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.fadeInTicks);
+            buf.writeVarInt(msg.holdTicks);
+            buf.writeVarInt(msg.fadeOutTicks);
+        }
+
+        public static BlackoutPacket decode(FriendlyByteBuf buf) {
+            return new BlackoutPacket(buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
+        }
+
+        public static void handle(BlackoutPacket msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() ->
+                VehicleBlackoutClient.trigger(msg.fadeInTicks, msg.holdTicks, msg.fadeOutTicks)
+            );
             ctx.get().setPacketHandled(true);
         }
     }

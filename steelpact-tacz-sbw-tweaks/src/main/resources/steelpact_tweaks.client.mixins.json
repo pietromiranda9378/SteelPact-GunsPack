@@ -32,16 +32,20 @@
     "GunItemRendererWrapperMixin",
     "OverhaulDofSettingsMixin",
     "OverhaulStandaloneBodyMixin",
+    "HumanoidArmorLayerMixin",
     "OverhaulConditionBarMixin",
     "OverhaulExtrasScreenMixin",
     "OverhaulScopeClientConfigMixin",
     "OverhaulFreeAimConfigMixin",
     "OverhaulAimRecoilMixin",
+    "GunRecoilMixin",
     "TaczAdditionsFreeAimMixin",
     "GunAnimationStateContextMixin",
     "OverhaulLimbHudMixin",
     "OverhaulMedicalScreenMixin",
-    "ExplosionOverhaulClientConfigMixin"
+    "ExplosionOverhaulClientConfigMixin",
+    "MouseHandlerBlackoutMixin",
+    "OptionsSoundMuffleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

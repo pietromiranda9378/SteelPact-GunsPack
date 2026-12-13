@@ -4,9 +4,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.tacz.guns.api.TimelessAPI;
 import dev.steelpact.tweaks.armor.SteelPactItems;
 import dev.steelpact.tweaks.health.MedicalItemClientHandler;
+import dev.steelpact.tweaks.health.OverpressureHandler;
 import dev.steelpact.tweaks.health.TarkovHealthHandler;
 import dev.steelpact.tweaks.health.TarkovHealthNet;
 import dev.steelpact.tweaks.health.TarkovHealthScreen;
+import dev.steelpact.tweaks.health.VehicleBlackoutClient;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -48,7 +50,15 @@ public class SteelPactTweaksMod {
         SteelPactItems.register(modBus);
         modBus.addListener(EventPriority.LOWEST, this::onBuildCreativeTabContents);
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
+        MinecraftForge.EVENT_BUS.addListener(this::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerLogout);
+        MinecraftForge.EVENT_BUS.addListener(HeavyWeaponAndPoseHandler::onGunShoot);
+        MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onExplosionDetonate);
+        MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onProjectileImpact);
+        MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onEntityMount);
+        MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onPlayerInteract);
+        MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onAttackEntity);
+        MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onUseItemStart);
         MinecraftForge.EVENT_BUS.addListener(TarkovHealthHandler::onEntityHurtByGun);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
@@ -60,6 +70,10 @@ public class SteelPactTweaksMod {
             modBus.addListener(MedicalItemClientHandler::onRegisterItemDecorations);
             MinecraftForge.EVENT_BUS.addListener(this::onClientTick);
             MinecraftForge.EVENT_BUS.addListener(MedicalItemClientHandler::onItemTooltip);
+            MinecraftForge.EVENT_BUS.addListener(RealDeathHandler::onScreenRenderPost);
+            MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onRenderOverlayPost);
+            MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onMovementInput);
+            MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onInteractionKey);
         }
     }
 
@@ -122,16 +136,26 @@ public class SteelPactTweaksMod {
         }
     }
 
+    private void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        HeavyWeaponAndPoseHandler.updateHeavyWeaponSlowness(event.player);
+    }
+
     private void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         TarkovRecoilStandardizer.ensureApplied();
+        BallisticsStandardizer.ensureApplied();
         AmmoDebloatManager.ensureApplied();
+        OverpressureHandler.onServerTick();
     }
 
     private void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         TarkovRecoilStandardizer.ensureApplied();
+        BallisticsStandardizer.ensureApplied();
         AmmoDebloatManager.ensureApplied();
+        RealDeathHandler.onClientTick();
+        VehicleBlackoutClient.onClientTick();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
         while (openConfigKey != null && openConfigKey.consumeClick()) {
