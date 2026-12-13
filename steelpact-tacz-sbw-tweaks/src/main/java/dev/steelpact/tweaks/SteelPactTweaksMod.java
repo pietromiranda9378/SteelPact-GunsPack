@@ -2,6 +2,7 @@ package dev.steelpact.tweaks;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.tacz.guns.api.TimelessAPI;
+import dev.steelpact.tweaks.armor.BallisticArmorHandler;
 import dev.steelpact.tweaks.armor.SteelPactItems;
 import dev.steelpact.tweaks.health.MedicalItemClientHandler;
 import dev.steelpact.tweaks.health.OverpressureHandler;
@@ -59,6 +60,7 @@ public class SteelPactTweaksMod {
         MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onPlayerInteract);
         MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onAttackEntity);
         MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onUseItemStart);
+        MinecraftForge.EVENT_BUS.register(BallisticArmorHandler.class);
         MinecraftForge.EVENT_BUS.addListener(TarkovHealthHandler::onEntityHurtByGun);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
