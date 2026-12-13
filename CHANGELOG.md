@@ -1,5 +1,27 @@
 # Changelog
 
+## `[v0.13-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-13
+
+### 🇺🇸 English
+- **Startup Crash Fix:** Replaced `OverhaulExtraOptionsMixin` with safe reflection sync (`syncExtraOptionsOnce`) so `vn.taczdof.extras.ExtraOptions` no longer triggers `MixinTargetAlreadyLoadedException`.
+- **TaCZ Overhaul Scope & Magazine System:**
+  - Disabled scope DOF blur (`OverhaulDofSettingsMixin`).
+  - Unified TaCZ Overhaul magazines by shared real-world platform (`MagazineFamilyRegistry`, `OverhaulMagazinesMixin`, `OverhaulMagDataMixin`): `STANAG 5.56x45mm`, `AK-74 5.45x39mm`, `AKM 7.62x39mm`, `SVD 7.62x54mmR`, `SR-25 / AR-10`, `FN FAL`, `HK G3`, `Glock 9x19mm`, `HK MP5`, `AS VAL / VSS`, `P90`, and `MP7`.
+- **Weapon Deduplication & Ballistic Combat:**
+  - Removed 5 exact duplicate guns (`tacz:rpg7`, `rainforest:at4`, `daffas_arsenal:m79sohrt`, `cib:nova`, `newpack:m1903`) and renamed `daffas_arsenal:nova` to **`BENELLI N4 NOVA`**.
+  - Implemented `BallisticArmorHandler` (Curios thorax-only plates, exposed arms/legs, helmet ricochet `55%/45%/35%`, Altyn absorption `3` pistol / `1` rifle), `BallisticsStandardizer` (real muzzle velocities + `gravity=0.0245`, excluding `rpg`), `HeavyWeaponAndPoseHandler` (Rabasya HMGs/Mk19/M2/DShK slowness, crouch/prone gate, 1-block low-wall rest, prone AR/LMG/Sniper/DMR recoil bonus), `OverpressureHandler` + `VehicleBlackoutClient` (HE/AP vehicle overpressure & blackout), `FppArmHider`, and `RealDeathHandler`.
+
+### 🇧🇷 Português (BR)
+- **Correção de Crash na Inicialização:** Substituído `OverhaulExtraOptionsMixin` por sincronização direta via reflexão (`syncExtraOptionsOnce`), eliminando `MixinTargetAlreadyLoadedException` em `ExtraOptions`.
+- **Scopes & Magazines (`TaCZ Overhaul`):**
+  - Removido o blur de scopes (`OverhaulDofSettingsMixin`).
+  - Unificação/deduplicação de magazines por família real (`MagazineFamilyRegistry`, `OverhaulMagazinesMixin`, `OverhaulMagDataMixin`), permitindo compartilhamento entre modelos de SVD, STANAG 5,56 (`M4A1`/`HK416`/`SCAR-L`/`M16`), AK-74, AKM, Glock, MP5, etc.
+- **Deduplicação de Armas & Combate Balístico:**
+  - Removidas 5 duplicatas exatas (`tacz:rpg7`, `rainforest:at4`, `daffas_arsenal:m79sohrt`, `cib:nova`, `newpack:m1903`) e renomeada `daffas_arsenal:nova` para **`BENELLI N4 NOVA`**.
+  - Implementados `BallisticArmorHandler` (placas Curios só no tórax, membros expostos, ricochete de capacetes e Altyn), `BallisticsStandardizer` (velocidade real + `gravity=0.0245`, sem mexer em RPGs), `HeavyWeaponAndPoseHandler` (armas pesadas Rabasya, apoio em mureta, bônus deitado), `OverpressureHandler` + `VehicleBlackoutClient` (overpressure + desmaio em veículos), `FppArmHider` e `RealDeathHandler`.
+
+---
+
 ## `[v0.8-alpha]` & `SteelPact-SuperbWarfare` Gun Rule — 2026-12-12
 
 ### 🇺🇸 English

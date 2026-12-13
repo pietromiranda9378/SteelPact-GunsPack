@@ -13,7 +13,6 @@
     "OverhaulGunJamMixin",
     "OverhaulGunRepairMixin",
     "OverhaulExtrasMixin",
-    "OverhaulExtraOptionsMixin",
     "LrFlashShieldMixin",
     "LrModItemsMixin",
     "OverhaulLimbSystemMixin",

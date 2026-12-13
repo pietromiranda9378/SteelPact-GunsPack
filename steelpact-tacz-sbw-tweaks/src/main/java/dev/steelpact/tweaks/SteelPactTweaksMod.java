@@ -144,8 +144,29 @@ public class SteelPactTweaksMod {
         HeavyWeaponAndPoseHandler.updateHeavyWeaponSlowness(event.player);
     }
 
+    private static boolean syncedExtraOptions = false;
+
+    private static void syncExtraOptionsOnce() {
+        if (syncedExtraOptions) return;
+        syncedExtraOptions = true;
+        try {
+            boolean val = TweaksCommonConfig.OVERHAUL_RELOAD_WHILE_SPRINTING.get();
+            Class<?> cls = Class.forName("vn.taczdof.extras.ExtraOptions");
+            var fVals = cls.getDeclaredField("VALUES");
+            fVals.setAccessible(true);
+            var props = (java.util.Properties) fVals.get(null);
+            if (props != null) props.setProperty("reloadWhileSprinting", Boolean.toString(val));
+            var fDefs = cls.getDeclaredField("DEFAULTS");
+            fDefs.setAccessible(true);
+            var defs = (java.util.Properties) fDefs.get(null);
+            if (defs != null) defs.setProperty("reloadWhileSprinting", Boolean.toString(val));
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        syncExtraOptionsOnce();
         TarkovRecoilStandardizer.ensureApplied();
         BallisticsStandardizer.ensureApplied();
         AmmoDebloatManager.ensureApplied();
