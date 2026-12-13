@@ -2,7 +2,14 @@ package dev.steelpact.tweaks;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.tacz.guns.api.TimelessAPI;
+import dev.steelpact.tweaks.armor.SteelPactItems;
+import dev.steelpact.tweaks.health.MedicalItemClientHandler;
+import dev.steelpact.tweaks.health.TarkovHealthHandler;
+import dev.steelpact.tweaks.health.TarkovHealthNet;
+import dev.steelpact.tweaks.health.TarkovHealthScreen;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -30,14 +37,18 @@ import java.util.Map;
 public class SteelPactTweaksMod {
     public static final String MOD_ID = "steelpact_tweaks";
     public static KeyMapping openConfigKey;
+    public static KeyMapping openHealthKey;
 
     public SteelPactTweaksMod() {
+        TarkovHealthNet.init();
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, TweaksConfig.SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TweaksCommonConfig.SPEC);
 
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        SteelPactItems.register(modBus);
         modBus.addListener(EventPriority.LOWEST, this::onBuildCreativeTabContents);
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
+        MinecraftForge.EVENT_BUS.addListener(this::onPlayerLogout);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ModLoadingContext.get().registerExtensionPoint(
@@ -45,7 +56,9 @@ public class SteelPactTweaksMod {
                 () -> new ConfigScreenHandler.ConfigScreenFactory((mc, parent) -> new TweaksConfigScreen(parent))
             );
             modBus.addListener(this::onRegisterKeyMappings);
+            modBus.addListener(MedicalItemClientHandler::onRegisterItemDecorations);
             MinecraftForge.EVENT_BUS.addListener(this::onClientTick);
+            MinecraftForge.EVENT_BUS.addListener(MedicalItemClientHandler::onItemTooltip);
         }
     }
 
@@ -58,6 +71,13 @@ public class SteelPactTweaksMod {
             ItemStack stack = entry.getKey();
             if (stack.hasTag() && stack.getTag().contains("MeleeWeaponId")) {
                 if ("lrtactical:karambit".equals(stack.getTag().getString("MeleeWeaponId"))) {
+                    toRemove.add(stack);
+                    continue;
+                }
+            }
+            if (stack.hasTag() && stack.getTag().contains("AmmoId")) {
+                ResourceLocation ammoId = ResourceLocation.tryParse(stack.getTag().getString("AmmoId"));
+                if (AmmoDebloatManager.isRemovedAmmo(ammoId)) {
                     toRemove.add(stack);
                     continue;
                 }
@@ -85,20 +105,41 @@ public class SteelPactTweaksMod {
             "Steel Pact Tacz/SBW Tweaks"
         );
         event.register(openConfigKey);
+        openHealthKey = new KeyMapping(
+            "key.steelpact_tweaks.open_health",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_H,
+            "Steel Pact Tacz/SBW Tweaks"
+        );
+        event.register(openHealthKey);
+    }
+
+    private void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            TarkovHealthHandler.onPlayerLogout(player);
+        }
     }
 
     private void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         TarkovRecoilStandardizer.ensureApplied();
+        AmmoDebloatManager.ensureApplied();
     }
 
     private void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         TarkovRecoilStandardizer.ensureApplied();
+        AmmoDebloatManager.ensureApplied();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
         while (openConfigKey != null && openConfigKey.consumeClick()) {
             mc.setScreen(new TweaksConfigScreen(null));
+        }
+        while (openHealthKey != null && openHealthKey.consumeClick()) {
+            if (TarkovHealthHandler.isEnabled()) {
+                mc.setScreen(new TarkovHealthScreen());
+            }
         }
     }
 }
