@@ -102,8 +102,9 @@ public class SteelPactTweaksMod {
             if (stack.hasTag() && stack.getTag().contains("GunId")) {
                 ResourceLocation gunId = ResourceLocation.tryParse(stack.getTag().getString("GunId"));
                 if (gunId != null
-                        && TimelessAPI.getCommonGunIndex(gunId).isEmpty()
-                        && TimelessAPI.getClientGunIndex(gunId).isEmpty()) {
+                        && (GunDebloatManager.isRemovedGun(gunId)
+                            || (TimelessAPI.getCommonGunIndex(gunId).isEmpty()
+                                && TimelessAPI.getClientGunIndex(gunId).isEmpty()))) {
                     toRemove.add(stack);
                 }
             }
@@ -148,6 +149,7 @@ public class SteelPactTweaksMod {
         TarkovRecoilStandardizer.ensureApplied();
         BallisticsStandardizer.ensureApplied();
         AmmoDebloatManager.ensureApplied();
+        GunDebloatManager.ensureApplied();
         OverpressureHandler.onServerTick();
     }
 
@@ -156,6 +158,7 @@ public class SteelPactTweaksMod {
         TarkovRecoilStandardizer.ensureApplied();
         BallisticsStandardizer.ensureApplied();
         AmmoDebloatManager.ensureApplied();
+        GunDebloatManager.ensureApplied();
         RealDeathHandler.onClientTick();
         VehicleBlackoutClient.onClientTick();
         Minecraft mc = Minecraft.getInstance();
