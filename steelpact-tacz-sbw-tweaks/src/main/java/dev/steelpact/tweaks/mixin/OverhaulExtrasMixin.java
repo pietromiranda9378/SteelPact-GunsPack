@@ -34,10 +34,7 @@ public abstract class OverhaulExtrasMixin {
 
     @Inject(method = "stamina", at = @At("HEAD"), cancellable = true)
     private static void steelpact$gateStamina(CallbackInfoReturnable<Boolean> cir) {
-        try {
-            cir.setReturnValue(TweaksCommonConfig.OVERHAUL_STAMINA.get());
-        } catch (Exception ignored) {
-        }
+        cir.setReturnValue(false);
     }
 
     @Inject(method = "magazine", at = @At("HEAD"), cancellable = true)

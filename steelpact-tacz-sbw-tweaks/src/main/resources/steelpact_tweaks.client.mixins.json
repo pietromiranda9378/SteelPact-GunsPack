@@ -13,8 +13,16 @@
     "OverhaulGunJamMixin",
     "OverhaulGunRepairMixin",
     "OverhaulExtrasMixin",
+    "OverhaulExtraOptionsMixin",
     "LrFlashShieldMixin",
-    "LrModItemsMixin"
+    "LrModItemsMixin",
+    "OverhaulLimbSystemMixin",
+    "OverhaulLimbStateMixin",
+    "OverhaulLrMedicalMixin",
+    "OverhaulMedicalRev101Mixin",
+    "ConsumableItemMixin",
+    "ConsumableItemBarMixin",
+    "ExplosionOverhaulCommonConfigMixin"
   ],
   "client": [
     "TaczCrosshairMixin",
@@ -30,7 +38,10 @@
     "OverhaulFreeAimConfigMixin",
     "OverhaulAimRecoilMixin",
     "TaczAdditionsFreeAimMixin",
-    "GunAnimationStateContextMixin"
+    "GunAnimationStateContextMixin",
+    "OverhaulLimbHudMixin",
+    "OverhaulMedicalScreenMixin",
+    "ExplosionOverhaulClientConfigMixin"
   ],
   "injectors": {
     "defaultRequire": 1

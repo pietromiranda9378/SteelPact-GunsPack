@@ -1,0 +1,10 @@
+{
+  "itemGroup.steelpact_tweaks.ballistic_plates": "SteelPact: Ballistic Plates",
+  "curios.identifier.ballistic_plate": "Ballistic Plate",
+  "item.steelpact_tweaks.ballistic_plate_nij_1": "Ballistic Plate NIJ I (Obsolete)",
+  "item.steelpact_tweaks.ballistic_plate_nij_2a": "Ballistic Plate NIJ IIA (Obsolete)",
+  "item.steelpact_tweaks.ballistic_plate_nij_2": "Ballistic Plate NIJ II",
+  "item.steelpact_tweaks.ballistic_plate_nij_3a": "Ballistic Plate NIJ IIIA",
+  "item.steelpact_tweaks.ballistic_plate_nij_3": "Ballistic Plate NIJ III",
+  "item.steelpact_tweaks.ballistic_plate_nij_4": "Ballistic Plate NIJ IV"
+}

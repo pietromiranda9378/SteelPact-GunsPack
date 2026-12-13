@@ -1,0 +1,159 @@
+package dev.steelpact.tweaks.health;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.util.function.Supplier;
+
+public final class TarkovHealthNet {
+    private static final String PROTOCOL = "1";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+        new ResourceLocation("steelpact_tweaks", "tarkov_health"),
+        () -> PROTOCOL,
+        PROTOCOL::equals,
+        PROTOCOL::equals
+    );
+
+    private static volatile TarkovLimbStatus clientStatus = new TarkovLimbStatus();
+    private static boolean initialized = false;
+
+    private TarkovHealthNet() {}
+
+    public static void init() {
+        if (initialized) return;
+        initialized = true;
+        int id = 0;
+        CHANNEL.messageBuilder(SyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(SyncPacket::encode)
+            .decoder(SyncPacket::decode)
+            .consumerMainThread(SyncPacket::handle)
+            .add();
+        CHANNEL.messageBuilder(SelectLimbPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(SelectLimbPacket::encode)
+            .decoder(SelectLimbPacket::decode)
+            .consumerMainThread(SelectLimbPacket::handle)
+            .add();
+    }
+
+    public static TarkovLimbStatus clientStatus() {
+        return clientStatus;
+    }
+
+    public static void sendToPlayer(ServerPlayer player, TarkovLimbStatus status) {
+        if (player == null || status == null) return;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SyncPacket(status));
+    }
+
+    public static void sendSelectLimb(int limb) {
+        CHANNEL.sendToServer(new SelectLimbPacket(limb));
+    }
+
+    public static final class SyncPacket {
+        private final int[] hp = new int[TarkovLimbStatus.LIMB_COUNT];
+        private final int[] maxHp = new int[TarkovLimbStatus.LIMB_COUNT];
+        private final int lightBleedMask;
+        private final int heavyBleedMask;
+        private final int fractureMask;
+        private final int freshWoundMask;
+        private final int painkillerTicks;
+        private final int concussionTicks;
+
+        public SyncPacket(TarkovLimbStatus status) {
+            System.arraycopy(status.hp, 0, this.hp, 0, TarkovLimbStatus.LIMB_COUNT);
+            System.arraycopy(status.maxHp, 0, this.maxHp, 0, TarkovLimbStatus.LIMB_COUNT);
+            this.lightBleedMask = status.lightBleedMask;
+            this.heavyBleedMask = status.heavyBleedMask;
+            this.fractureMask = status.fractureMask;
+            this.freshWoundMask = status.freshWoundMask;
+            this.painkillerTicks = status.painkillerTicks;
+            this.concussionTicks = status.concussionTicks;
+        }
+
+        private SyncPacket(int[] hp, int[] maxHp, int lightBleedMask, int heavyBleedMask,
+                           int fractureMask, int freshWoundMask, int painkillerTicks, int concussionTicks) {
+            System.arraycopy(hp, 0, this.hp, 0, TarkovLimbStatus.LIMB_COUNT);
+            System.arraycopy(maxHp, 0, this.maxHp, 0, TarkovLimbStatus.LIMB_COUNT);
+            this.lightBleedMask = lightBleedMask;
+            this.heavyBleedMask = heavyBleedMask;
+            this.fractureMask = fractureMask;
+            this.freshWoundMask = freshWoundMask;
+            this.painkillerTicks = painkillerTicks;
+            this.concussionTicks = concussionTicks;
+        }
+
+        public static void encode(SyncPacket msg, FriendlyByteBuf buf) {
+            for (int i = 0; i < TarkovLimbStatus.LIMB_COUNT; i++) {
+                buf.writeVarInt(msg.hp[i]);
+                buf.writeVarInt(msg.maxHp[i]);
+            }
+            buf.writeVarInt(msg.lightBleedMask);
+            buf.writeVarInt(msg.heavyBleedMask);
+            buf.writeVarInt(msg.fractureMask);
+            buf.writeVarInt(msg.freshWoundMask);
+            buf.writeVarInt(msg.painkillerTicks);
+            buf.writeVarInt(msg.concussionTicks);
+        }
+
+        public static SyncPacket decode(FriendlyByteBuf buf) {
+            int[] hp = new int[TarkovLimbStatus.LIMB_COUNT];
+            int[] maxHp = new int[TarkovLimbStatus.LIMB_COUNT];
+            for (int i = 0; i < TarkovLimbStatus.LIMB_COUNT; i++) {
+                hp[i] = buf.readVarInt();
+                maxHp[i] = buf.readVarInt();
+            }
+            return new SyncPacket(
+                hp, maxHp,
+                buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
+                buf.readVarInt(), buf.readVarInt(), buf.readVarInt()
+            );
+        }
+
+        public static void handle(SyncPacket msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                TarkovLimbStatus next = new TarkovLimbStatus();
+                System.arraycopy(msg.hp, 0, next.hp, 0, TarkovLimbStatus.LIMB_COUNT);
+                System.arraycopy(msg.maxHp, 0, next.maxHp, 0, TarkovLimbStatus.LIMB_COUNT);
+                next.lightBleedMask = msg.lightBleedMask;
+                next.heavyBleedMask = msg.heavyBleedMask;
+                next.fractureMask = msg.fractureMask;
+                next.freshWoundMask = msg.freshWoundMask;
+                next.painkillerTicks = msg.painkillerTicks;
+                next.concussionTicks = msg.concussionTicks;
+                clientStatus = next;
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static final class SelectLimbPacket {
+        private final int limb;
+
+        public SelectLimbPacket(int limb) {
+            this.limb = limb;
+        }
+
+        public static void encode(SelectLimbPacket msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.limb);
+        }
+
+        public static SelectLimbPacket decode(FriendlyByteBuf buf) {
+            return new SelectLimbPacket(buf.readVarInt());
+        }
+
+        public static void handle(SelectLimbPacket msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                ServerPlayer player = ctx.get().getSender();
+                if (player != null) {
+                    TarkovHealthHandler.setPreferredLimb(player, msg.limb);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+}

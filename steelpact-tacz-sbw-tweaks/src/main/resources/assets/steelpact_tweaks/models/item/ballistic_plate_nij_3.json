@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "steelpact_tweaks:item/ballistic_plate_nij_3"
+  }
+}

@@ -49,6 +49,7 @@ public class SteelPactTweaksMod {
         modBus.addListener(EventPriority.LOWEST, this::onBuildCreativeTabContents);
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerLogout);
+        MinecraftForge.EVENT_BUS.addListener(TarkovHealthHandler::onEntityHurtByGun);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ModLoadingContext.get().registerExtensionPoint(
