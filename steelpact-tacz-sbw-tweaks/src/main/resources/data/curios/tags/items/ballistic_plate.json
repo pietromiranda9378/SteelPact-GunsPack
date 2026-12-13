@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "steelpact_tweaks:ballistic_plate_nij_1",
+    "steelpact_tweaks:ballistic_plate_nij_2a",
+    "steelpact_tweaks:ballistic_plate_nij_2",
+    "steelpact_tweaks:ballistic_plate_nij_3a",
+    "steelpact_tweaks:ballistic_plate_nij_3",
+    "steelpact_tweaks:ballistic_plate_nij_4"
+  ]
+}
