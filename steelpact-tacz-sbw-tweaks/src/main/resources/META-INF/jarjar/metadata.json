@@ -59,6 +59,18 @@
       },
       "path": "META-INF/jarjar/tap-ganesha-armors-1.0.0.jar",
       "isObfuscated": true
+    },
+    {
+      "identifier": {
+        "group": "com.velleagle.sbwoptimized",
+        "artifact": "sbwoptimized"
+      },
+      "version": {
+        "range": "[1.0.0,)",
+        "artifactVersion": "1.0.0"
+      },
+      "path": "META-INF/jarjar/sbw-optimized-1.0.0.jar",
+      "isObfuscated": true
     }
   ]
 }

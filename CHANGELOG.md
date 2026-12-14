@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.15-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-14
+
+### 🇺🇸 English
+- **Bundled `SBW Optimized` (`1.0.0`, Jar-in-Jar):** Replaced legacy standalone `sbwmeshloader-0.1.1` with VellEagle's `sbw-optimized-1.0.0.jar` (`sbwoptimized`) embedded via Forge Jar-in-Jar inside `steelpact-tacz-sbw-tweaks-1.2.0.jar` (VBO cube/mesh vehicle rendering optimization + `poly_mesh` loader).
+
+### 🇧🇷 Português (BR)
+- **`SBW Optimized` (`1.0.0`) Embutido via Jar-in-Jar:** Substituído o antigo `sbwmeshloader-0.1.1` avulso pelo `sbw-optimized-1.0.0.jar` (`sbwoptimized`, do VellEagle) embutido via Jar-in-Jar no `steelpact-tacz-sbw-tweaks-1.2.0.jar` (otimização VBO de veículos e loader `poly_mesh`).
+
+---
+
 ## `[v0.14-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-13
 
 ### 🇺🇸 English
