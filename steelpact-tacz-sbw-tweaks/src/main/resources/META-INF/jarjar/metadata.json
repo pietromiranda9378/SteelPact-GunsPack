@@ -71,6 +71,18 @@
       },
       "path": "META-INF/jarjar/sbw-optimized-1.0.0.jar",
       "isObfuscated": true
+    },
+    {
+      "identifier": {
+        "group": "com.example.sbwmeshloader",
+        "artifact": "sbwmeshloader"
+      },
+      "version": {
+        "range": "[0.1.1,)",
+        "artifactVersion": "0.1.1"
+      },
+      "path": "META-INF/jarjar/sbwmeshloader-0.1.1.jar",
+      "isObfuscated": true
     }
   ]
 }

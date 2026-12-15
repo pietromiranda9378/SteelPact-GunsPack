@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.18-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
+
+### 🇺🇸 English
+- **Co-Bundled `sbwmeshloader-0.1.1.jar` & `sbw-optimized-1.0.0.jar` (Jar-in-Jar):** `BVP-CORE` targets internal mixins/signatures specific to `com.example.sbwmeshloader.core.*`, while `SBW Optimized` (`com.velleagle.sbwoptimized.*`) optimizes SuperbWarfare's cube/mesh vehicle rendering. Both `sbwmeshloader-0.1.1.jar` and `sbw-optimized-1.0.0.jar` are now bundled side-by-side via Jar-in-Jar inside `steelpact-tacz-sbw-tweaks-1.2.0.jar`, removing the temporary `SbwMeshLoaderCompatShim` and leaving `BVP-CORE` untouched.
+
+### 🇧🇷 Português (BR)
+- **`sbwmeshloader-0.1.1.jar` + `sbw-optimized-1.0.0.jar` Embutidos Lado a Lado (Jar-in-Jar):** Como o `BVP-CORE` aplica mixins específicos em `com.example.sbwmeshloader.core.*` e o `SBW Optimized` (`com.velleagle.sbwoptimized.*`) otimiza a renderização VBO do SuperbWarfare sem conflitar em pacote, modId ou mixins, ambos passaram a vir embutidos juntos via Jar-in-Jar no `steelpact-tacz-sbw-tweaks-1.2.0.jar`, removendo o `SbwMeshLoaderCompatShim` temporário.
+
+---
+
 ## `[v0.17-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
 
 ### 🇺🇸 English

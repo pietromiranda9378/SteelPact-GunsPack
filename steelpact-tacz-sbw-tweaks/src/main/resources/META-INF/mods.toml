@@ -30,11 +30,3 @@ mandatory=true
 versionRange="[5.0,)"
 ordering="AFTER"
 side="BOTH"
-
-[[mods]]
-modId="sbwmeshloader"
-version="1.0.0"
-displayName="SBW Mesh Loader (SBW Optimized Compat)"
-authors="VellEagle / Steelpact"
-displayTest="IGNORE_ALL_VERSION"
-description='''Compatibility alias for BVP-CORE when SBW Optimized (sbwoptimized) replaces sbwmeshloader.'''
