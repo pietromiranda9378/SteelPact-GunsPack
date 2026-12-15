@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.19-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
+
+### 🇺🇸 English
+- **Viewmodel Arm Texture Fix (`poly_mesh`):** Stripped `poly_mesh` geometry from TaCZ functional placeholder bones (`lefthand_pos`, `righthand_pos`, `muzzle_flash`) across **780** gun models (`1,560` bones cleaned) in `SteelPact-GunsPack-0.8-Alpha.zip`, preventing `tacz-mesh-loader` from rendering gun-textured placeholder cubes over first-person player arms while preserving `poly_mesh` VBO acceleration on all firearm geometry.
+
+### 🇧🇷 Português (BR)
+- **Correção de Textura dos Braços em 1ª Pessoa (`poly_mesh`):** Removida a geometria `poly_mesh` dos ossos placeholder funcionais do TaCZ (`lefthand_pos`, `righthand_pos`, `muzzle_flash`) em **780** modelos de armas (`1.560` ossos limpos) no `SteelPact-GunsPack-0.8-Alpha.zip`, evitando que o `tacz-mesh-loader` renderize cubos com textura da arma por cima do braço do jogador e mantendo toda a aceleração `poly_mesh` nas peças das armas.
+
+---
+
 ## `[v0.18-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
 
 ### 🇺🇸 English
