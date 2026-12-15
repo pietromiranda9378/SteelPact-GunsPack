@@ -1,5 +1,17 @@
 # Changelog
 
+## `[v0.16-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
+
+### 🇺🇸 English
+- **Decrypted Tarkov (`eft`) Integration:** Integrated the author-authorized decrypted `eft` pack (`491` animations, `geo_models`, `scripts`, and `textures`) directly into `SteelPact-GunsPack-0.8-Alpha.zip` and removed the encrypted `recursion/taczpack.dat` archive (eliminating the hard dependency on `TacZ: Arcana`), while preserving all curated `data/eft/` ammo/gun edits.
+- **Mass `poly_mesh` Weapon Conversion:** Converted **801** Bedrock weapon `geo_models/gun/*.json` models across all packs into VBO-accelerated `poly_mesh` geometry (with exact cube rotation, `inflate`, `mirror`, box UV, and per-face UV preservation) alongside the `12` existing `poly_mesh` weapons (`813` total `poly_mesh` gun models).
+
+### 🇧🇷 Português (BR)
+- **Integração do Tarkov (`eft`) Descriptografado:** Integrados os assets descriptografados do pack `eft` (autorizados pelo autor: `491` arquivos entre `animations`, `geo_models`, `scripts` e `textures`) diretamente no `SteelPact-GunsPack-0.8-Alpha.zip`, removendo o arquivo criptografado `recursion/taczpack.dat` (eliminando a dependência obrigatória do `TacZ: Arcana`) e preservando toda a curadoria de `data/eft/`.
+- **Conversão em Massa para `poly_mesh`:** Convertidos **801** modelos de armas (`geo_models/gun/*.json`) de todos os packs para geometria `poly_mesh` acelerada por VBO (preservando rotações de cubos, `inflate`, `mirror`, Box UV e Per-Face UV), somando-se aos `12` modelos já existentes (`813` modelos de armas em `poly_mesh`).
+
+---
+
 ## `[v0.15-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-14
 
 ### 🇺🇸 English
