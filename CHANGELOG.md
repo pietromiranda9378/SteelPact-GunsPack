@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.17-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
+
+### 🇺🇸 English
+- **`sbwmeshloader` Compat Alias for `BVP-CORE`:** Added `SbwMeshLoaderCompatShim` (`@Mod("sbwmeshloader")`, version `1.0.0`) inside `steelpact-tacz-sbw-tweaks-1.2.0.jar` so `BVP-CORE`'s `sbwmeshloader >= 0.1.1` dependency is satisfied automatically when using the bundled `SBW Optimized` (`sbwoptimized` `1.0.0`).
+
+### 🇧🇷 Português (BR)
+- **Alias de Compatibilidade `sbwmeshloader` para o `BVP-CORE`:** Adicionado `SbwMeshLoaderCompatShim` (`@Mod("sbwmeshloader")`, versão `1.0.0`) no `steelpact-tacz-sbw-tweaks-1.2.0.jar` para satisfazer automaticamente a dependência `sbwmeshloader >= 0.1.1` do `BVP-CORE` ao usar o `SBW Optimized` (`sbwoptimized` `1.0.0`) embutido.
+
+---
+
 ## `[v0.16-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
 
 ### 🇺🇸 English
