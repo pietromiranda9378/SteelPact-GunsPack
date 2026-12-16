@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.21-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
+
+### 🇺🇸 English
+- **AI-2 (`lrtactical:ai2`) 200-Point Durability Pool:** Configured `lrtactical:ai2` to have `200` max durability (mirroring `CAR`'s `2000` pool), always displaying its durability bar and numeric counter while deducting `1` durability per `1 HP` healed (up to `60 HP` per use).
+
+### 🇧🇷 Português (BR)
+- **AI-2 (`lrtactical:ai2`) com 200 de Durabilidade:** Configurado `lrtactical:ai2` com `200` de durabilidade máxima (no mesmo padrão do `CAR` com `2000`), exibindo barra de durabilidade + contador numérico e consumindo `1` ponto de durabilidade por `1 HP` curado (até `60 HP` por uso).
+
+---
+
 ## `[v0.20-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
 
 ### 🇺🇸 English

@@ -30,10 +30,12 @@ public final class MedicalItemClientHandler {
 
         switch (id) {
             case "lrtactical:ai2" -> {
+                int max = Math.max(1, stack.getMaxDamage());
+                int rem = Math.max(0, max - stack.getDamageValue());
                 lines.add(Component.literal("Sistema Médico:").withStyle(ChatFormatting.GOLD));
-                lines.add(Component.literal("• Cura até 60 HP de membros (prioriza membro selecionado/mais ferido)").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.literal("• Cura até 60 HP por uso (1 durabilidade gasta por 1 HP curado)").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.literal("• Estanca 1 sangramento leve").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.literal("• Uso único (empilhável até 2)").withStyle(ChatFormatting.DARK_GRAY));
+                lines.add(Component.literal("• Durabilidade: " + rem + " / " + max).withStyle(ChatFormatting.GREEN));
             }
             case "lrtactical:carfak" -> {
                 int max = Math.max(1, stack.getMaxDamage());

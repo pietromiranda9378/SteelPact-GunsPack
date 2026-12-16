@@ -316,8 +316,14 @@ public final class TarkovHealthHandler {
 
         switch (id) {
             case "lrtactical:ai2" -> {
-                stopOneBleed(status, preferred, false, player);
-                healLimbs(state, status, preferred, 60);
+                boolean stopped = stopOneBleed(status, preferred, false, player);
+                var useStack = player.getUseItem();
+                if (useStack.isEmpty()) useStack = player.getMainHandItem();
+                int remDur = useStack.getMaxDamage() > 0
+                    ? Math.max(1, useStack.getMaxDamage() - useStack.getDamageValue())
+                    : 60;
+                int healed = healLimbs(state, status, preferred, Math.min(60, remDur));
+                LAST_CAR_HEAL_COST.put(player.getUUID(), healed > 0 ? healed : (stopped ? 1 : 0));
             }
             case "lrtactical:carfak" -> {
                 boolean stopped = stopOneBleed(status, preferred, true, player);

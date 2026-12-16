@@ -18,18 +18,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = ConsumableItem.class, remap = false)
 public abstract class ConsumableItemMixin {
     private static final ResourceLocation CARFAK_ID = new ResourceLocation("lrtactical", "carfak");
+    private static final ResourceLocation AI2_ID = new ResourceLocation("lrtactical", "ai2");
 
     @Inject(method = "getMaxDamage", at = @At("HEAD"), cancellable = true)
     private void steelpact$carfakMaxDamage(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         IConsumable c = IConsumable.of(stack);
-        if (c != null && CARFAK_ID.equals(c.getId(stack))) {
+        if (c == null) return;
+        ResourceLocation id = c.getId(stack);
+        if (CARFAK_ID.equals(id)) {
             cir.setReturnValue(2000);
+        } else if (AI2_ID.equals(id)) {
+            cir.setReturnValue(200);
         }
     }
 
     @Inject(method = "consumeAfterUse", at = @At("HEAD"), cancellable = true)
     private void steelpact$carfakConsumeByHp(ItemStack stack, LivingEntity entity, ConsumableIndex index, CallbackInfo ci) {
-        if (index != null && CARFAK_ID.equals(index.getId())) {
+        if (index != null && (CARFAK_ID.equals(index.getId()) || AI2_ID.equals(index.getId()))) {
             if (entity instanceof ServerPlayer player) {
                 int cost = TarkovHealthHandler.consumeLastCarHealCost(player.getUUID());
                 if (cost > 0) {
