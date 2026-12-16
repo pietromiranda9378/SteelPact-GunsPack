@@ -10,6 +10,10 @@ import dev.steelpact.tweaks.health.TarkovHealthHandler;
 import dev.steelpact.tweaks.health.TarkovHealthNet;
 import dev.steelpact.tweaks.health.TarkovHealthScreen;
 import dev.steelpact.tweaks.health.VehicleBlackoutClient;
+import dev.steelpact.tweaks.missile.MissileClientHandler;
+import dev.steelpact.tweaks.missile.MissileNet;
+import dev.steelpact.tweaks.missile.MissileServerHandler;
+import dev.steelpact.tweaks.missile.SteelPactSounds;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -44,11 +48,13 @@ public class SteelPactTweaksMod {
 
     public SteelPactTweaksMod() {
         TarkovHealthNet.init();
+        MissileNet.init();
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, TweaksConfig.SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TweaksCommonConfig.SPEC);
 
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         SteelPactItems.register(modBus);
+        SteelPactSounds.register(modBus);
         modBus.addListener(EventPriority.LOWEST, this::onBuildCreativeTabContents);
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerTick);
@@ -62,6 +68,11 @@ public class SteelPactTweaksMod {
         MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onUseItemStart);
         MinecraftForge.EVENT_BUS.register(BallisticArmorHandler.class);
         MinecraftForge.EVENT_BUS.addListener(TarkovHealthHandler::onEntityHurtByGun);
+        MinecraftForge.EVENT_BUS.addListener(MissileServerHandler::onPlayerTick);
+        MinecraftForge.EVENT_BUS.addListener(MissileServerHandler::onPlayerLogout);
+        MinecraftForge.EVENT_BUS.addListener(MissileServerHandler::onGunShoot);
+        MinecraftForge.EVENT_BUS.addListener(MissileServerHandler::onEntityJoinLevel);
+        MinecraftForge.EVENT_BUS.addListener(MissileServerHandler::onLevelTick);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ModLoadingContext.get().registerExtensionPoint(
@@ -76,6 +87,9 @@ public class SteelPactTweaksMod {
             MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onRenderOverlayPost);
             MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onMovementInput);
             MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onInteractionKey);
+            MinecraftForge.EVENT_BUS.addListener(MissileClientHandler::onClientTick);
+            MinecraftForge.EVENT_BUS.addListener(MissileClientHandler::onRenderOverlayPost);
+            MinecraftForge.EVENT_BUS.addListener(MissileClientHandler::onGunShootClient);
         }
     }
 

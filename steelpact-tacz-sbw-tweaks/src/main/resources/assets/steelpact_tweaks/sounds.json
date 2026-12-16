@@ -1,0 +1,26 @@
+{
+  "manpads_active": {
+    "sounds": [
+      {
+        "name": "steelpact_tweaks:manpads_active",
+        "stream": false
+      }
+    ]
+  },
+  "manpads_locking_in": {
+    "sounds": [
+      {
+        "name": "steelpact_tweaks:manpads_locking_in",
+        "stream": false
+      }
+    ]
+  },
+  "manpads_ready_to_fire": {
+    "sounds": [
+      {
+        "name": "steelpact_tweaks:manpads_ready_to_fire",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## `[v0.22-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-16
+
+### 🇺🇸 English
+- **TaCZ MANPADS & ATGM Guidance (`ts:fim92` Stinger & `ts:fgm172` FGM-172):** Implemented lock-on targeting (supporting both loaded entities and SBW `FarVehicleClient` LOD vehicles up to `1280` blocks), HUD lock-on reticle/progress indicator, server-side proportional navigation (`ts:fim92`, `4.0`m proximity fuze) and top-attack (`ts:fgm172`) missile steering.
+- **3D Positional MANPADS Audio:** Added mono 44.1kHz Vorbis `.ogg` sounds (`manpads_active`, `manpads_locking_in`, `manpads_ready_to_fire`) broadcast via server 3D positional audio so nearby players hear the Stinger power-on hum loop while held, lock acquisition tone, and locked-on ready tone.
+
+### 🇧🇷 Português (BR)
+- **Sistema de Travamento e Guiagem MANPADS/ATGM (`ts:fim92` Stinger e `ts:fgm172` FGM-172):** Implementado sistema de lock-on compatível tanto com alvos carregados quanto com veículos em LOD (`FarVehicleClient` do SBW até `1280` blocos), indicador HUD de travamento/distância e guiagem de mísseis no servidor (navegação proporcional + espoleta de proximidade `4.0m` no Stinger e perfil `top_attack` no FGM-172).
+- **Áudio 3D Posicional para MANPADS:** Adicionados sons mono 44.1kHz Vorbis `.ogg` (`manpads_active`, `manpads_locking_in`, `manpads_ready_to_fire`) emitidos em 3D pelo servidor para que jogadores próximos ouçam o zumbido contínuo do Stinger ligado na mão, o som de travamento e o som de alvo travado pronto para disparo.
+
+---
+
 ## `[v0.21-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
 
 ### 🇺🇸 English
