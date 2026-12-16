@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.20-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
+
+### 🇺🇸 English
+- **FPP Uniform Sleeves Fixed (`SteelPact Uniforms` v1.0.3-steelpact):** Updated the embedded `tap-ganesha-armors-1.0.0.jar` so `TapArmorModel.renderPart` honors `part.visible` (allowing `HumanoidArmorLayerMixin` to hide sleeves cleanly during `TaCZ Overhaul` first-person body rendering) and `TapFirstPersonArmRenderer` skips drawing uniform sleeves on `RenderArmEvent` whenever a TaCZ or SuperbWarfare firearm is held.
+
+### 🇧🇷 Português (BR)
+- **Mangas dos Uniformes em 1ª Pessoa Corrigidas (`SteelPact Uniforms` v1.0.3-steelpact):** Atualizado o `tap-ganesha-armors-1.0.0.jar` embutido para que `TapArmorModel.renderPart` respeite `part.visible` (permitindo que o `HumanoidArmorLayerMixin` oculte apenas as mangas durante a renderização de corpo em 1ª pessoa do `TaCZ Overhaul`) e para que `TapFirstPersonArmRenderer` não desenhe mangas no `RenderArmEvent` quando uma arma TaCZ ou SuperbWarfare estiver empunhada.
+
+---
+
 ## `[v0.19-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-15
 
 ### 🇺🇸 English
