@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.23-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-16
+
+### 🇺🇸 English
+- **Stinger (`ts:fim92`) 2000m Range:** Increased `ts:fim92` maximum lock-on range to `2000` blocks (`2 km`), `maxSpeed` to `4.5`, and `fuelTicks` to `550` ticks so missiles can engage and intercept distant LOD aircraft up to `2000m`.
+
+### 🇧🇷 Português (BR)
+- **Alcance de 2000m no Stinger (`ts:fim92`):** Aumentado o alcance máximo de travamento do `ts:fim92` para `2000` blocos (`2 km`), `maxSpeed` para `4.5` e `fuelTicks` para `550` ticks para interceptar aeronaves no LOD a até `2000m`.
+
+---
+
 ## `[v0.22-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-16
 
 ### 🇺🇸 English
