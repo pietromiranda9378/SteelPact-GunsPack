@@ -61,10 +61,20 @@ public final class MedicalItemClientHandler {
                 lines.add(Component.literal("• Cirurgia avançada: restaura membro zerado (40 HP, -15% HP máx.)").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.literal("• Também cura fratura ou aplica cura leve (+30 HP)").withStyle(ChatFormatting.GRAY));
             }
-            case "lrtactical:goldenstar" -> {
+            case "lrtactical:goldenstar", "stimshot:golden_star" -> {
                 addUsesHeader(lines, stack);
                 lines.add(Component.literal("• Analgésico: 10 min sem mancar ou tremer com dor/fratura").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.literal("• Correr com perna zerada/fraturada ainda causa dano a cada 2 passos").withStyle(ChatFormatting.DARK_GRAY));
+            }
+            case "stimshot:adrenaline_stim" -> {
+                lines.add(Component.literal("Sistema Médico (Imunossupressor):").withStyle(ChatFormatting.GOLD));
+                lines.add(Component.literal("• Regeneração lenta por 2 min (vida vanilla + membros)").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.literal("• Analgésico (Painkiller) por 2 min").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.literal("• Cura sangramentos leves/pesados ativos e dá imunidade por 1 min").withStyle(ChatFormatting.GREEN));
+            }
+            case "stimshot:cigars" -> {
+                lines.add(Component.literal("Combate:").withStyle(ChatFormatting.GOLD));
+                lines.add(Component.literal("• Imunidade à supressão por 3 segundos").withStyle(ChatFormatting.AQUA));
             }
             case "lrtactical:ibuprofen" -> {
                 addUsesHeader(lines, stack);

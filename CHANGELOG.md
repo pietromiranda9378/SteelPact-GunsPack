@@ -1,5 +1,21 @@
 # Changelog
 
+## `[v0.24-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-17
+
+### 🇺🇸 English
+- **Damage, `armorIgnore`, Buckshot & Prone Standardization (`BallisticsStandardizer`):** Normalized TaCZ bullet `damageAmount` and `armorIgnore` (`<= 0.95`) by real-world caliber and weapon class across all packs (fixing extreme outliers), set `armorIgnore = 0.0` on all buckshot (`bulletAmount > 1`), populated all `InaccuracyType` keys, and applied `0.45×` prone inaccuracy on `mg`, `rifle`, and `sniper`.
+- **Double-Hurt & ADS Stray-Bullet Fixes:** Added `EntityKineticBulletDoubleHurtMixin` to prevent a single bullet from hurting the same entity twice, and `FreeAimShotRev18Mixin` to zero `FreeAimShotRev18` ballistic deviation while aiming down sights (ADS).
+- **Extended Vehicle Penetration Bridge (`BvpTaczCalibersMixin`):** Added RHA penetration mappings for `cib`, `murasamet`, `ts`, `suffuse`, `rfp`, `eft`, `hamster`, `kpp`, and `rcp` calibers plus HEAT AT launchers.
+- **Embedded `lrtactical-stims-stuffs` (`steelpact_stims_pack.zip`) & `SuppressionMod` Compat:** Embedded the cleaned stims pack (removed `hopium`, `big_cheese`, `fists`), configured `Cigarettes` (3s suppression immunity), `Stim Shot` (2min slow regen + 2min painkiller + cures active bleeds & grants 1min bleed immunity), `Golden Star Balm` (10min painkiller), updated tooltips/descriptions, and integrated `suppressionmod-1.1.1.jar` with painkillers and vehicle blackout.
+
+### 🇧🇷 Português (BR)
+- **Padronização de Dano, `armorIgnore`, Buckshot e Precisão ao Deitar (`BallisticsStandardizer`):** Normalizados `damageAmount` e `armorIgnore` (`<= 0.95`) por calibre real e classe em todo o GunPack (corrigindo outliers), zerado `armorIgnore` (`0.0`) em munições *buckshot*, preenchidas todas as chaves de `InaccuracyType` e aplicada redução `0.45×` de dispersão ao deitar em `mg`, `rifle` e `sniper`.
+- **Correção de *Double-Hurt* e Tiros Perdidos em ADS:** Adicionados `EntityKineticBulletDoubleHurtMixin` (impede dano duplo do mesmo projétil) e `FreeAimShotRev18Mixin` (zera desvio balístico do *FreeAim* em ADS).
+- **Ponte de Penetração em Veículos (`BvpTaczCalibersMixin`):** Cobertura de penetração RHA para calibres de `cib`, `murasamet`, `ts`, `suffuse`, `rfp`, `eft`, `hamster`, `kpp`, `rcp` e lançadores AT HEAT.
+- **`lrtactical-stims-stuffs` Embutido + Compatibilidade `SuppressionMod`:** Pack limpo embutido (removidos `hopium`, `big_cheese` e `fists`), `Cigarettes` com 3s de imunidade à supressão, `Stim Shot` com regeneração lenta (2min) + painkiller (2min) + cura de sangramentos ativos e imunidade a sangramento (1min), `Golden Star Balm` com 10min de painkiller, descrições atualizadas e integração com `suppressionmod-1.1.1.jar`.
+
+---
+
 ## `[v0.23-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-16
 
 ### 🇺🇸 English

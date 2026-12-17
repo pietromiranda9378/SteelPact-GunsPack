@@ -136,19 +136,21 @@ public final class TarkovHealthHandler {
         int targetLimb = (region >= 0 && region < TarkovLimbStatus.LIMB_COUNT) ? region : TarkovLimbStatus.BODY;
         boolean explosive = source.is(DamageTypeTags.IS_EXPLOSION);
 
-        // Light bleed chance
-        if (!status.hasHeavyBleed(targetLimb)) {
-            float lightChance = Math.min(0.45f, 0.10f + amount * 0.025f);
-            if (RNG.nextFloat() < lightChance) {
-                status.setLightBleed(targetLimb, true);
+        if (status.bleedImmunityTicks <= 0) {
+            // Light bleed chance
+            if (!status.hasHeavyBleed(targetLimb)) {
+                float lightChance = Math.min(0.45f, 0.10f + amount * 0.025f);
+                if (RNG.nextFloat() < lightChance) {
+                    status.setLightBleed(targetLimb, true);
+                }
             }
-        }
 
-        // Heavy bleed chance on significant hits
-        if (amount >= 5.0f) {
-            float heavyChance = Math.min(0.35f, 0.08f + (amount - 5.0f) * 0.025f);
-            if (RNG.nextFloat() < heavyChance) {
-                status.setHeavyBleed(targetLimb, true);
+            // Heavy bleed chance on significant hits
+            if (amount >= 5.0f) {
+                float heavyChance = Math.min(0.35f, 0.08f + (amount - 5.0f) * 0.025f);
+                if (RNG.nextFloat() < heavyChance) {
+                    status.setHeavyBleed(targetLimb, true);
+                }
             }
         }
 
@@ -240,6 +242,20 @@ public final class TarkovHealthHandler {
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 45, 0, false, false, false));
             }
             if (status.concussionTicks == 0) changed = true;
+        }
+
+        if (status.bleedImmunityTicks > 0) {
+            status.bleedImmunityTicks--;
+            if (status.bleedImmunityTicks == 0) changed = true;
+        }
+
+        if (status.stimRegenTicks > 0) {
+            status.stimRegenTicks--;
+            if (status.stimRegenTicks % 40 == 0) {
+                int healed = healLimbs(state, status, -1, 1);
+                if (healed > 0) changed = true;
+            }
+            if (status.stimRegenTicks == 0) changed = true;
         }
 
         if (status.freshWoundMask != 0) {
@@ -359,14 +375,25 @@ public final class TarkovHealthHandler {
             case "lrtactical:surv12" -> {
                 performSurgeryAndSplint(state, status, preferred, 40, 0.15f, 30);
             }
-            case "lrtactical:goldenstar" -> {
-                status.painkillerTicks = 12000; // 10 min
+            case "lrtactical:goldenstar", "stimshot:golden_star" -> {
+                status.painkillerTicks = Math.max(status.painkillerTicks, 12000); // 10 min
             }
             case "lrtactical:ibuprofen" -> {
-                status.painkillerTicks = 6000; // 5 min
+                status.painkillerTicks = Math.max(status.painkillerTicks, 6000); // 5 min
             }
             case "lrtactical:vaseline" -> {
-                status.painkillerTicks = 3600; // 3 min
+                status.painkillerTicks = Math.max(status.painkillerTicks, 3600); // 3 min
+            }
+            case "stimshot:adrenaline_stim" -> {
+                status.lightBleedMask = 0;
+                status.heavyBleedMask = 0;
+                status.bleedImmunityTicks = Math.max(status.bleedImmunityTicks, 1200); // 1 min
+                status.painkillerTicks = Math.max(status.painkillerTicks, 2400); // 2 min
+                status.stimRegenTicks = Math.max(status.stimRegenTicks, 2400); // 2 min
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 2400, 0, false, false, true));
+            }
+            case "stimshot:cigars" -> {
+                TarkovHealthNet.sendSuppressionImmunity(player, 60); // 3s
             }
             default -> handled = false;
         }

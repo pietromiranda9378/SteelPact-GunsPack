@@ -6,6 +6,7 @@ import dev.steelpact.tweaks.armor.BallisticArmorHandler;
 import dev.steelpact.tweaks.armor.SteelPactItems;
 import dev.steelpact.tweaks.health.MedicalItemClientHandler;
 import dev.steelpact.tweaks.health.OverpressureHandler;
+import dev.steelpact.tweaks.health.SuppressionCompatHandler;
 import dev.steelpact.tweaks.health.TarkovHealthHandler;
 import dev.steelpact.tweaks.health.TarkovHealthNet;
 import dev.steelpact.tweaks.health.TarkovHealthScreen;
@@ -47,6 +48,7 @@ public class SteelPactTweaksMod {
     public static KeyMapping openHealthKey;
 
     public SteelPactTweaksMod() {
+        EmbeddedPacksInstaller.install();
         TarkovHealthNet.init();
         MissileNet.init();
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, TweaksConfig.SPEC);
@@ -190,6 +192,7 @@ public class SteelPactTweaksMod {
 
     private void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        SuppressionCompatHandler.onClientTick();
         TarkovRecoilStandardizer.ensureApplied();
         BallisticsStandardizer.ensureApplied();
         AmmoDebloatManager.ensureApplied();

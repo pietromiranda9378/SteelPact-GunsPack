@@ -44,6 +44,11 @@ public final class TarkovHealthNet {
             .decoder(BlackoutPacket::decode)
             .consumerMainThread(BlackoutPacket::handle)
             .add();
+        CHANNEL.messageBuilder(SuppressionImmunityPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(SuppressionImmunityPacket::encode)
+            .decoder(SuppressionImmunityPacket::decode)
+            .consumerMainThread(SuppressionImmunityPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -64,6 +69,11 @@ public final class TarkovHealthNet {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BlackoutPacket(fadeInTicks, holdTicks, fadeOutTicks));
     }
 
+    public static void sendSuppressionImmunity(ServerPlayer player, int ticks) {
+        if (player == null || ticks <= 0) return;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SuppressionImmunityPacket(ticks));
+    }
+
     public static final class SyncPacket {
         private final int[] hp = new int[TarkovLimbStatus.LIMB_COUNT];
         private final int[] maxHp = new int[TarkovLimbStatus.LIMB_COUNT];
@@ -73,6 +83,7 @@ public final class TarkovHealthNet {
         private final int freshWoundMask;
         private final int painkillerTicks;
         private final int concussionTicks;
+        private final int bleedImmunityTicks;
 
         public SyncPacket(TarkovLimbStatus status) {
             System.arraycopy(status.hp, 0, this.hp, 0, TarkovLimbStatus.LIMB_COUNT);
@@ -83,10 +94,12 @@ public final class TarkovHealthNet {
             this.freshWoundMask = status.freshWoundMask;
             this.painkillerTicks = status.painkillerTicks;
             this.concussionTicks = status.concussionTicks;
+            this.bleedImmunityTicks = status.bleedImmunityTicks;
         }
 
         private SyncPacket(int[] hp, int[] maxHp, int lightBleedMask, int heavyBleedMask,
-                           int fractureMask, int freshWoundMask, int painkillerTicks, int concussionTicks) {
+                           int fractureMask, int freshWoundMask, int painkillerTicks, int concussionTicks,
+                           int bleedImmunityTicks) {
             System.arraycopy(hp, 0, this.hp, 0, TarkovLimbStatus.LIMB_COUNT);
             System.arraycopy(maxHp, 0, this.maxHp, 0, TarkovLimbStatus.LIMB_COUNT);
             this.lightBleedMask = lightBleedMask;
@@ -95,6 +108,7 @@ public final class TarkovHealthNet {
             this.freshWoundMask = freshWoundMask;
             this.painkillerTicks = painkillerTicks;
             this.concussionTicks = concussionTicks;
+            this.bleedImmunityTicks = bleedImmunityTicks;
         }
 
         public static void encode(SyncPacket msg, FriendlyByteBuf buf) {
@@ -108,6 +122,7 @@ public final class TarkovHealthNet {
             buf.writeVarInt(msg.freshWoundMask);
             buf.writeVarInt(msg.painkillerTicks);
             buf.writeVarInt(msg.concussionTicks);
+            buf.writeVarInt(msg.bleedImmunityTicks);
         }
 
         public static SyncPacket decode(FriendlyByteBuf buf) {
@@ -120,7 +135,7 @@ public final class TarkovHealthNet {
             return new SyncPacket(
                 hp, maxHp,
                 buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
-                buf.readVarInt(), buf.readVarInt(), buf.readVarInt()
+                buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()
             );
         }
 
@@ -135,6 +150,7 @@ public final class TarkovHealthNet {
                 next.freshWoundMask = msg.freshWoundMask;
                 next.painkillerTicks = msg.painkillerTicks;
                 next.concussionTicks = msg.concussionTicks;
+                next.bleedImmunityTicks = msg.bleedImmunityTicks;
                 clientStatus = next;
             });
             ctx.get().setPacketHandled(true);
@@ -192,6 +208,27 @@ public final class TarkovHealthNet {
             ctx.get().enqueueWork(() ->
                 VehicleBlackoutClient.trigger(msg.fadeInTicks, msg.holdTicks, msg.fadeOutTicks)
             );
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static final class SuppressionImmunityPacket {
+        private final int ticks;
+
+        public SuppressionImmunityPacket(int ticks) {
+            this.ticks = ticks;
+        }
+
+        public static void encode(SuppressionImmunityPacket msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.ticks);
+        }
+
+        public static SuppressionImmunityPacket decode(FriendlyByteBuf buf) {
+            return new SuppressionImmunityPacket(buf.readVarInt());
+        }
+
+        public static void handle(SuppressionImmunityPacket msg, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> SuppressionCompatHandler.grantImmunity(msg.ticks));
             ctx.get().setPacketHandled(true);
         }
     }

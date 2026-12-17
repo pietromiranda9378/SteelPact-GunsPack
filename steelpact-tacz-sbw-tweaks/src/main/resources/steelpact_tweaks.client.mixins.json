@@ -23,7 +23,9 @@
     "OverhaulMagDataMixin",
     "ConsumableItemMixin",
     "ConsumableItemBarMixin",
-    "ExplosionOverhaulCommonConfigMixin"
+    "ExplosionOverhaulCommonConfigMixin",
+    "EntityKineticBulletDoubleHurtMixin",
+    "BvpTaczCalibersMixin"
   ],
   "client": [
     "TaczCrosshairMixin",
@@ -46,7 +48,10 @@
     "OverhaulMedicalScreenMixin",
     "ExplosionOverhaulClientConfigMixin",
     "MouseHandlerBlackoutMixin",
-    "OptionsSoundMuffleMixin"
+    "OptionsSoundMuffleMixin",
+    "BulletSuppressionHandlerMixin",
+    "SuppressionOverlayMixin",
+    "FreeAimShotRev18Mixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -26,6 +26,8 @@ public final class TarkovLimbStatus {
 
     public int painkillerTicks;
     public int concussionTicks;
+    public int bleedImmunityTicks;
+    public int stimRegenTicks;
     public int bleedTickCounter;
 
     public TarkovLimbStatus() {
@@ -44,6 +46,8 @@ public final class TarkovLimbStatus {
         freshWoundMask = 0;
         painkillerTicks = 0;
         concussionTicks = 0;
+        bleedImmunityTicks = 0;
+        stimRegenTicks = 0;
         bleedTickCounter = 0;
     }
 
@@ -167,6 +171,8 @@ public final class TarkovLimbStatus {
         tag.putInt("freshWound", freshWoundMask);
         tag.putInt("painkiller", painkillerTicks);
         tag.putInt("concussion", concussionTicks);
+        tag.putInt("bleedImmunity", bleedImmunityTicks);
+        tag.putInt("stimRegen", stimRegenTicks);
         return tag;
     }
 
@@ -185,6 +191,8 @@ public final class TarkovLimbStatus {
         freshWoundMask = tag.getInt("freshWound") & 0x3F;
         painkillerTicks = Math.max(0, tag.getInt("painkiller"));
         concussionTicks = Math.max(0, tag.getInt("concussion"));
+        bleedImmunityTicks = Math.max(0, tag.getInt("bleedImmunity"));
+        stimRegenTicks = Math.max(0, tag.getInt("stimRegen"));
     }
 
     public TarkovLimbStatus copy() {
@@ -197,6 +205,8 @@ public final class TarkovLimbStatus {
         c.freshWoundMask = freshWoundMask;
         c.painkillerTicks = painkillerTicks;
         c.concussionTicks = concussionTicks;
+        c.bleedImmunityTicks = bleedImmunityTicks;
+        c.stimRegenTicks = stimRegenTicks;
         return c;
     }
 }
