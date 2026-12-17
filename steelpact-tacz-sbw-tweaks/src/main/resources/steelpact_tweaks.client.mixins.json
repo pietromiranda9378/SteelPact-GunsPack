@@ -25,7 +25,8 @@
     "ConsumableItemBarMixin",
     "ExplosionOverhaulCommonConfigMixin",
     "EntityKineticBulletDoubleHurtMixin",
-    "BvpTaczCalibersMixin"
+    "BvpTaczCalibersMixin",
+    "FreeAimShotRev18Mixin"
   ],
   "client": [
     "TaczCrosshairMixin",
@@ -50,8 +51,7 @@
     "MouseHandlerBlackoutMixin",
     "OptionsSoundMuffleMixin",
     "BulletSuppressionHandlerMixin",
-    "SuppressionOverlayMixin",
-    "FreeAimShotRev18Mixin"
+    "SuppressionOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

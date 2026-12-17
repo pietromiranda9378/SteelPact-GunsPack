@@ -22,8 +22,8 @@ public abstract class FreeAimShotRev18Mixin {
         Object other,
         CallbackInfoReturnable<ShootResult> cir
     ) {
-        if (op != null && (op.getSynIsAiming() || op.getSynAimingProgress() >= 0.6f)) {
-            cir.setReturnValue(op.shoot(pitch, yaw, timestamp));
+        if (op != null) {
+            cir.setReturnValue(op.shoot(pitch, yaw, timestamp, spread));
         }
     }
 }

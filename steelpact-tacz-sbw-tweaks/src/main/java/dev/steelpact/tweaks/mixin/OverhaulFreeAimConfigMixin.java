@@ -12,8 +12,7 @@ public class OverhaulFreeAimConfigMixin {
 
     @Inject(method = "enabled", at = @At("HEAD"), cancellable = true)
     private static void steelpact$gateOverhaulFreeAim(CallbackInfoReturnable<Boolean> cir) {
-        if (!TweaksCommonConfig.isOverhaulImmersionEnabled()) {
-            cir.setReturnValue(false);
-        }
+        // Always disable TaCZ Overhaul free-aim barrel drift so shots match the centered sight/crosshair.
+        cir.setReturnValue(false);
     }
 }
