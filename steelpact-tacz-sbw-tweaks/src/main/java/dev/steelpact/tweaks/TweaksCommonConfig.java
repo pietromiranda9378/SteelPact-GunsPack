@@ -106,20 +106,30 @@ public final class TweaksCommonConfig {
         SPEC = builder.build();
     }
 
-    public static boolean isAdditionsImmersionEnabled() {
+    private static volatile Integer serverWeaponImmersionOverride = null;
+
+    public static void setServerWeaponImmersionOverride(Integer value) {
+        serverWeaponImmersionOverride = value;
+    }
+
+    public static int getEffectiveWeaponImmersionSystem() {
+        Integer override = serverWeaponImmersionOverride;
+        if (override != null) {
+            return override;
+        }
         try {
-            return WEAPON_IMMERSION_SYSTEM.get() == 1;
+            return WEAPON_IMMERSION_SYSTEM.get();
         } catch (Exception ignored) {
-            return false;
+            return 2;
         }
     }
 
+    public static boolean isAdditionsImmersionEnabled() {
+        return getEffectiveWeaponImmersionSystem() == 1;
+    }
+
     public static boolean isOverhaulImmersionEnabled() {
-        try {
-            return WEAPON_IMMERSION_SYSTEM.get() == 2;
-        } catch (Exception ignored) {
-            return true;
-        }
+        return getEffectiveWeaponImmersionSystem() == 2;
     }
 
     private TweaksCommonConfig() {}

@@ -26,7 +26,8 @@
     "ExplosionOverhaulCommonConfigMixin",
     "EntityKineticBulletDoubleHurtMixin",
     "BvpTaczCalibersMixin",
-    "FreeAimShotRev18Mixin"
+    "FreeAimShotRev18Mixin",
+    "TaczAdditionsServerFreeAimMixin"
   ],
   "client": [
     "TaczCrosshairMixin",

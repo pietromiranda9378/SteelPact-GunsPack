@@ -12,8 +12,6 @@ public class TaczAdditionsFreeAimMixin {
 
     @Inject(method = "isEnabled", at = @At("HEAD"), cancellable = true)
     private static void steelpact$gateAdditionsFreeAim(CallbackInfoReturnable<Boolean> cir) {
-        if (!TweaksCommonConfig.isAdditionsImmersionEnabled()) {
-            cir.setReturnValue(false);
-        }
+        cir.setReturnValue(TweaksCommonConfig.isAdditionsImmersionEnabled());
     }
 }

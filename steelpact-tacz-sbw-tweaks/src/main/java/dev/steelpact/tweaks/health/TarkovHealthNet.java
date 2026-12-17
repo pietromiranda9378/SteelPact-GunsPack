@@ -49,6 +49,11 @@ public final class TarkovHealthNet {
             .decoder(SuppressionImmunityPacket::decode)
             .consumerMainThread(SuppressionImmunityPacket::handle)
             .add();
+        CHANNEL.messageBuilder(ServerConfigSyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(ServerConfigSyncPacket::encode)
+            .decoder(ServerConfigSyncPacket::decode)
+            .consumerMainThread(ServerConfigSyncPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -230,6 +235,33 @@ public final class TarkovHealthNet {
         public static void handle(SuppressionImmunityPacket msg, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> SuppressionCompatHandler.grantImmunity(msg.ticks));
             ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void sendServerConfig(ServerPlayer player, int immersionSystem) {
+        if (player == null) return;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ServerConfigSyncPacket(immersionSystem));
+    }
+
+    public static final class ServerConfigSyncPacket {
+        private final int immersionSystem;
+
+        public ServerConfigSyncPacket(int immersionSystem) {
+            this.immersionSystem = immersionSystem;
+        }
+
+        public static void encode(ServerConfigSyncPacket pkt, FriendlyByteBuf buf) {
+            buf.writeVarInt(pkt.immersionSystem);
+        }
+
+        public static ServerConfigSyncPacket decode(FriendlyByteBuf buf) {
+            return new ServerConfigSyncPacket(buf.readVarInt());
+        }
+
+        public static void handle(ServerConfigSyncPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> dev.steelpact.tweaks.TweaksCommonConfig.setServerWeaponImmersionOverride(pkt.immersionSystem));
+            ctx.setPacketHandled(true);
         }
     }
 }

@@ -61,6 +61,7 @@ public class SteelPactTweaksMod {
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerLogout);
+        MinecraftForge.EVENT_BUS.addListener(this::onPlayerLogin);
         MinecraftForge.EVENT_BUS.addListener(HeavyWeaponAndPoseHandler::onGunShoot);
         MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onExplosionDetonate);
         MinecraftForge.EVENT_BUS.addListener(OverpressureHandler::onProjectileImpact);
@@ -149,9 +150,17 @@ public class SteelPactTweaksMod {
         event.register(openHealthKey);
     }
 
+    private void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            TarkovHealthNet.sendServerConfig(player, TweaksCommonConfig.WEAPON_IMMERSION_SYSTEM.get());
+        }
+    }
+
     private void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             TarkovHealthHandler.onPlayerLogout(player);
+        } else if (event.getEntity() != null && event.getEntity().level().isClientSide) {
+            TweaksCommonConfig.setServerWeaponImmersionOverride(null);
         }
     }
 

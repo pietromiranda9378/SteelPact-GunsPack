@@ -87,7 +87,6 @@ public class TweaksConfigScreen extends Screen {
         } else {
             addToggle(centerX, startY, btnWidth, btnHeight, "Additions: Gun Movement/Sway", TacZAdditionsConfig.CLIENT.enableGunMovement, TacZAdditionsConfig.CLIENT_SPEC);
             addToggle(centerX, startY + stepY, btnWidth, btnHeight, "Additions: Strafe Movement", TacZAdditionsConfig.CLIENT.enableStrafeMovement, TacZAdditionsConfig.CLIENT_SPEC);
-            addToggle(centerX, startY + stepY * 2, btnWidth, btnHeight, "Additions: Free Aim", TacZAdditionsConfig.CLIENT.freeAimEnabled, TacZAdditionsConfig.CLIENT_SPEC);
             addToggle(centerX, startY + stepY * 3, btnWidth, btnHeight, "Additions: Free Aim in ADS", TacZAdditionsConfig.CLIENT.freeAimAffectAiming, TacZAdditionsConfig.CLIENT_SPEC);
             addToggle(centerX, startY + stepY * 4, btnWidth, btnHeight, "Additions: Scope Hand Reach", TacZAdditionsConfig.CLIENT.variableZoomHandReach, TacZAdditionsConfig.CLIENT_SPEC);
             addToggle(centerX, startY + stepY * 5, btnWidth, btnHeight, "Additions: Laser Dot", TacZAdditionsConfig.CLIENT.enableLaserDot, TacZAdditionsConfig.CLIENT_SPEC);
