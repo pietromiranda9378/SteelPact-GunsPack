@@ -24,8 +24,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class MissileServerHandler {
-    private static final String TAG_ACTIVE = "sp_manpads_active";
-    private static final String TAG_ACTIVE_TICK = "sp_manpads_active_tick";
+    public static final String TAG_ACTIVE = "sp_manpads_active";
+    public static final String TAG_ACTIVE_TICK = "sp_manpads_active_tick";
 
     private static final Map<UUID, UUID> PLAYER_LOCKED_TARGETS = new ConcurrentHashMap<>();
     private static final Map<UUID, ActiveMissile> ACTIVE_MISSILES = new ConcurrentHashMap<>();
@@ -72,19 +72,25 @@ public final class MissileServerHandler {
 
         CompoundTag tag = player.getPersistentData();
         if (spec != null && spec.isManpads()) {
-            long now = serverLevel.getGameTime();
-            if (!tag.getBoolean(TAG_ACTIVE) || now - tag.getLong(TAG_ACTIVE_TICK) >= 58L) {
+            int soundState = tag.getInt(MissileNet.TAG_SOUND_STATE);
+            if (soundState == 0) {
+                long now = serverLevel.getGameTime();
+                if (!tag.getBoolean(TAG_ACTIVE) || now - tag.getLong(TAG_ACTIVE_TICK) >= 58L) {
+                    tag.putBoolean(TAG_ACTIVE, true);
+                    tag.putLong(TAG_ACTIVE_TICK, now);
+                    MissileNet.stopSoundNearby(serverLevel, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_LOCKING_IN.get());
+                    MissileNet.stopSoundNearby(serverLevel, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_READY_TO_FIRE.get());
+                    serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        SteelPactSounds.MANPADS_ACTIVE.get(), SoundSource.PLAYERS, 1.1F, 1.0F);
+                }
+            } else {
                 tag.putBoolean(TAG_ACTIVE, true);
-                tag.putLong(TAG_ACTIVE_TICK, now);
-                serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SteelPactSounds.MANPADS_ACTIVE.get(), SoundSource.PLAYERS, 1.1F, 1.0F);
             }
         } else if (tag.getBoolean(TAG_ACTIVE)) {
             tag.putBoolean(TAG_ACTIVE, false);
+            tag.putInt(MissileNet.TAG_SOUND_STATE, 0);
             PLAYER_LOCKED_TARGETS.remove(player.getUUID());
-            MissileNet.stopSoundNearby(serverLevel, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_ACTIVE.get());
-            MissileNet.stopSoundNearby(serverLevel, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_LOCKING_IN.get());
-            MissileNet.stopSoundNearby(serverLevel, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_READY_TO_FIRE.get());
+            MissileNet.stopAllSoundsNearby(serverLevel, player.getX(), player.getY(), player.getZ());
         } else if (spec == null) {
             PLAYER_LOCKED_TARGETS.remove(player.getUUID());
         }

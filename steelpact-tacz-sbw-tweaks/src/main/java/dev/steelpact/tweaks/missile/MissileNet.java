@@ -1,6 +1,7 @@
 package dev.steelpact.tweaks.missile;
 
 import com.tacz.guns.api.item.IGun;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -18,6 +19,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 public final class MissileNet {
+    public static final String TAG_SOUND_STATE = "sp_manpads_sound_state";
     private static final String PROTOCOL = "1";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation("steelpact_tweaks", "missile"),
@@ -53,6 +55,12 @@ public final class MissileNet {
 
     public static void sendManpadsSound(int state) {
         CHANNEL.sendToServer(new ManpadsSoundPacket(state));
+    }
+
+    public static void stopAllSoundsNearby(ServerLevel level, double x, double y, double z) {
+        stopSoundNearby(level, x, y, z, SteelPactSounds.MANPADS_ACTIVE.get());
+        stopSoundNearby(level, x, y, z, SteelPactSounds.MANPADS_LOCKING_IN.get());
+        stopSoundNearby(level, x, y, z, SteelPactSounds.MANPADS_READY_TO_FIRE.get());
     }
 
     public static void stopSoundNearby(ServerLevel level, double x, double y, double z, SoundEvent sound) {
@@ -103,26 +111,34 @@ public final class MissileNet {
             ctx.get().enqueueWork(() -> {
                 ServerPlayer player = ctx.get().getSender();
                 if (player == null || !(player.level() instanceof ServerLevel level)) return;
+                CompoundTag tag = player.getPersistentData();
                 ItemStack held = player.getMainHandItem();
                 IGun iGun = IGun.getIGunOrNull(held);
                 MissileSpec spec = iGun != null ? MissileSpec.get(iGun.getGunId(held)) : null;
                 if (spec == null) {
-                    stopSoundNearby(level, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_LOCKING_IN.get());
-                    stopSoundNearby(level, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_READY_TO_FIRE.get());
+                    tag.putInt(TAG_SOUND_STATE, 0);
+                    stopAllSoundsNearby(level, player.getX(), player.getY(), player.getZ());
                     return;
                 }
+                int prev = tag.getInt(TAG_SOUND_STATE);
                 switch (pkt.state) {
                     case 0 -> {
+                        tag.putInt(TAG_SOUND_STATE, 0);
                         stopSoundNearby(level, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_LOCKING_IN.get());
                         stopSoundNearby(level, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_READY_TO_FIRE.get());
+                        if (prev != 0) {
+                            tag.putLong(MissileServerHandler.TAG_ACTIVE_TICK, 0L);
+                        }
                     }
                     case 1 -> {
-                        stopSoundNearby(level, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_READY_TO_FIRE.get());
+                        tag.putInt(TAG_SOUND_STATE, 1);
+                        stopAllSoundsNearby(level, player.getX(), player.getY(), player.getZ());
                         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                             SteelPactSounds.MANPADS_LOCKING_IN.get(), SoundSource.PLAYERS, 1.8F, 1.0F);
                     }
                     case 2 -> {
-                        stopSoundNearby(level, player.getX(), player.getY(), player.getZ(), SteelPactSounds.MANPADS_LOCKING_IN.get());
+                        tag.putInt(TAG_SOUND_STATE, 2);
+                        stopAllSoundsNearby(level, player.getX(), player.getY(), player.getZ());
                         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                             SteelPactSounds.MANPADS_READY_TO_FIRE.get(), SoundSource.PLAYERS, 1.8F, 1.0F);
                     }
