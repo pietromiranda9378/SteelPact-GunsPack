@@ -1,0 +1,68 @@
+{
+  "guns": {
+    "maxstuff:ak63e": {
+      "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
+      "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+    },
+    "maxstuff:rpk_74": {
+      "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
+      "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+    },
+    "suffuse:svd": {
+      "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
+      "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+    },
+    "eft:m9130s": {
+      "murasamet:scope_mosin_pu": { "render": "eft:puscope" }
+    },
+    "hamster:mosin91": {
+      "murasamet:scope_mosin_pu": { "render": "hamster:puscope" }
+    },
+    "ww:svt_40": {
+      "murasamet:scope_mosin_pu": { "render": "ww:pyu" }
+    },
+    "ww:avt_40": {
+      "murasamet:scope_mosin_pu": { "render": "ww:pyu" }
+    }
+  },
+  "rules": [
+    {
+      "gun_type": "pistol",
+      "attachment": "huinuo:pk06",
+      "render": "tacz:sight_pk06_pistol"
+    },
+    {
+      "gun_type": "pistol",
+      "attachment": "tacz:sight_deltapoint_rifle",
+      "render": "tacz:sight_deltapoint_pistol"
+    },
+    {
+      "gun_type": "pistol",
+      "attachment": "tacz:sight_acro_rifle",
+      "render": "tacz:sight_acro_pistol"
+    },
+    {
+      "gun_type": "pistol",
+      "attachment": "tacz:sight_fastfire_rifle",
+      "render": "tacz:sight_fastfire_pistol"
+    },
+    {
+      "gun_type": "not_pistol",
+      "attachment": "eft:okp7dt",
+      "render": "tacz:sight_okp7",
+      "exclude_guns": [
+        "eft:ak74n",
+        "eft:akmn",
+        "eft:aks74un",
+        "eft:svds",
+        "eft:vss",
+        "maxstuff:ak63e",
+        "maxstuff:rpk_74",
+        "suffuse:svd"
+      ]
+    }
+  ]
+}

@@ -110,6 +110,13 @@ public class SteelPactTweaksMod {
                     continue;
                 }
             }
+            if (stack.hasTag() && stack.getTag().contains("AttachmentId")) {
+                ResourceLocation attId = ResourceLocation.tryParse(stack.getTag().getString("AttachmentId"));
+                if (attId != null && AttachmentDebloatManager.isHiddenAttachment(attId)) {
+                    toRemove.add(stack);
+                    continue;
+                }
+            }
             if (stack.hasTag() && stack.getTag().contains("AmmoId")) {
                 ResourceLocation ammoId = ResourceLocation.tryParse(stack.getTag().getString("AmmoId"));
                 if (AmmoDebloatManager.isRemovedAmmo(ammoId)) {

@@ -1,5 +1,37 @@
 # Changelog
 
+## `[v0.36-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **Polymorphic Single-Item Attachments (`HostAttachmentVariantManager` + `steelpact_host_variants.json`):**
+  - Eliminated incompatible duplicate clutter by collapsing cross-pack optics that require different `scope_pos`/riser geometry into **single canonical items** that automatically switch `.geo` model, texture, LOD, `scope_view`, `zoom`, `fov`, `show_mount`, ADS sensitivity, thermal flag, and `TACZOP` PiP ocular geometry per host gun via 6 synchronized client Mixins (`TimelessApiHostVariantMixin`, `AttachmentRenderHostVariantMixin`, `BedrockGunModelHostVariantMixin`, `CameraSetupHostVariantMixin`, `MouseHandlerHostVariantMixin`, `ScopeThermalHostVariantMixin`). Also supports optional per-rule `offset: [x, y, z]`.
+  - Canonical mappings: `eft:pso1` (`maxstuff:scope_pso1_ak` on `ak63e`/`rpk_74`/`suffuse:svd`), `eft:okp7dt` (`tacz:sight_okp7` on Picatinny, `maxstuff:sight_okp7_ak` on `maxstuff`/`suffuse:svd`), `murasamet:scope_mosin_pu` (`eft:puscope`, `hamster:puscope`, `ww:pyu`), `tacz:scope_retro_2x` (`maxstuff:retro_2x_ak`), plus pistol↔rifle micro-dots (`huinuo:pk06`, `deltapoint`, `acro`, `fastfire`).
+- **Complete Attachment Debloat & Real-World Compatibility (`AttachmentDebloatManager` + `steelpact:*` Tags):**
+  - Removed `[tacz1.1.6]yishu_att_pack_v1.0.1.zip` (56/57 exact clones + broken `viewpoint_3x` + polluted all 43 `#tacz:*` tags) and cleaned `Huinuo's scope v0.0.8_hotfix.zip` (stripped 6 polluted `#tacz:scope*` tags, 21 `allow_attachments` overrides, and 11 junk/duplicate entries while keeping unique Russian/Western optics).
+  - Hidden `65` junk/meme/WIP/broken/duplicate/backing attachment IDs (`steelpact_hidden_attachments.json`) in Creative tabs and Creative Refit (`Z`), keeping backing models registered so `HostAttachmentVariantManager` and legacy saves never break. All aesthetic color variants preserved.
+  - Strict pack tie-breaker applied after physical fit & accuracy/zoom/LOD gates: `eft > murasamet > suffuse > huinuo > rfp > maxstuff > cib > tacz`.
+  - Rebuilt 20 clean `data/steelpact/tacz_tags/attachments/*.json` pools and updated `622` gun `allow_attachments` files (`379` muzzle caliber fixes, `538` grip/laser rail checks, `402` optic geometry upgrades). Grips and lasers remain universal on any gun with `grip_pos`/`laser_pos`.
+- **Structural Dust-Cover & `mount` Bone Fixes + Unrealistic Gun Cleanup:**
+  - Detached plain dust covers from `mount` on `eft:ak74m`, `ak101`–`ak105`, and `tacz:fn_fal` (`railcover`), renamed `eft:ak74n` `mount` → `cover_base`, and fixed misnamed `eft:aks74un` selector/hammer group (`mount` → `selector_mount_fixed`) so rifles never spawn open-top or lose their fire selector.
+  - Stripped `"scope"` from `6` guns with no `scope_pos` (`hamster:type99`, `newpack:m1918`, `qkl:colt1860`, `qkl:m1851navy`, `suffuse:saddam_golden_ak`, `ts:m72law`).
+  - Hidden `10` unrealistic/fictional/meme guns in `GunDebloatManager` (`maxstuff:z80`, `maxstuff:nailgun`, `maxstuff:potassium_power`, `wyyc1991:emak`, `wyyc1991:emak_burst`, `wyyc1991:m41a`, `wyyc1991:m41s`, `wyyc1991:dc56`, `wyyc1991:p50`, `tacz:lonetrail`), keeping `cib:error` (uncraftable admin/debug gun) and `newpack:hl2_9mm`.
+
+### 🇧🇷 Português (BR)
+- **Attachments Polimórficos — 1 Único Item, Modelo Adaptativo por Arma (`HostAttachmentVariantManager` + `steelpact_host_variants.json`):**
+  - Duplicatas que não podiam ficar em um único modelo foram unificadas em **1 único item canônico** que troca automaticamente `.geo`, textura, LOD, `scope_view`, `zoom`, `fov`, `show_mount`, sensibilidade ADS, thermal e ocular PiP do `TACZOP` conforme a arma hospedeira (via 6 Mixins sincronizados + suporte opcional a `offset: [x, y, z]`).
+  - Exemplos: `eft:pso1` (vira `maxstuff:scope_pso1_ak` em `ak63e`/`rpk_74`/`suffuse:svd`), `eft:okp7dt` (vira `tacz:sight_okp7` em Picatinny e `maxstuff:sight_okp7_ak` em `maxstuff`/`suffuse:svd`), `murasamet:scope_mosin_pu` (`eft`/`hamster`/`ww`), `tacz:scope_retro_2x` (`maxstuff:retro_2x_ak`) e micro-dots pistola↔rifle (`huinuo:pk06`, `deltapoint`, `acro`, `fastfire`).
+- **Debloat Completo & Compatibilidade Realista (`AttachmentDebloatManager` + Tags `steelpact:*`):**
+  - Desativado `[tacz1.1.6]yishu_att_pack_v1.0.1.zip` (56/57 clones + `viewpoint_3x` quebrada + poluição das 43 tags `#tacz:*`) e limpo `Huinuo's scope v0.0.8_hotfix.zip` (removidas 6 tags poluídas, 21 overrides de `allow_attachments` e 11 itens lixo/duplicados, mantendo as miras exclusivas).
+  - Ocultados `65` attachments lixo/meme/WIP/quebrados/duplicados (`steelpact_hidden_attachments.json`) no criativo e no menu `Z` (mantendo modelos base registrados para `host_variants` e saves antigos). **Todas as variantes de cor estéticas foram preservadas.**
+  - Ordem de prioridade por pack no empate técnico (após encaixe físico → precisão/zoom/LOD): `eft > murasamet > suffuse > huinuo > rfp > maxstuff > cib > tacz`.
+  - Geradas 20 tags `steelpact:*` limpas e atualizados `622` arquivos `allow_attachments` (`379` muzzles por calibre, `538` checagens de grip/laser livre com trilho, `402` miras por geometria real).
+- **Correção Estrutural de Dust Covers & `mount` + Remoção de Armas Irrealistas:**
+  - Separado o dust cover de `mount` em `eft:ak74m`, `ak101`–`ak105` e `tacz:fn_fal` (`railcover`), renomeado `mount` → `cover_base` em `eft:ak74n` e corrigido `eft:aks74un` (`mount` → `selector_mount_fixed` para o seletor/martelo não sumir).
+  - Removido slot `"scope"` das `6` armas sem `scope_pos` (`hamster:type99`, `newpack:m1918`, `qkl:colt1860`, `qkl:m1851navy`, `suffuse:saddam_golden_ak`, `ts:m72law`).
+  - Ocultadas `10` armas irrealistas/ficcionais/meme no `GunDebloatManager` (`maxstuff:z80`, `maxstuff:nailgun`, `maxstuff:potassium_power`, `wyyc1991:emak`, `wyyc1991:emak_burst`, `wyyc1991:m41a`, `wyyc1991:m41s`, `wyyc1991:dc56`, `wyyc1991:p50`, `tacz:lonetrail`), mantendo `cib:error` (admin/debug sem receita) e `newpack:hl2_9mm`.
+
+---
+
 ## `[v0.35-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English

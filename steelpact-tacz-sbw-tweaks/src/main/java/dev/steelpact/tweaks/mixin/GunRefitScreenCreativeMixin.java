@@ -11,6 +11,7 @@ import com.tacz.guns.client.gui.components.refit.RefitTurnPageButton;
 import com.tacz.guns.client.sound.SoundPlayManager;
 import com.tacz.guns.resource.index.CommonAttachmentIndex;
 import com.tacz.guns.sound.SoundManager;
+import dev.steelpact.tweaks.AttachmentDebloatManager;
 import dev.steelpact.tweaks.health.TarkovHealthNet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -75,6 +76,9 @@ public abstract class GunRefitScreenCreativeMixin extends Screen {
             ResourceLocation id = entry.getKey();
             CommonAttachmentIndex idx = entry.getValue();
             if (id == null || idx == null || idx.getType() != currentType) {
+                continue;
+            }
+            if (AttachmentDebloatManager.isHiddenAttachment(id)) {
                 continue;
             }
             if (!seen.add(id)) {

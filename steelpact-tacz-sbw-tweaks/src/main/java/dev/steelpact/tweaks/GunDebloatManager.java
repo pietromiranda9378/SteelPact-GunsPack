@@ -54,7 +54,18 @@ public final class GunDebloatManager {
         "tacz:tec_9",
         "tacz:ump45",
         "tacz:uzi",
-        "tacz:vector45"
+        "tacz:vector45",
+        // Unrealistic / fictional / meme guns removed per user request (cib:error & newpack:hl2_9mm kept)
+        "maxstuff:z80",
+        "maxstuff:nailgun",
+        "maxstuff:potassium_power",
+        "wyyc1991:emak",
+        "wyyc1991:emak_burst",
+        "wyyc1991:m41a",
+        "wyyc1991:m41s",
+        "wyyc1991:dc56",
+        "wyyc1991:p50",
+        "tacz:lonetrail"
     );
 
     public static final Map<String, ResourceLocation> TAB_ICON_REMAPS = Map.of(

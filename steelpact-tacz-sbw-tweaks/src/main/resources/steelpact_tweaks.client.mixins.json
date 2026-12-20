@@ -62,7 +62,13 @@
     "MouseHandlerBlackoutMixin",
     "OptionsSoundMuffleMixin",
     "BulletSuppressionHandlerMixin",
-    "SuppressionOverlayMixin"
+    "SuppressionOverlayMixin",
+    "TimelessApiHostVariantMixin",
+    "AttachmentRenderHostVariantMixin",
+    "BedrockGunModelHostVariantMixin",
+    "CameraSetupHostVariantMixin",
+    "MouseHandlerHostVariantMixin",
+    "ScopeThermalHostVariantMixin"
   ],
   "injectors": {
     "defaultRequire": 1
