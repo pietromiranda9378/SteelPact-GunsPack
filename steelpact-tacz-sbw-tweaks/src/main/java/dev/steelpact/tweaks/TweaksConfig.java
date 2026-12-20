@@ -47,7 +47,7 @@ public final class TweaksConfig {
         builder.push("tacz_overhaul");
         ENABLE_FIRST_PERSON_BODY = builder
             .comment("Enable TaCZ Overhaul first-person body rendering.")
-            .define("enableFirstPersonBody", true);
+            .define("enableFirstPersonBody", false);
         ENABLE_PIP_SCOPES = builder
             .comment("Enable TaCZ Overhaul PiP scopes.")
             .define("enablePipScopes", false);

@@ -61,10 +61,15 @@ public class TweaksConfigScreen extends Screen {
             this.addRenderableWidget(
                 CycleButton.<Integer>builder(val -> Component.literal(val == 1 ? "1 (TaCZ Additions)" : "2 (TaCZ Overhaul)"))
                     .withValues(1, 2)
-                    .withInitialValue(TweaksCommonConfig.WEAPON_IMMERSION_SYSTEM.get())
+                    .withInitialValue(TweaksCommonConfig.getEffectiveWeaponImmersionSystem())
                     .create(centerX, startY + stepY * 7 + 12, btnWidth, btnHeight, Component.literal("Weapon Immersion System"), (btn, val) -> {
                         TweaksCommonConfig.WEAPON_IMMERSION_SYSTEM.set(val);
                         TweaksCommonConfig.SPEC.save();
+                        TweaksCommonConfig.setServerWeaponImmersionOverride(val);
+                        TweaksCommonConfig.resetImmersionRuntimeState();
+                        if (this.minecraft != null && this.minecraft.getConnection() != null) {
+                            dev.steelpact.tweaks.health.TarkovHealthNet.requestImmersionMode(val);
+                        }
                     })
             );
         } else if (activeTab == 1) {

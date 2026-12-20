@@ -86,6 +86,7 @@ public class SteelPactTweaksMod {
             modBus.addListener(MedicalItemClientHandler::onRegisterItemDecorations);
             MinecraftForge.EVENT_BUS.addListener(this::onClientTick);
             MinecraftForge.EVENT_BUS.addListener(MedicalItemClientHandler::onItemTooltip);
+            MinecraftForge.EVENT_BUS.addListener(GunCaliberTooltipHandler::onItemTooltip);
             MinecraftForge.EVENT_BUS.addListener(RealDeathHandler::onScreenRenderPost);
             MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onRenderOverlayPost);
             MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onMovementInput);

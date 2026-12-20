@@ -1,5 +1,29 @@
 # Changelog
 
+## `[v0.28-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **Blockbench Template Texture Cleanup (65+ `maxstuff`/`arpi` PNGs):** Removed unpainted Blockbench UV template colors (`#43E88D`, `#5BBCF4`, `#F48686`, `#F8DD72`, `#3DFF99`, `#3CFFA1`, `#5CD4FF`, `#5DE0FF`, `#CAF1FF`, `#FF9191`, `#FFFD77`, etc.) across `RPK-16`, `RPK-74M` (dovetail rail), `SAR-21`, `NGSAR-21`, `G11`, `SR-25` (`ar10`/`ar10b`), `AK-12`, `AK-15`, `AK-74M`, `AK-Alpha`, and other affected weapons, replacing them with nearby neutral gunmetal tones while sparing wood, brass, and camo.
+- **`G11` & `SR-25` (`ar10`/`ar10b`) `poly_mesh` Restored:** Rebuilt from original geometry using the exact `v0.16` `poly_mesh` winding and Bedrock rotation signs (`-rx, -ry, +rz`) with placeholder bones stripped.
+- **Immersion System Live Sync & Hipfire Recoil Fix:** Changing `Weapon Immersion System` in `TweaksConfigScreen` now immediately updates `serverWeaponImmersionOverride`, broadcasts to clients (singleplayer/OP), and resets `AimRecoilRev13`/`FreeAimHandler` state. Prevented `AimRecoilRev13.rotate()` from pulling the camera during hipfire so only the weapon climbs outside ADS, and gated `begin`/`advance`/`capture`/`step` properly.
+- **LMG Standing Recoil (`TarkovRecoilStandardizer`):** Assigned `"mg"` weapons (`RPK-16`, `RPK-74`, `M249`, `PKM`, etc.) a `1.55×` standing recoil scale relative to `ak74m`, while prone/crouch/cover reductions remain intact.
+- **Flamethrower & 12ga Shell Ejection Fixes:** Removed `"shell"` ejection from `rcp:t74_display.json` (no more ejecting gas backpacks) and added `tacz:shell/12g_shell` to `maxstuff:12g_db_display.json` and `maxstuff:12g_fl_display.json` (no more ejecting buckshot boxes).
+- **FPP Uniform Sleeves & Body View (`SteelPact Uniforms v1.0.5-steelpact`):** Disabled `ENABLE_FIRST_PERSON_BODY` by default to eliminate clipping/oversize body issues in FPP, and added `TaczFirstPersonArmSleeveMixin` + `TapFirstPersonArmRenderer.renderSleeveForArm` so equipped uniform sleeves render directly on TaCZ viewmodel arms (and vanilla/SBW arms).
+- **Caliber-Only Damage + Tooltips & `tacz:ak12` Removal:** Removed the `"sniper"` damage bump on shared rifle calibers in `BallisticsStandardizer`, added `GunCaliberTooltipHandler` to display standardized caliber damage/penetration/velocity on TaCZ guns, and purged default `tacz:ak12` via `GunDebloatManager`.
+- **Clean Java 17 ZIP Repack:** Repacked `SteelPact-GunsPack-0.8-Alpha.zip` using Java 17 `ZipOutputStream` (zero EXT descriptors) and verified with `JarInputStream`.
+
+### 🇧🇷 Português (BR)
+- **Limpeza de Texturas de Template Blockbench (65+ PNGs `maxstuff`/`arpi`):** Removidos os pixels não pintados da paleta de template do Blockbench (`#43E88D`, `#5BBCF4`, `#F48686`, `#F8DD72`, `#3DFF99`, `#3CFFA1`, `#5CD4FF`, `#5DE0FF`, `#CAF1FF`, `#FF9191`, `#FFFD77`, etc.) em `RPK-16`, `RPK-74M` (trilho dovetail), `SAR-21`, `NGSAR-21`, `G11`, `SR-25` (`ar10`/`ar10b`), `AK-12`, `AK-15`, `AK-74M`, `AK-Alpha` e demais armas afetadas, substituindo-os pelos tons neutros vizinhos de metal/polímero sem afetar madeira, latão ou camuflagem.
+- **`poly_mesh` da `G11` e `SR-25` (`ar10`/`ar10b`) Restaurado:** Reconstruídos com o winding e sinais de rotação exatos do `v0.16` (`-rx, -ry, +rz`), mantendo ossos placeholder removidos.
+- **Sync Imediato do `Weapon Immersion System` e Recuo em Hipfire:** Trocar entre Overhaul e Additions na `TweaksConfigScreen` agora aplica e sincroniza na hora (singleplayer/OP) e reseta o estado de `AimRecoilRev13`/`FreeAimHandler`. O `AimRecoilRev13.rotate()` não move mais a câmera fora do ADS (apenas a arma sobe no hipfire), e todos os pontos de entrada (`begin`/`advance`/`capture`/`step`) respeitam o modo ativo.
+- **Recuo de LMGs em Pé:** Atribuído multiplicador `1.55×` para armas `"mg"` (`RPK-16`, `RPK-74`, `M249`, `PKM`, etc.) em relação à `ak74m`, mantendo as reduções ao agachar/deitar/apoiar.
+- **Correção de Cápsulas (Lança-Chamas e 12ga):** Removida a ejeção de `"shell"` em `rcp:t74_display.json` (fim das mochilas de gás voando) e adicionada cápsula `tacz:shell/12g_shell` em `maxstuff:12g_db` e `maxstuff:12g_fl` (fim das latas de buckshot voando).
+- **Mangas no Viewmodel TaCZ e Corpo FPP Desativado (`SteelPact Uniforms v1.0.5-steelpact`):** `ENABLE_FIRST_PERSON_BODY` agora vem `false` por padrão (eliminando clipping ao olhar para baixo) e `TaczFirstPersonArmSleeveMixin` renderiza as mangas diretamente nos braços do viewmodel das armas TaCZ (e mãos/SBW).
+- **Dano Puro por Calibre + Tooltips e Remoção da `tacz:ak12`:** Removido o bônus arbitrário de `"sniper"` no mesmo calibre em `BallisticsStandardizer`, adicionado `GunCaliberTooltipHandler` mostrando dano/penetração/velocidade padronizados reais nos tooltips e removida a `tacz:ak12` padrão via `GunDebloatManager`.
+- **Reempacotamento Limpo em Java 17:** `SteelPact-GunsPack-0.8-Alpha.zip` reempacotado com `ZipOutputStream` (sem descritores `EXT`) e verificado com `JarInputStream`.
+
+---
+
 ## `[v0.24-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-17
 
 ### 🇺🇸 English

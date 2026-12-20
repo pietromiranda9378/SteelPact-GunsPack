@@ -89,7 +89,16 @@ public final class TarkovRecoilStandardizer {
 
             GunRecoil template = resolveTemplate(index.getType());
             if (template != null) {
-                float scale = gunId.getPath().toLowerCase(Locale.ROOT).contains("fal") ? 0.62f : 1.0f;
+                String type = index.getType() == null ? "" : index.getType().toLowerCase(Locale.ROOT);
+                String path = gunId.getPath().toLowerCase(Locale.ROOT);
+                float scale = 1.0f;
+                if (path.contains("fal")) {
+                    scale = 0.62f;
+                } else if ("mg".equals(type)) {
+                    // LMGs (RPK-16, RPK-74, M249, PKM, etc.) kick noticeably harder standing;
+                    // HeavyWeaponAndPoseHandler strongly reduces recoil when crouched/prone/resting.
+                    scale = 1.55f;
+                }
                 target.setPitch(copyFrames(template.getPitch(), scale));
                 target.setYaw(copyFrames(template.getYaw(), scale));
                 applied++;

@@ -166,7 +166,7 @@ public final class BallisticsStandardizer {
             targetArmorIgnore = 0.70f;
         } else if (p.contains("762x54") || p.contains("762x51") || p.contains("308") || p.contains("3006") || p.contains("30_06")
             || p.contains("792x57") || p.contains("68x51") || p.contains("65") || p.contains("creedmoor")) {
-            targetDamage = "sniper".equals(type) ? 20.0f : 16.5f;
+            targetDamage = 16.5f;
             targetArmorIgnore = 0.58f;
         } else if (p.contains("762x39") || p.contains("792x33") || p.contains("300blk") || p.contains("300_aac") || p.contains("9x39")) {
             targetDamage = 12.5f;

@@ -132,5 +132,18 @@ public final class TweaksCommonConfig {
         return getEffectiveWeaponImmersionSystem() == 2;
     }
 
+    public static void resetImmersionRuntimeState() {
+        try {
+            Class<?> ov = Class.forName("vn.taczdof.AimRecoilRev13");
+            ov.getMethod("clear").invoke(null);
+        } catch (Throwable ignored) {
+        }
+        try {
+            Class<?> ad = Class.forName("com.raiiiden.taczadditions.client.FreeAimHandler");
+            ad.getMethod("reset").invoke(null);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private TweaksCommonConfig() {}
 }

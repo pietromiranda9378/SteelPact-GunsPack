@@ -23,6 +23,7 @@ public final class GunDebloatManager {
 
     public static final Set<String> REMOVED_GUN_IDS = Set.of(
         "tacz:rpg7",
+        "tacz:ak12",
         "rainforest:at4",
         "daffas_arsenal:m79sohrt",
         "cib:nova",

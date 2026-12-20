@@ -54,6 +54,11 @@ public final class TarkovHealthNet {
             .decoder(ServerConfigSyncPacket::decode)
             .consumerMainThread(ServerConfigSyncPacket::handle)
             .add();
+        CHANNEL.messageBuilder(RequestImmersionModePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(RequestImmersionModePacket::encode)
+            .decoder(RequestImmersionModePacket::decode)
+            .consumerMainThread(RequestImmersionModePacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -243,6 +248,41 @@ public final class TarkovHealthNet {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ServerConfigSyncPacket(immersionSystem));
     }
 
+    public static void requestImmersionMode(int immersionSystem) {
+        CHANNEL.sendToServer(new RequestImmersionModePacket(immersionSystem));
+    }
+
+    public static final class RequestImmersionModePacket {
+        private final int immersionSystem;
+
+        public RequestImmersionModePacket(int immersionSystem) {
+            this.immersionSystem = immersionSystem;
+        }
+
+        public static void encode(RequestImmersionModePacket pkt, FriendlyByteBuf buf) {
+            buf.writeVarInt(pkt.immersionSystem);
+        }
+
+        public static RequestImmersionModePacket decode(FriendlyByteBuf buf) {
+            return new RequestImmersionModePacket(buf.readVarInt());
+        }
+
+        public static void handle(RequestImmersionModePacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer sender = ctx.getSender();
+                if (sender == null || sender.getServer() == null) return;
+                boolean allowed = sender.getServer().isSingleplayer() || sender.hasPermissions(2);
+                if (!allowed) return;
+                int clamped = pkt.immersionSystem == 1 ? 1 : 2;
+                dev.steelpact.tweaks.TweaksCommonConfig.WEAPON_IMMERSION_SYSTEM.set(clamped);
+                dev.steelpact.tweaks.TweaksCommonConfig.SPEC.save();
+                CHANNEL.send(PacketDistributor.ALL.noArg(), new ServerConfigSyncPacket(clamped));
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+
     public static final class ServerConfigSyncPacket {
         private final int immersionSystem;
 
@@ -260,7 +300,10 @@ public final class TarkovHealthNet {
 
         public static void handle(ServerConfigSyncPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
             NetworkEvent.Context ctx = ctxSupplier.get();
-            ctx.enqueueWork(() -> dev.steelpact.tweaks.TweaksCommonConfig.setServerWeaponImmersionOverride(pkt.immersionSystem));
+            ctx.enqueueWork(() -> {
+                dev.steelpact.tweaks.TweaksCommonConfig.setServerWeaponImmersionOverride(pkt.immersionSystem);
+                dev.steelpact.tweaks.TweaksCommonConfig.resetImmersionRuntimeState();
+            });
             ctx.setPacketHandled(true);
         }
     }
