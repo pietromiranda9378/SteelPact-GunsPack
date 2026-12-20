@@ -125,10 +125,17 @@ public class FreeAimFireKickMixin {
         boolean crouching = player.isCrouching();
 
         float hipKick = Mth.clamp(gunRatio * 3.4F, 1.4F, 9.5F);
+        if ("rifle".equals(gunType)) {
+            // User tuning: -20% fireKick on rifles (e.g. AK-74M: 3.40 -> 2.72 hip, 2.55 -> 2.04 ADS).
+            hipKick *= 0.80F;
+        }
         float adsKick;
         if (prone || (resting && HeavyWeaponAndPoseHandler.isRabasyaHeavyOrAutoLauncher(gunId))) {
             // Prone hipfire stays equal to standing hipfire; prone ADS drops near ~1.0 deg.
             adsKick = Mth.clamp(0.70F + 0.30F * gunRatio, 0.65F, 1.75F);
+            if ("rifle".equals(gunType)) {
+                adsKick *= 0.85F;
+            }
         } else if (crouching) {
             adsKick = hipKick * 0.65F;
         } else {

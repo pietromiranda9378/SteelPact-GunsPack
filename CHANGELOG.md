@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.35-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **Fixed Scopes Clipping Into Eye When Firing (1P78 Kashtan, 1P76, etc.):** Lowered `recoilVisualZ` from `6.5` to `2.0` in `Preset: Squad ICO` (and live `taczadditions-client.toml`), and lowered `taczso` `gunPullback` from `0.35` to `0.18` in `taczso-client.toml` so firing kickback never pushes close-eye optics past the camera near-clip plane.
+- **Rifle `fireKick` Reduced by 20% (`FreeAimFireKickMixin`):** Applied `0.80×` to `"rifle"` hipfire/ADS `fireKick` (AK-74M: `3.40° → 2.72°` hip, `2.55° → 2.04°` standing ADS, `2.21° → 1.77°` crouched ADS, `~0.85°–0.90°` prone ADS).
+- **Full `TACZOP` (`taczso`) Config Tab in `F8` (`TweaksConfigScreen`):** Added a 4th top tab **`TACZOP`** with 3 sub-tabs (**`PiP / Blur`**, **`Vidro / Lente`**, **`Retículo`**) exposing all live `TaczSoConfig.CLIENT` options via reflection (mode cycler `OFF/INLINE/FAKE/REAL`, `gunPullback` with clipping warning, blurs, lens tint/edge/shadow/reflection/distortion/aberration/imperfections, reticle glow/blur/ghost/parallax/distortion/aberration) with instant Portuguese hover tooltip cards.
+
+### 🇧🇷 Português (BR)
+- **Correção das Miras Entrando no Olho ao Atirar (1P78 Kashtan, 1P76, etc.):** Reduzido `recoilVisualZ` de `6.5` para `2.0` no `Preset: Squad ICO` (e em `taczadditions-client.toml`) e reduzido `gunPullback` de `0.35` para `0.18` em `taczso-client.toml`, impedindo que o coice empurre a ocular para dentro do near-clip da câmera.
+- **`Fire Kick` de Fuzis Reduzido em 20% (`FreeAimFireKickMixin`):** Multiplicador `0.80×` aplicado em rifles (ex: AK-74M: `3.40° → 2.72°` hipfire, `2.55° → 2.04°` ADS em pé, `2.21° → 1.77°` ADS agachado, `~0.85°–0.90°` ADS deitado).
+- **Aba Completa do `TACZOP` (`taczso`) no `F8` (`TweaksConfigScreen`):** Adicionada a 4ª aba **`TACZOP`** com 3 sub-abas (**`PiP / Blur`**, **`Vidro / Lente`**, **`Retículo`**), expondo ao vivo todas as opções de `TaczSoConfig.CLIENT` via reflexão (modo `OFF/INLINE/FAKE/REAL`, `gunPullback` com aviso de clipping, blurs, vidro/eyebox/reflexos/distorção e retículo/glow/paralaxe) com cards de tooltip instantâneos em português.
+
+---
+
 ## `[v0.34-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English

@@ -21,6 +21,7 @@ public class TweaksConfigScreen extends Screen {
     private final Screen parent;
     private int activeTab = 0;
     private int additionsPage = 0;
+    private int taczSoPage = 0;
 
     public TweaksConfigScreen(Screen parent) {
         super(Component.literal("Steel Pact Tacz/SBW Tweaks"));
@@ -31,15 +32,16 @@ public class TweaksConfigScreen extends Screen {
     protected void init() {
         this.clearWidgets();
 
-        int tabW = 90;
-        int tabGap = 6;
-        int totalTabW = tabW * 3 + tabGap * 2;
+        int tabW = 84;
+        int tabGap = 4;
+        int totalTabW = tabW * 4 + tabGap * 3;
         int tabX = (this.width - totalTabW) / 2;
         int tabY = 24;
 
         addTabButton(tabX, tabY, tabW, "Geral / HUD", 0);
         addTabButton(tabX + tabW + tabGap, tabY, tabW, "TaCZ Overhaul", 1);
         addTabButton(tabX + (tabW + tabGap) * 2, tabY, tabW, "TaCZ Additions", 2);
+        addTabButton(tabX + (tabW + tabGap) * 3, tabY, tabW, "TACZOP", 3);
 
         int btnWidth = 264;
         int btnHeight = 20;
@@ -99,11 +101,13 @@ public class TweaksConfigScreen extends Screen {
             pipBtn.setTooltip(Tooltip.create(Component.literal(
                 "§eMiras Picture-in-Picture (PiP)§r\nRenderiza o zoom apenas dentro da lente da luneta.\n§7Visual: mais realista, porém mais pesado para FPS.")));
             pipBtn.setTooltipDelay(0);
-        } else {
+        } else if (activeTab == 2) {
             initAdditionsTab();
+        } else {
+            initTaczSoTab();
         }
 
-        int doneY = Math.min(this.height - 26, (activeTab == 2 ? 216 : startY + stepY * 8 + 14));
+        int doneY = Math.min(this.height - 26, (activeTab >= 2 ? 216 : startY + stepY * 8 + 14));
         this.addRenderableWidget(
             Button.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(this.width / 2 - 100, doneY, 200, 20)
@@ -467,10 +471,225 @@ public class TweaksConfigScreen extends Screen {
         c.strafeSmoothing.set(0.18);
         c.recoilVisualX.set(0.0);
         c.recoilVisualY.set(0.0);
-        c.recoilVisualZ.set(6.5);
-        c.recoilKickAngle.set(1.5);
+        c.recoilVisualZ.set(2.0);
+        c.recoilKickAngle.set(0.0);
         c.recoilKickPivot.set(0.0);
         TacZAdditionsConfig.CLIENT_SPEC.save();
+    }
+
+    private void initTaczSoTab() {
+        Object clientCfg;
+        Object clientSpec;
+        try {
+            Class<?> cfgCls = Class.forName("com.raiiiden.taczso.config.TaczSoConfig");
+            clientCfg = cfgCls.getField("CLIENT").get(null);
+            clientSpec = cfgCls.getField("CLIENT_SPEC").get(null);
+        } catch (Throwable ignored) {
+            Button missing = Button.builder(Component.literal("TACZOP (taczso) não está instalado"), b -> {})
+                .bounds(this.width / 2 - 120, 96, 240, 20).build();
+            missing.active = false;
+            this.addRenderableWidget(missing);
+            return;
+        }
+
+        String[] subNames = {"PiP / Blur", "Vidro / Lente", "Retículo"};
+        int subW = 92;
+        int subGap = 6;
+        int subTotal = subNames.length * subW + (subNames.length - 1) * subGap;
+        int subX = (this.width - subTotal) / 2;
+        int subY = 48;
+        for (int i = 0; i < subNames.length; i++) {
+            final int idx = i;
+            String label = (taczSoPage == i) ? "[" + subNames[i] + "]" : subNames[i];
+            Button sb = Button.builder(Component.literal(label), b -> {
+                this.taczSoPage = idx;
+                this.init();
+            }).bounds(subX + i * (subW + subGap), subY, subW, 18).build();
+            sb.active = (taczSoPage != i);
+            this.addRenderableWidget(sb);
+        }
+
+        int colW = Math.min(182, (this.width - 28) / 2);
+        int colGap = 10;
+        int leftX = this.width / 2 - colW - colGap / 2;
+        int rightX = this.width / 2 + colGap / 2;
+        int y0 = 72;
+        int rowH = 22;
+        int h = 19;
+
+        if (taczSoPage == 0) {
+            addReflectTaczSoMode(leftX, y0, colW, h, clientCfg, clientSpec);
+            addReflectToggle(rightX, y0, colW, h, "World Blur Ativo", clientCfg, "worldBlurEnabled", clientSpec,
+                "§eDesfoque Fora da Mira§r\nDesfoca o cenário fora da luneta/red-dot ao mirar (foco do olho).");
+
+            addReflectSlider(leftX, y0 + rowH, colW, h, "Gun Pullback", "", clientCfg, "gunPullback", 0.0, 0.9, 0.01, clientSpec,
+                "§eAproximação da Ocular (Pullback)§r\nPuxa a luneta em direção ao olho até preencher essa fração da tela.\n§cAtenção:§r valores altos (>0.25) fazem miras russas (1P78/1P76) entrarem na câmera ao atirar! Recomendado §a0.15–0.20§r.");
+            addReflectSlider(rightX, y0 + rowH, colW, h, "Min Mag PiP", "x", clientCfg, "realMinMagnification", 1.0, 50.0, 0.5, clientSpec,
+                "§eMagnificação Mínima PiP Real§r\nAbaixo desse zoom usa recorte leve; 1.0x sempre usa magnificação real.");
+
+            addReflectSlider(leftX, y0 + rowH * 2, colW, h, "Blur Lunetas", "", clientCfg, "worldBlur", 0.0, 1.0, 0.05, clientSpec,
+                "§eBlur Fora de Lunetas§r\nIntensidade do desfoque do mundo ao redor de lunetas com zoom (0 = desligado).");
+            addReflectSlider(rightX, y0 + rowH * 2, colW, h, "Blur Red-Dot", "", clientCfg, "worldBlurSights", 0.0, 1.0, 0.05, clientSpec,
+                "§eBlur Fora de Red-Dot/Holo§r\nIntensidade do desfoque do cenário ao redor de miras 1x (0 = desligado).");
+
+            addReflectSlider(leftX, y0 + rowH * 3, colW, h, "Raio do Blur", "px", clientCfg, "worldBlurRadius", 0.5, 24.0, 0.5, clientSpec,
+                "§eRaio do Desfoque§r\nTamanho do borrão em pixels (referência 1080p). Maior = mais suave/intenso.");
+            addReflectSlider(rightX, y0 + rowH * 3, colW, h, "Escala REAL", "x", clientCfg, "realResolutionScale", 0.25, 2.0, 0.05, clientSpec,
+                "§eEscala Resolução (modo REAL)§r\nSó usado no modo legado REAL. Abaixo de 1.0 deixa a lente borrada mas ganha FPS.");
+
+            addReflectToggle(leftX, y0 + rowH * 4, colW, h, "REAL Todo Frame", clientCfg, "realRefreshEveryFrame", clientSpec,
+                "§eAtualizar Todo Frame (REAL)§r\nSó modo legado REAL. OFF reaproveita o frame anterior parado para ganhar FPS.");
+            addReflectToggle(rightX, y0 + rowH * 4, colW, h, "FAKE Suave", clientCfg, "fakeSmoothSampling", clientSpec,
+                "§eFiltragem Suave (FAKE)§r\nSó modo legado FAKE. ON suaviza pixels na lente; OFF mantém pixelado.");
+
+            addReflectToggle(leftX, y0 + rowH * 5, colW, h, "FAKE Ocultar Tubo", clientCfg, "fakeHideScopeInterior", clientSpec,
+                "§eOcultar Interior do Tubo (FAKE)§r\nSó modo legado FAKE com shaders. Aumenta o zoom mínimo para esconder o tubo.");
+        } else if (taczSoPage == 1) {
+            addReflectToggle(leftX, y0, colW, h, "Efeito de Vidro", clientCfg, "glassEnabled", clientSpec,
+                "§eVidro Óptico Revestido§r\nAtiva cor da lente, vinheta, sombra do eyebox, reflexos, distorção e sujeira.\n§7OFF também desliga os efeitos do retículo.§r");
+            addReflectSlider(rightX, y0, colW, h, "Força Tint", "", clientCfg, "glassTintStrength", 0.0, 4.0, 0.05, clientSpec,
+                "§eIntensidade da Cor da Lente§r\nQuanto a lente altera a tonalidade da imagem (0 = neutro).");
+
+            addReflectSlider(leftX, y0 + rowH, colW, h, "Borda Escura", "", clientCfg, "glassEdgeDarkening", 0.0, 4.0, 0.05, clientSpec,
+                "§eEscurecimento nas Bordas§r\nPerda de luz nas bordas da lente curva. Maior = vinheta óptica mais forte.");
+            addReflectSlider(rightX, y0 + rowH, colW, h, "Scope Shadow", "", clientCfg, "glassScopeShadow", 0.0, 1.0, 0.05, clientSpec,
+                "§eSombra do Eyebox (Crescente)§r\nSombra preta que aparece na luneta quando o olho sai do eixo ao mexer/atirar.\n§7Visual: 1.0 = escurece totalmente; 0.0 = desliga.§r");
+
+            addReflectSlider(leftX, y0 + rowH * 2, colW, h, "Reflexos", "", clientCfg, "glassReflectionStrength", 0.0, 4.0, 0.05, clientSpec,
+                "§eReflexos do Revestimento§r\nBrilhos, sheen colorido e fantasmas de luz forte no vidro da lente.");
+            addReflectSlider(rightX, y0 + rowH * 2, colW, h, "Distorção Vidro", "", clientCfg, "glassDistortionStrength", 0.0, 4.0, 0.05, clientSpec,
+                "§eDistorção de Borda§r\nEsticamento e blur perto do aro da lente (o centro nunca distorce).");
+
+            addReflectSlider(leftX, y0 + rowH * 3, colW, h, "Aberr. Cromát.", "", clientCfg, "glassChromaticAberration", 0.0, 4.0, 0.05, clientSpec,
+                "§eAberração Cromática do Vidro§r\nFranjas vermelhas/azuis nas extremidades da lente óptica.");
+            addReflectSlider(rightX, y0 + rowH * 3, colW, h, "Sujeira/Poeira", "", clientCfg, "glassImperfectionStrength", 0.0, 4.0, 0.05, clientSpec,
+                "§eImperfeições do Vidro§r\nPoeira, manchas e marcas de dedo sutis fora de foco na lente.");
+        } else {
+            addReflectToggle(leftX, y0, colW, h, "Efeitos Retículo", clientCfg, "reticleEnabled", clientSpec,
+                "§eEfeitos no Retículo§r\nAtiva brilho, desfoque, fantasma e paralaxe óptica atrás do vidro.");
+            addReflectSlider(rightX, y0, colW, h, "Brilho (Glow)", "", clientCfg, "reticleGlow", 0.0, 4.0, 0.05, clientSpec,
+                "§eBrilho do Retículo§r\nHalo suave em miras iluminadas (mais forte no escuro, lavado sob céu claro).");
+
+            addReflectSlider(leftX, y0 + rowH, colW, h, "Blur Retículo", "", clientCfg, "reticleBlur", 0.0, 4.0, 0.05, clientSpec,
+                "§eDesfoque do Retículo§r\nSuaviza o retículo quando o olho sai do eixo ou perto das bordas da lente.");
+            addReflectSlider(rightX, y0 + rowH, colW, h, "Ghost Retículo", "", clientCfg, "reticleGhost", 0.0, 4.0, 0.05, clientSpec,
+                "§eImagem Fantasma§r\nSegunda cópia fraca do retículo refletindo entre os elementos internos da lente.");
+
+            addReflectSlider(leftX, y0 + rowH * 2, colW, h, "Paralaxe", "", clientCfg, "reticleParallax", 0.0, 4.0, 0.05, clientSpec,
+                "§eParalaxe Óptica§r\nQuanto o retículo desloca quando o olho sai do eixo da mira. Centralizado fica exato.");
+            addReflectSlider(rightX, y0 + rowH * 2, colW, h, "Distorção Ret.", "", clientCfg, "reticleDistortion", 0.0, 4.0, 0.05, clientSpec,
+                "§eDistorção do Retículo§r\nCurvatura das extremidades do retículo perto do aro da ocular.");
+
+            addReflectSlider(leftX, y0 + rowH * 3, colW, h, "Aberr. Retíc.", "", clientCfg, "reticleChromaticAberration", 0.0, 4.0, 0.05, clientSpec,
+                "§eAberração Cromática do Retículo§r\nFranjas vermelhas/azuis nas linhas do retículo fora do eixo.");
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void addReflectTaczSoMode(int x, int y, int w, int h, Object clientCfg, Object clientSpec) {
+        try {
+            Class<?> modeEnum = Class.forName("com.raiiiden.taczso.PipScopeMode");
+            Object modeVal = clientCfg.getClass().getField("mode").get(clientCfg);
+            Object current = modeVal.getClass().getMethod("get").invoke(modeVal);
+            String curName = current != null ? current.toString() : "INLINE";
+            Button btn = Button.builder(Component.literal("Modo PiP: " + curName), b -> {
+                try {
+                    String[] order = {"OFF", "INLINE", "FAKE", "REAL"};
+                    Object now = modeVal.getClass().getMethod("get").invoke(modeVal);
+                    String n = now != null ? now.toString() : "INLINE";
+                    int idx = 0;
+                    for (int i = 0; i < order.length; i++) {
+                        if (order[i].equals(n)) { idx = i; break; }
+                    }
+                    String next = order[(idx + 1) % order.length];
+                    Object nextEnum = Enum.valueOf((Class<Enum>) modeEnum, next);
+                    modeVal.getClass().getMethod("set", Object.class).invoke(modeVal, nextEnum);
+                    clientSpec.getClass().getMethod("save").invoke(clientSpec);
+                    b.setMessage(Component.literal("Modo PiP: " + next));
+                } catch (Throwable ignored) {
+                }
+            }).bounds(x, y, w, h).build();
+            btn.setTooltip(Tooltip.create(Component.literal(
+                "§eModo de Renderização PiP§r\nOFF: zoom tela inteira (TaCZ padrão).\nINLINE: recomendado! Magnificação real em 1 passe (Embeddium/shaders/Voxy).\nFAKE/REAL: modos legados.")));
+            btn.setTooltipDelay(0);
+            this.addRenderableWidget(btn);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void addReflectToggle(int x, int y, int w, int h, String label, Object cfgObj, String fieldName,
+                                  Object specObj, String tooltipText) {
+        try {
+            ForgeConfigSpec.BooleanValue val = (ForgeConfigSpec.BooleanValue) cfgObj.getClass().getField(fieldName).get(cfgObj);
+            CycleButton<Boolean> btn = this.addRenderableWidget(
+                CycleButton.onOffBuilder(val.get())
+                    .create(x, y, w, h, Component.literal(label), (b, v) -> {
+                        val.set(v);
+                        try { specObj.getClass().getMethod("save").invoke(specObj); } catch (Throwable ignored) {}
+                    })
+            );
+            btn.setTooltip(Tooltip.create(Component.literal(tooltipText)));
+            btn.setTooltipDelay(0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void addReflectSlider(int x, int y, int w, int h, String label, String unit, Object cfgObj,
+                                  String fieldName, double min, double max, double step, Object specObj, String tooltipText) {
+        try {
+            ForgeConfigSpec.DoubleValue val = (ForgeConfigSpec.DoubleValue) cfgObj.getClass().getField(fieldName).get(cfgObj);
+            double current = Mth.clamp(val.get(), min, max);
+            double norm = (max <= min) ? 0.0 : (current - min) / (max - min);
+            ReflectDoubleSlider slider = new ReflectDoubleSlider(x, y, w, h, label, unit, val, min, max, step, specObj, norm);
+            slider.setTooltip(Tooltip.create(Component.literal(tooltipText)));
+            slider.setTooltipDelay(0);
+            this.addRenderableWidget(slider);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static final class ReflectDoubleSlider extends AbstractSliderButton {
+        private final String label;
+        private final String unit;
+        private final ForgeConfigSpec.DoubleValue cfg;
+        private final double min;
+        private final double max;
+        private final double step;
+        private final Object spec;
+
+        ReflectDoubleSlider(int x, int y, int w, int h, String label, String unit, ForgeConfigSpec.DoubleValue cfg,
+                            double min, double max, double step, Object spec, double initialNorm) {
+            super(x, y, w, h, Component.empty(), Mth.clamp(initialNorm, 0.0, 1.0));
+            this.label = label;
+            this.unit = unit;
+            this.cfg = cfg;
+            this.min = min;
+            this.max = max;
+            this.step = step;
+            this.spec = spec;
+            updateMessage();
+        }
+
+        private double snappedValue() {
+            double raw = min + this.value * (max - min);
+            if (step > 0.0) {
+                raw = Math.round(raw / step) * step;
+            }
+            return Mth.clamp(raw, min, max);
+        }
+
+        @Override
+        protected void updateMessage() {
+            double v = snappedValue();
+            String fmt = step < 0.1 ? String.format(Locale.ROOT, "%.2f", v) : String.format(Locale.ROOT, "%.1f", v);
+            this.setMessage(Component.literal(label + ": " + fmt + unit));
+        }
+
+        @Override
+        protected void applyValue() {
+            cfg.set(snappedValue());
+            try { spec.getClass().getMethod("save").invoke(spec); } catch (Throwable ignored) {}
+        }
     }
 
     private void addToggle(int x, int y, int w, int h, String label, ForgeConfigSpec.BooleanValue cfg,
