@@ -1,5 +1,37 @@
 # Changelog
 
+## `[v0.34-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **Dynamic Recoil-Driven `fireKick` (`FreeAimFireKickMixin` + `GunRecoilMixin`):**
+  - Replaced `TaCZ Additions`'s flat global `fireKick` with a per-weapon dynamic kick driven directly by each gun's configured `GunRecoil` curve (`TarkovRecoilStandardizer` EFT patterns, `FAL 0.62×`, `MG 1.55×`, legacy/bolt preserved) plus `TacZAdditionsConfig.COMMON` recoil multipliers.
+  - Uses the `F8` `Fire Kick` slider as the global multiplier (`2.5 = 1.0×`).
+  - Stance curve calibrated per spec:
+    - **Standing / Crouching Hipfire:** high kick (e.g., SMG `~1.60°`, FAL `~2.12°`, Rifle `~3.40°`, Pistol `~4.00°`, LMG `~5.28°`, Shotgun/Sniper `~9.50°`).
+    - **Prone Hipfire:** identical to standing hipfire (stays high).
+    - **Standing ADS:** slightly lower (`0.75×`, e.g., Rifle `~2.55°`).
+    - **Crouched ADS:** steadier (`0.65×`, e.g., Rifle `~2.21°`).
+    - **Prone ADS / Supported HMG Low-Wall Rest:** drops close to `~1.0°` (`0.65°–1.75°`, Rifle `1.00°`, LMG `1.17°`).
+  - Eliminated double camera+barrel recoil in `GunRecoilMixin`: when Free Aim is enabled, hipfire camera climb is zeroed (`0.0×`) so 100% of recoil drives the physical barrel `fireKick`, while ADS blends in a light `22%` tactile shoulder punch (scaled by pose/cover).
+- **Squad ICO Handling Preset (`F8 → TaCZ Additions → Inércia/Zoom → Preset: Squad ICO`):** One-click button applying grounded Squad ICO handling (`cameraAbsorb=0.22`, `lag=0.30`, `deadzoneYaw=3.5°`, `deadzonePitch=2.5°`, `maxYaw=14°`, `maxPitch=12°`, `deadzoneReturn=1.8`, `edgeReturn=5.5`, `smoothing=16.0`, `translate=0.0`, `fireKick=2.5`, `fireKickSpread=0.8`, `moveInfluence=28.0`, `fallInfluence=22.0`).
+- **Live `TACZOP` (`taczso`) PiP Scopes Toggle (`F8 → Geral / HUD`):** Reflection-based `TACZOP: PiP Scopes` toggle switching `TaczSoConfig.CLIENT.mode` between `INLINE` (ON, single-render true PiP compatible with Embeddium/shaders) and `OFF` (full-screen stock zoom for higher FPS) immediately without restarting. Safely shows `N/A` if `taczso` is not installed.
+
+### 🇧🇷 Português (BR)
+- **`Fire Kick` Dinâmico Movido pelo Recuo Real de Cada Arma (`FreeAimFireKickMixin` + `GunRecoilMixin`):**
+  - Substituído o `fireKick` fixo global do `TaCZ Additions` por kick dinâmico lido diretamente das curvas de `GunRecoil` configuradas (`TarkovRecoilStandardizer`: padrão EFT por categoria, `FAL 0.62×`, `MG 1.55×`, legadas/bolt preservadas) mais os multiplicadores do `taczadditions-common.toml`.
+  - O slider `Fire Kick` no `F8` agora funciona como escala global (`2.5 = 1.0×`).
+  - Curva por postura:
+    - **Sem mirar (em pé ou agachado):** kick mais alto (ex: SMG `~1.60°`, FAL `~2.12°`, Rifle `~3.40°`, Pistola `~4.00°`, LMG `~5.28°`, Shotgun/Sniper `~9.50°`).
+    - **Deitado sem mirar:** mantém o **mesmo** kick alto de pé sem mirar.
+    - **Mirando (ADS) em pé:** ligeiramente menor (`0.75×`, ex: Rifle `~2.55°`).
+    - **Mirando agachado:** mais firme (`0.65×`, ex: Rifle `~2.21°`).
+    - **Mirando deitado / apoiado em mureta (HMG):** cai para perto de `~1.0°` (`0.65°–1.75°`, Rifle `1.00°`, LMG `1.17°`).
+  - Removido o recuo duplo câmera+cano no `GunRecoilMixin`: com Free Aim ativo, o recuo de câmera no hipfire é `0.0×` (100% no cano via `fireKick`), e no ADS aplica apenas `22%` de impacto tátil escalado pela postura.
+- **Preset `Squad ICO` no `F8` (`TaCZ Additions → Inércia/Zoom → Preset: Squad ICO`):** Botão de um clique aplicando manuseio calibrado estilo Squad (deadzone firme, inércia equilibrada, retorno suave, sem deslize cosmético e `fireKick = 2.5`).
+- **Botão `TACZOP: PiP Scopes` no `F8` (`Geral / HUD`):** Alterna ao vivo (sem reiniciar) o `taczso` entre `INLINE` (ON, PiP real compatível com Embeddium/shaders) e `OFF` (zoom tela inteira, maior FPS). Mostra `N/A` com segurança caso o `taczso` não esteja instalado.
+
+---
+
 ## `[v0.33-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English

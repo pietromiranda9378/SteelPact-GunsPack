@@ -68,9 +68,10 @@ public class TweaksConfigScreen extends Screen {
             addToggle(centerX, startY + stepY * 4 + 6, btnWidth, btnHeight, "SBW: Ocultar Crosshair", TweaksConfig.HIDE_SBW_CROSSHAIR, TweaksConfig.SPEC,
                 "§eOcultar Crosshair (SBW)§r\nEsconde a mira central arcade do SuperbWarfare fora de retículos de veículos.");
             addToggle(centerX, startY + stepY * 5 + 6, btnWidth, btnHeight, "SBW: Ocultar Hitmarker", TweaksConfig.HIDE_SBW_HITMARKER, TweaksConfig.SPEC,
-                "§eOcultar Hitmarker (SBW)§r\nRemove a confirmação visual de impacto dos disparos do SBW.");
+                "§eOcultar Hitmarker (SBW)§r\nRemove a confirmação visual de impacto dos disparos dos veículos/lançadores do SBW.");
             addToggle(centerX, startY + stepY * 6 + 6, btnWidth, btnHeight, "SBW: Ocultar Killfeed", TweaksConfig.HIDE_SBW_KILLFEED, TweaksConfig.SPEC,
                 "§eOcultar Killfeed (SBW)§r\nEsconde as mensagens de abate do SuperbWarfare no HUD.");
+            addTaczSoPipToggle(centerX, startY + stepY * 7 + 6, btnWidth, btnHeight);
         } else if (activeTab == 1) {
             addToggle(centerX, startY, btnWidth, btnHeight, "Overhaul: First Person Body", TweaksConfig.ENABLE_FIRST_PERSON_BODY, TweaksConfig.SPEC,
                 "§eCorpo em 1ª Pessoa§r\nMostra o tronco/pernas ao olhar para baixo em 1ª pessoa.\n§7Visual: recomendado OFF para evitar clipping com uniformes.");
@@ -180,7 +181,7 @@ public class TweaksConfigScreen extends Screen {
                 addSlider(leftX, y0 + rowH, colW, h, "Translate Vis.", "", c.freeAimTranslate, -0.05, 0.05, 0.002, spec,
                     "§eDeslizamento Visual (Translate)§r\nMove a arma lateral/verticalmente na tela conforme o Free Aim.\n§cAtenção: só cosmético!§r O tiro NÃO acompanha esse deslize. Deixe em §a0.000§r para alinhamento perfeito.");
                 addSlider(rightX, y0 + rowH, colW, h, "Fire Kick", "°", c.freeAimFireKick, 0.0, 20.0, 0.1, spec,
-                    "§eChute por Tiro (Fire Kick)§r\nQuantos graus cada disparo joga o cano para cima dentro do Free Aim (sem puxar sua câmera).\n§7Visual: em rajadas, a arma sobe na tela e volta sozinha entre tiros. §aAfeta o tiro.§r");
+                    "§eChute por Tiro (Fire Kick Dinâmico)§r\nEscala global (2.5 = 1x) aplicada sobre o recuo EFT/pose de cada arma!\n§7Hipfire (em pé ou deitado): mais alto. ADS: menor. Deitado + ADS: cai para ~1.0°. §aAfeta o tiro.§r");
 
                 addSlider(leftX, y0 + rowH * 2, colW, h, "Kick Spread", "", c.freeAimFireKickSpread, 0.0, 2.0, 0.05, spec,
                     "§eEspalhamento Lateral do Kick§r\nFração do Fire Kick que desvia aleatoriamente para esquerda/direita a cada tiro.\n§7Visual: 0.0 = recuo sobe reto; 1.0+ = rajada balança bastante pros lados. §aAfeta o tiro.§r");
@@ -285,6 +286,14 @@ public class TweaksConfigScreen extends Screen {
 
                 addToggle(leftX, y0 + rowH * 5, colW, h, "Hand Reach", c.variableZoomHandReach, spec,
                     "§eMão no Anel de Zoom§r\nQuando ON, a mão esquerda sobe até a luneta enquanto você gira a rodinha do zoom.\n§7Visual: animação cosmética de ajuste de magnificação.");
+                Button squadBtn = Button.builder(Component.literal("Preset: Squad ICO"), b -> {
+                    applySquadIcoPreset();
+                    this.init();
+                }).bounds(rightX, y0 + rowH * 5, colW, h).build();
+                squadBtn.setTooltip(Tooltip.create(Component.literal(
+                    "§ePreset Squad ICO§r\nAplica os valores calibrados estilo Squad (point-shooting firme, inércia moderada, sem deslize cosmético e base Fire Kick 2.5).\n§7Funciona imediatamente sem reiniciar.")));
+                squadBtn.setTooltipDelay(0);
+                this.addRenderableWidget(squadBtn);
             }
         }
     }
@@ -366,6 +375,102 @@ public class TweaksConfigScreen extends Screen {
             s.saveNow(cfgDir);
         } catch (Throwable ignored) {
         }
+    }
+
+    private void addTaczSoPipToggle(int x, int y, int w, int h) {
+        Boolean current = readTaczSoPipEnabled();
+        if (current == null) {
+            Button disabled = Button.builder(Component.literal("TACZOP: PiP Scopes (N/A)"), b -> {})
+                .bounds(x, y, w, h).build();
+            disabled.active = false;
+            disabled.setTooltip(Tooltip.create(Component.literal(
+                "§eTACZOP (TaCZ: Scopes Overhaul)§r\nMod taczso não encontrado na pasta mods.")));
+            disabled.setTooltipDelay(0);
+            this.addRenderableWidget(disabled);
+            return;
+        }
+        CycleButton<Boolean> btn = this.addRenderableWidget(
+            CycleButton.onOffBuilder(current)
+                .create(x, y, w, h, Component.literal("TACZOP: PiP Scopes"), (b, val) -> setTaczSoPipEnabled(val))
+        );
+        btn.setTooltip(Tooltip.create(Component.literal(
+            "§eTACZOP: PiP Scopes (taczso)§r\nON: modo INLINE (magnificação real dentro da lente, compatível com Embeddium/shaders).\nOFF: modo OFF (zoom na tela inteira do TaCZ padrão, maior FPS).\n§7Aplica na hora sem reiniciar.")));
+        btn.setTooltipDelay(0);
+    }
+
+    private static Boolean readTaczSoPipEnabled() {
+        try {
+            Class<?> cfgCls = Class.forName("com.raiiiden.taczso.config.TaczSoConfig");
+            Object client = cfgCls.getField("CLIENT").get(null);
+            Object modeVal = client.getClass().getField("mode").get(client);
+            Object mode = modeVal.getClass().getMethod("get").invoke(modeVal);
+            return mode != null && !"OFF".equals(mode.toString());
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static void setTaczSoPipEnabled(boolean enabled) {
+        try {
+            Class<?> cfgCls = Class.forName("com.raiiiden.taczso.config.TaczSoConfig");
+            Class<?> modeEnum = Class.forName("com.raiiiden.taczso.PipScopeMode");
+            Object client = cfgCls.getField("CLIENT").get(null);
+            Object modeVal = client.getClass().getField("mode").get(client);
+            Object target = Enum.valueOf((Class<Enum>) modeEnum, enabled ? "INLINE" : "OFF");
+            modeVal.getClass().getMethod("set", Object.class).invoke(modeVal, target);
+            Object spec = cfgCls.getField("CLIENT_SPEC").get(null);
+            spec.getClass().getMethod("save").invoke(spec);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void applySquadIcoPreset() {
+        var c = TacZAdditionsConfig.CLIENT;
+        c.freeAimEnabled.set(true);
+        c.freeAimAffectAiming.set(true);
+        c.freeAimStrength.set(1.0);
+        c.freeAimCameraAbsorb.set(0.22);
+        c.freeAimLag.set(0.30);
+        c.freeAimDeadzoneYaw.set(3.5);
+        c.freeAimDeadzonePitch.set(2.5);
+        c.freeAimMaxYaw.set(14.0);
+        c.freeAimMaxPitch.set(12.0);
+        c.freeAimDeadzoneReturn.set(1.8);
+        c.freeAimEdgeReturn.set(5.5);
+        c.freeAimSmoothing.set(16.0);
+        c.freeAimRollCoupling.set(0.15);
+        c.freeAimMaxRoll.set(8.0);
+        c.freeAimTranslate.set(0.0);
+        c.freeAimFireKick.set(2.5);
+        c.freeAimFireKickSpread.set(0.8);
+        c.freeAimMoveInfluence.set(28.0);
+        c.freeAimFallInfluence.set(22.0);
+        c.enableGunMovement.set(true);
+        c.enableStrafeMovement.set(true);
+        c.dragSmoothing.set(0.14);
+        c.decayFactor.set(0.62);
+        c.momentumFactor.set(0.32);
+        c.rollSensitivity.set(0.9);
+        c.maxTiltAngle.set(14.0);
+        c.hipfireYawMultiplier.set(0.85);
+        c.hipfirePitchMultiplier.set(0.80);
+        c.hipfireRollFactor.set(1.25);
+        c.maxHipYaw.set(7.0);
+        c.maxHipPitch.set(4.0);
+        c.aimingYawMultiplier.set(0.45);
+        c.aimingRollFactor.set(1.40);
+        c.maxAimYaw.set(4.5);
+        c.maxAimPitch.set(2.0);
+        c.strafeRollMultiplier.set(10.0);
+        c.aimStrafeRollMultiplier.set(7.5);
+        c.maxStrafeRoll.set(10.0);
+        c.strafeSmoothing.set(0.18);
+        c.recoilVisualX.set(0.0);
+        c.recoilVisualY.set(0.0);
+        c.recoilVisualZ.set(6.5);
+        c.recoilKickAngle.set(1.5);
+        c.recoilKickPivot.set(0.0);
+        TacZAdditionsConfig.CLIENT_SPEC.save();
     }
 
     private void addToggle(int x, int y, int w, int h, String label, ForgeConfigSpec.BooleanValue cfg,
