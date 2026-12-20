@@ -29,7 +29,8 @@
     "BvpTaczCalibersMixin",
     "OverhaulFreeAimConfigMixin",
     "OverhaulFreeAimShotRev18Mixin",
-    "TaczAdditionsServerFreeAimMixin"
+    "TaczAdditionsServerFreeAimMixin",
+    "GunTuckBulletAngleOverrideMixin"
   ],
   "client": [
     "TaczCrosshairMixin",
@@ -37,6 +38,8 @@
     "SbwKillMessageMixin",
     "SbwCrossHairMixin",
     "GunItemRendererWrapperMixin",
+    "GunMuzzleCaptureMixin",
+    "GunRefitScreenCreativeMixin",
     "OverhaulDofSettingsMixin",
     "OverhaulStandaloneBodyMixin",
     "HumanoidArmorLayerMixin",

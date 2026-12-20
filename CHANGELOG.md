@@ -1,5 +1,29 @@
 # Changelog
 
+## `[v0.33-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **True Physical Barrel-to-Bullet Alignment (`PhysicalBarrelAim` + `GunMuzzleCaptureMixin` + `ClientFreeAimSyncMixin` + `GunTuckBulletAngleOverrideMixin`):**
+  - Replaced `FreeAimHandler`-only sync with the **final rendered viewmodel barrel vector** (`MuzzleCache.muzzleForwardDirection`, stamped at `TAIL` of `GunItemRendererWrapper.cacheMuzzlePosition`), so **every** visual rotation physically steers bullet trajectory: Free Aim, `GunMovement` sway/inertia, `Strafe` tilt, `Recoil Kick`, `Gun Tuck`, Minecraft hand bobbing, and `BedrockGunModel` weapon animations.
+  - Projected barrel slopes cleanly from `ITEM_MODEL_FOV_DYNAMICS` into `WORLD_FOV_DYNAMICS` (`tan(itemFov/2) / tan(worldFov/2)`), fixing severe bullet-vs-reticle divergence inside magnified scopes (2×, 4×, 8×, 12×...) when `affectAiming = true` or during gun sway.
+  - Runs whenever server-side `freeAimAffectsBulletAngle` is enabled (even if Free Aim itself is toggled off) and bypasses `GunTuckBulletAngleMixin` when `ServerFreeAimTracker.isEnforced()` to avoid double-counting Gun Tuck upward pitch.
+  - Gracefully falls back to FOV-projected `FreeAimHandler` when a gun lacks a `muzzle_flash` bone, and resets to `(0, 0)` in third-person (`F5`).
+- **Creative-Only All-Attachments Refit Menu (`GunRefitScreenCreativeMixin` + `TarkovHealthNet.CreativeRefitAttachmentPacket`):**
+  - In **Creative mode only**, opening TaCZ's refit menu (`Z`) and selecting any attachment slot lists **all registered compatible attachments** for that slot (deduplicated, sorted alphabetically, full pagination & tooltips) without needing to grab them one by one into the inventory.
+  - Clicking an attachment installs it straight onto the gun via a server-authoritative packet (`sender.isCreative()` + `IGun.allowAttachment` validation). Survival and Adventure modes remain 100% vanilla TaCZ.
+
+### 🇧🇷 Português (BR)
+- **Alinhamento Físico Real pelo Cano do Viewmodel (`PhysicalBarrelAim` + `GunMuzzleCaptureMixin` + `ClientFreeAimSyncMixin` + `GunTuckBulletAngleOverrideMixin`):**
+  - Substituído o sync baseado apenas em `FreeAimHandler` pelo **vetor final real da ponta do cano** (`MuzzleCache.muzzleForwardDirection`, capturado no `TAIL` de `GunItemRendererWrapper.cacheMuzzlePosition`): agora **tudo que é visual** influencia fisicamente a trajetória da bala — Free Aim, `GunMovement` (balanço/inércia), `Strafe`, `Recoil Kick`, `Gun Tuck`, bobbing de mão e animações do `BedrockGunModel`.
+  - Corrigida a projeção entre `ITEM_MODEL_FOV_DYNAMICS` e `WORLD_FOV_DYNAMICS` (`tan(itemFov/2) / tan(worldFov/2)`), eliminando o desvio absurdo dentro de scopes/lunetas (2×, 4×, 8×, 12×...) mesmo com `affectAiming = true`.
+  - Ativo sempre que `freeAimAffectsBulletAngle` estiver ligado no servidor (mesmo com o Free Aim desligado), e impede dupla contagem do `Gun Tuck` via `GunTuckBulletAngleOverrideMixin`.
+  - Fallback automático com projeção de FOV caso a arma não tenha osso `muzzle_flash`, e retorno para `(0, 0)` em 3ª pessoa (`F5`).
+- **Todos os Attachments no Menu `Z` Apenas no Criativo (`GunRefitScreenCreativeMixin` + `TarkovHealthNet.CreativeRefitAttachmentPacket`):**
+  - **Somente no modo Criativo**, ao abrir o menu de refit do TaCZ (`Z`) e selecionar um slot (mira, boca, coronha, empunhadura, laser, pente), **todos os attachments compatíveis** registrados no modpack aparecem paginados e com tooltips completos, equipando direto na arma sem precisar pegar um por um no inventário.
+  - Validado no servidor (`sender.isCreative()` + `allowAttachment`). Sobrevivência e Aventura continuam 100% normais.
+
+---
+
 ## `[v0.32-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English

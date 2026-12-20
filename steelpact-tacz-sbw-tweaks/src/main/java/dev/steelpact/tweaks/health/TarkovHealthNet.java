@@ -59,6 +59,11 @@ public final class TarkovHealthNet {
             .decoder(RequestImmersionModePacket::decode)
             .consumerMainThread(RequestImmersionModePacket::handle)
             .add();
+        CHANNEL.messageBuilder(CreativeRefitAttachmentPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(CreativeRefitAttachmentPacket::encode)
+            .decoder(CreativeRefitAttachmentPacket::decode)
+            .consumerMainThread(CreativeRefitAttachmentPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -303,6 +308,86 @@ public final class TarkovHealthNet {
             ctx.enqueueWork(() -> {
                 dev.steelpact.tweaks.TweaksCommonConfig.setServerWeaponImmersionOverride(pkt.immersionSystem);
                 dev.steelpact.tweaks.TweaksCommonConfig.resetImmersionRuntimeState();
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static void sendCreativeRefit(int gunSlotIndex, com.tacz.guns.api.item.attachment.AttachmentType type,
+                                         ResourceLocation attachmentId) {
+        CHANNEL.sendToServer(new CreativeRefitAttachmentPacket(gunSlotIndex, type, attachmentId));
+    }
+
+    public static final class CreativeRefitAttachmentPacket {
+        private final int gunSlotIndex;
+        private final com.tacz.guns.api.item.attachment.AttachmentType attachmentType;
+        private final ResourceLocation attachmentId;
+
+        public CreativeRefitAttachmentPacket(int gunSlotIndex,
+                                             com.tacz.guns.api.item.attachment.AttachmentType attachmentType,
+                                             ResourceLocation attachmentId) {
+            this.gunSlotIndex = gunSlotIndex;
+            this.attachmentType = attachmentType;
+            this.attachmentId = attachmentId;
+        }
+
+        public static void encode(CreativeRefitAttachmentPacket pkt, FriendlyByteBuf buf) {
+            buf.writeVarInt(pkt.gunSlotIndex);
+            buf.writeEnum(pkt.attachmentType);
+            boolean present = pkt.attachmentId != null;
+            buf.writeBoolean(present);
+            if (present) {
+                buf.writeResourceLocation(pkt.attachmentId);
+            }
+        }
+
+        public static CreativeRefitAttachmentPacket decode(FriendlyByteBuf buf) {
+            int slot = buf.readVarInt();
+            com.tacz.guns.api.item.attachment.AttachmentType type =
+                buf.readEnum(com.tacz.guns.api.item.attachment.AttachmentType.class);
+            ResourceLocation id = buf.readBoolean() ? buf.readResourceLocation() : null;
+            return new CreativeRefitAttachmentPacket(slot, type, id);
+        }
+
+        public static void handle(CreativeRefitAttachmentPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer sender = ctx.getSender();
+                if (sender == null || !sender.isCreative()) {
+                    return;
+                }
+                if (pkt.attachmentType == null || pkt.attachmentType == com.tacz.guns.api.item.attachment.AttachmentType.NONE) {
+                    return;
+                }
+                if (pkt.gunSlotIndex < 0 || pkt.gunSlotIndex >= sender.getInventory().getContainerSize()) {
+                    return;
+                }
+                net.minecraft.world.item.ItemStack gunStack = sender.getInventory().getItem(pkt.gunSlotIndex);
+                com.tacz.guns.api.item.IGun iGun = com.tacz.guns.api.item.IGun.getIGunOrNull(gunStack);
+                if (iGun == null) {
+                    return;
+                }
+                if (pkt.attachmentId == null) {
+                    iGun.unloadAttachment(gunStack, pkt.attachmentType);
+                } else {
+                    if (com.tacz.guns.api.TimelessAPI.getCommonAttachmentIndex(pkt.attachmentId).isEmpty()) {
+                        return;
+                    }
+                    net.minecraft.world.item.ItemStack attStack =
+                        com.tacz.guns.api.item.builder.AttachmentItemBuilder.create()
+                            .setId(pkt.attachmentId)
+                            .build();
+                    if (!iGun.allowAttachment(gunStack, attStack)) {
+                        return;
+                    }
+                    iGun.installAttachment(gunStack, attStack);
+                }
+                com.tacz.guns.resource.modifier.AttachmentPropertyManager.postChangeEvent(sender, gunStack);
+                sender.inventoryMenu.broadcastChanges();
+                com.tacz.guns.network.NetworkHandler.sendToClientPlayer(
+                    new com.tacz.guns.network.message.ServerMessageRefreshRefitScreen(),
+                    sender
+                );
             });
             ctx.setPacketHandled(true);
         }
