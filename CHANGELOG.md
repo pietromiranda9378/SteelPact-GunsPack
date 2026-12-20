@@ -1,5 +1,23 @@
 # Changelog
 
+## `[v0.32-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **Fixed `TaCZ Additions` Free Aim Shot Deviation (`ClientFreeAimSyncMixin` + `LocalPlayerShootFreeAimSyncMixin`):**
+  1. Removed the erroneous double `ItemFovScale` multiplication from `ClientFreeAimSyncMixin` (`v0.30`–`v0.31`): `GunMovementMixin.applyFreeAim()` already scales the viewmodel inside the item pass by `tan(ITEM_MODEL_FOV/2) / tan(WORLD_FOV/2)` so raw `(yawOffset, pitchOffset)` match the visual barrel NDC directly. Scaling them a second time made bullets undershoot the barrel whenever `WORLD_FOV != ITEM_MODEL_FOV` (e.g., high FOV, sprint FOV, or ADS transitions).
+  2. Added `LocalPlayerShootFreeAimSyncMixin` hooking `LocalPlayerShoot.lambda$doShoot$3` right before `SimpleChannel.sendToServer(Object)` — `TaCZ Additions`'s built-in `FreeAimShotSyncMixin` targets `lambda$doShoot$2`, which no longer sends shoot packets in TaCZ `1.2.0-hotfix2`, causing rapid fire and flick shots to fire with stale previous-tick offsets.
+  3. Added a 2-tick keepalive heartbeat in `ClientFreeAimSyncMixin.onClientTick` while holding a gun with a non-zero offset so `ServerFreeAimTracker`'s 5-tick staleness timeout never snaps bullets back to crosshair `(0, 0)` when the player pauses their mouse inside the deadzone.
+- **Instant Hover Tooltip Cards in `TweaksConfigScreen` (`F8`):** Added descriptive Portuguese hover tooltip cards (`Tooltip.create(...)`, zero hover delay) to every slider and toggle across all tabs (especially all 5 `TaCZ Additions` sub-tabs), explaining what each option does, whether it affects bullet trajectory or is cosmetic-only, and what changes visually in-game.
+
+### 🇧🇷 Português (BR)
+- **Correção Definitiva do Desvio de Tiro no Free Aim do `TaCZ Additions` (`ClientFreeAimSyncMixin` + `LocalPlayerShootFreeAimSyncMixin`):**
+  1. Removida a multiplicação duplicada por `ItemFovScale` no `ClientFreeAimSyncMixin` (`v0.30`–`v0.31`): o `GunMovementMixin.applyFreeAim()` já aplica a escala `tan(ITEM_MODEL_FOV/2) / tan(WORLD_FOV/2)` no passe do item para que o cano na tela coincida diretamente com `(yawOffset, pitchOffset)` puros no mundo. Multiplicar de novo fazia o tiro sair curto (abaixo/para trás do cano) sempre que `WORLD_FOV != ITEM_MODEL_FOV`.
+  2. Adicionado `LocalPlayerShootFreeAimSyncMixin` em `LocalPlayerShoot.lambda$doShoot$3` imediatamente antes de `SimpleChannel.sendToServer(Object)`: o `FreeAimShotSyncMixin` nativo do `TaCZ Additions` apontava para `lambda$doShoot$2`, que não envia mais o pacote de disparo no TaCZ `1.2.0-hotfix2`, fazendo rajadas e flicks saírem com ângulo atrasado do tick anterior.
+  3. Adicionado heartbeat a cada 2 ticks no `ClientFreeAimSyncMixin.onClientTick` enquanto houver offset ativo na arma, evitando que o timeout de 5 ticks do `ServerFreeAimTracker` zere o tiro de volta pro centro `(0, 0)` ao parar o mouse dentro da deadzone.
+- **Cards de Explicação ao Passar o Mouse no `F8` (`TweaksConfigScreen`):** Adicionados tooltips instantâneos (sem atraso) em todos os sliders e botões de todas as abas (incluindo todas as 5 sub-abas do `TaCZ Additions`), explicando em português para que serve cada ajuste, se afeta o tiro ou é apenas visual, e o efeito visual dentro do jogo.
+
+---
+
 ## `[v0.31-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English

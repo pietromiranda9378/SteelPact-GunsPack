@@ -50,6 +50,7 @@
     "GunRecoilMixin",
     "TaczAdditionsFreeAimMixin",
     "ClientFreeAimSyncMixin",
+    "LocalPlayerShootFreeAimSyncMixin",
     "GunAnimationStateContextMixin",
     "OverhaulLimbHudMixin",
     "OverhaulMedicalScreenMixin",
