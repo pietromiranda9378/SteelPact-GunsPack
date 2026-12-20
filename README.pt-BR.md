@@ -16,7 +16,7 @@ Reúne dezenas de packs de armas curados, deduplicados e balanceados em um únic
 ## O que você encontra jogando no SteelPact?
 
 ### 🔫 Combate de Infantaria & Balística Realista
-- **Centenas de armas em `poly_mesh`:** Modelos leves e detalhados (incluindo o pacote completo do **EFT** descriptografado e autorizado — **sem depender do Arcana**).
+- **Centenas de armas em `poly_mesh`:** Modelos leves e detalhados (incluindo o pacote completo do **EFT** — **sem depender do Arcana**).
 - **Balística de verdade:** Velocidades de projéteis baseadas nos calibres reais, queda balística realista, dano/penetração padronizados e dano proporcional contra aeronaves.
 - **Escopetas realistas (Buckshot):** Chumbo grosso tem **0% de penetração** contra placas balísticas — ideal para acertar membros desprotegidos ou causar trauma contuso.
 - **Postura e apoio:** Deitar (`prone`) reduz drasticamente recuo e dispersão em fuzis, LMGs, DMRs e snipers. Apoiar metralhadoras pesadas (DShK, M2, Mk19) em muretas de 1 bloco reduz o recuo — e essas armas pesadas só disparam agachado ou deitado.
