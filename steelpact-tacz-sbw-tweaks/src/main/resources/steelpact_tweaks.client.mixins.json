@@ -27,6 +27,8 @@
     "ExplosionOverhaulCommonConfigMixin",
     "EntityKineticBulletDoubleHurtMixin",
     "BvpTaczCalibersMixin",
+    "OverhaulFreeAimConfigMixin",
+    "OverhaulFreeAimShotRev18Mixin",
     "TaczAdditionsServerFreeAimMixin"
   ],
   "client": [
@@ -47,6 +49,7 @@
     "OverhaulAimRecoilMixin",
     "GunRecoilMixin",
     "TaczAdditionsFreeAimMixin",
+    "ClientFreeAimSyncMixin",
     "GunAnimationStateContextMixin",
     "OverhaulLimbHudMixin",
     "OverhaulMedicalScreenMixin",

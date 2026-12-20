@@ -66,8 +66,8 @@ public final class TweaksCommonConfig {
 
         builder.push("immersion");
         WEAPON_IMMERSION_SYSTEM = builder
-            .comment("Weapon Immersion System (Free Aim / Recoil Kick / Sway): 1 = TaCZ Additions, 2 = TaCZ Overhaul (default)")
-            .defineInRange("weaponImmersionSystem", 2, 1, 2);
+            .comment("Weapon Immersion System: 1 = TaCZ Additions (sole active Free Aim system; Overhaul Free Aim removed)")
+            .defineInRange("weaponImmersionSystem", 1, 1, 2);
         builder.pop();
 
         builder.push("ballistic_plates");
@@ -113,23 +113,15 @@ public final class TweaksCommonConfig {
     }
 
     public static int getEffectiveWeaponImmersionSystem() {
-        Integer override = serverWeaponImmersionOverride;
-        if (override != null) {
-            return override;
-        }
-        try {
-            return WEAPON_IMMERSION_SYSTEM.get();
-        } catch (Exception ignored) {
-            return 2;
-        }
+        return 1;
     }
 
     public static boolean isAdditionsImmersionEnabled() {
-        return getEffectiveWeaponImmersionSystem() == 1;
+        return true;
     }
 
     public static boolean isOverhaulImmersionEnabled() {
-        return getEffectiveWeaponImmersionSystem() == 2;
+        return false;
     }
 
     public static void resetImmersionRuntimeState() {

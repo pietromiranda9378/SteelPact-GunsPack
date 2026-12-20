@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.30-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **Removed `TaCZ Overhaul` Free Aim Completely (`OverhaulFreeAimConfigMixin` + `OverhaulAimRecoilMixin` + `OverhaulFreeAimShotRev18Mixin`):** Permanently disabled Overhaul's `FreeAimConfig.enabled()`, `AimRecoilRev13` (`step`/`advance`/`begin`/`capture`/`rotate`), and `FreeAimShotRev18.shoot` deflection. **`TaCZ Additions`** is now the sole Free Aim / recoil-kick system (keeping the camera steady during hipfire recoil).
+- **Fixed `TaCZ Additions` Free Aim Bullet Deviation (`ClientFreeAimSyncMixin`):** Projected the client-reported `(yawOffset, pitchOffset)` using `ItemFovScale.forAiming(aimingProgress)` — matching the exact visual rotation computed by `GunMovementMixin.applyFreeAim()` so shots leave strictly along the rendered barrel/sight line at any FOV or zoom level. Updated `TaczAdditionsFreeAimMixin` / `TaczAdditionsServerFreeAimMixin` to follow `TaCZ Additions` config directly (no longer gated by the removed Overhaul toggle).
+- **Full In-Game `TaCZ Additions` Config UI with Sliders (`TweaksConfigScreen` `F8`):** Rebuilt the `TaCZ Additions` tab into **5 organized sub-pages** (`Free Aim`, `Kick/Física`, `Hip/ADS`, `Strafe/Recuo`, `Inércia/Zoom`) exposing **every client setting** from `taczadditions-client.toml` as live sliders and toggles (including **`Limite Horiz.` / `Limite Vert.`** `0°–60°`, deadzones, camera absorb, lag, smoothing, return speeds, roll, translate, fire kick, strafe, recoil visual, inertia, and variable zoom). Removed the obsolete `Weapon Immersion System` toggle from `Geral / HUD`.
+
+### 🇧🇷 Português (BR)
+- **Remoção Completa do Free Aim do `TaCZ Overhaul` (`OverhaulFreeAimConfigMixin` + `OverhaulAimRecoilMixin` + `OverhaulFreeAimShotRev18Mixin`):** Desativados permanentemente `FreeAimConfig.enabled()`, `AimRecoilRev13` e o desvio de tiro `FreeAimShotRev18.shoot`. O **`TaCZ Additions`** agora é o único sistema de Free Aim / kick (mantendo a tela parada no recuo).
+- **Correção do Desvio de Tiro no Free Aim do `Additions` (`ClientFreeAimSyncMixin`):** Projetados `(yawOffset, pitchOffset)` usando o mesmo `ItemFovScale.forAiming(aimingProgress)` aplicado visualmente pelo `GunMovementMixin.applyFreeAim()`, alinhando o disparo exatamente ao cano/alça de mira em qualquer FOV ou zoom.
+- **Interface Completa do `TaCZ Additions` no `F8` com Sliders (`TweaksConfigScreen`):** Aba **`TaCZ Additions`** reorganizada em **5 sub-abas** (`Free Aim`, `Kick/Física`, `Hip/ADS`, `Strafe/Recuo`, `Inércia/Zoom`) com barras deslizantes e botões em tempo real para **todas** as opções do `taczadditions-client.toml` (incluindo **`Limite Horiz.` / `Limite Vert.`** `0°–60°`). Removido o seletor obsoleto `Weapon Immersion System` da aba `Geral / HUD`.
+
+---
+
 ## `[v0.29-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English
