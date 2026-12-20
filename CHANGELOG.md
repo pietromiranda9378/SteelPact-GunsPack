@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.31-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
+
+### 🇺🇸 English
+- **Hotfix — Forge JPMS Crash (`NoClassDefFoundError: org/spongepowered/asm/synthetic/args/Args$1`):** Replaced `@ModifyArgs` in `ClientFreeAimSyncMixin` with a direct `@Redirect` on `ModNetworking.sendFreeAim(FF)V`, avoiding Mixin's synthetic `Args$1` class on Forge 1.20.1.
+
+### 🇧🇷 Português (BR)
+- **Hotfix — Crash no carregamento (`NoClassDefFoundError: org/spongepowered/asm/synthetic/args/Args$1`):** Trocado `@ModifyArgs` por `@Redirect` direto em `ModNetworking.sendFreeAim(FF)V` no `ClientFreeAimSyncMixin`, eliminando a classe sintética `Args$1` incompatível com o classloader JPMS do Forge 1.20.1.
+
+---
+
 ## `[v0.30-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English
