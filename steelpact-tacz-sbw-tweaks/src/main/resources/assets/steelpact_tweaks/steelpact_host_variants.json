@@ -26,6 +26,9 @@
     },
     "ww:avt_40": {
       "murasamet:scope_mosin_pu": { "render": "ww:pyu" }
+    },
+    "ww:as44": {
+      "murasamet:scope_mosin_pu": { "render": "hamster:puscope" }
     }
   },
   "rules": [

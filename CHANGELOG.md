@@ -1,5 +1,21 @@
 # Changelog
 
+## `[v0.40-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
+
+### 🇺🇸 English
+- **Global Optics, Dovetail Rail & Hidden-Reference Audit (`v0.40-alpha`):**
+  - **Hid duplicate `huinuo:pso11` (PSO-1-1):** Added `huinuo:pso11` to `steelpact_hidden_attachments.json`, set `"hidden": true` in `Huinuo's scope v0.0.8_hotfix.zip`, and removed it from `#steelpact:optics_picatinny` (`68` → `67`), preventing it from appearing as a duplicate PSO-1 on `maxstuff:rpk_74m` and other Picatinny rifles.
+  - **Fixed `suffuse:svd` auto-spawning Picatinny rail:** Confirmed via global scan across all 22,505 entries that `suffuse:svd` was the **only** dovetail/PU gun in the entire pack with a `sight_folded` side-mounted Picatinny rail (`6` bones: `sight_folded`, `bone29`, `bone28`, `bone65`, `bone64`, `bone27`). Stripped those rail bones from `assets/suffuse/geo_models/gun/svd_geo.json` so `eft:pso1` (`maxstuff:scope_pso1_ak`), `eft:okp7dt`, and `tacz:scope_retro_2x` mount realistically with no conflicting Picatinny rail.
+  - **Cleaned remaining legacy/hidden `allow_attachments` references:** Remapped `#hamster:puscope` → `murasamet:scope_mosin_pu` in `ww:as44` (with host-variant mapping to `hamster:puscope` in `steelpact_host_variants.json`), and removed hidden `maxstuff:loudener` from `maxstuff:deagle`.
+
+### 🇧🇷 Português (BR)
+- **Auditoria Global de Miras, Trilho Dovetail e Referências Ocultas (`v0.40-alpha`):**
+  - **Ocultada a duplicata `huinuo:pso11` (PSO-1-1):** Adicionada ao `steelpact_hidden_attachments.json`, marcada como `"hidden": true` no `Huinuo's scope v0.0.8_hotfix.zip` e removida de `#steelpact:optics_picatinny` (`68` → `67`), impedindo que apareça no lugar da PSO-1 na `maxstuff:rpk_74m` e demais rifles Picatinny.
+  - **Removido o trilho Picatinny automático da `suffuse:svd`:** Confirmado por varredura global em todas as 22.505 entradas que a `suffuse:svd` era a **única** arma dovetail/PU de todo o pack com um trilho Picatinny automático em `sight_folded` (`6` ossos: `sight_folded`, `bone29`, `bone28`, `bone65`, `bone64`, `bone27`). Esses ossos foram removidos do `assets/suffuse/geo_models/gun/svd_geo.json` para que a `eft:pso1` (`maxstuff:scope_pso1_ak`), `eft:okp7dt` e `tacz:scope_retro_2x` encaixem diretamente no corpo da SVD sem trilho Picatinny.
+  - **Limpeza das últimas referências legadas/ocultas em `allow_attachments`:** Remapeado `#hamster:puscope` → `murasamet:scope_mosin_pu` na `ww:as44` (com mapeamento host-variant para `hamster:puscope`) e removido `maxstuff:loudener` oculto da `maxstuff:deagle`.
+
+---
+
 ## `[v0.39-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
 
 ### 🇺🇸 English
