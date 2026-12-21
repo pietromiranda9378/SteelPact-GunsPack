@@ -68,7 +68,8 @@
     "BedrockGunModelHostVariantMixin",
     "CameraSetupHostVariantMixin",
     "MouseHandlerHostVariantMixin",
-    "ScopeThermalHostVariantMixin"
+    "ScopeThermalHostVariantMixin",
+    "FirstPersonRenderGunHostVariantMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.39-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
+
+### 🇺🇸 English
+- **Fixed ADS Eye-Position Misalignment on Polymorphic Optics (`FirstPersonRenderGunHostVariantMixin`):**
+  - Added host-gun context push/pop around `FirstPersonRenderGunEvent.applyFirstPersonPositioningTransform` so `getScopeViewPath`, view count, and mount offset always resolve from the active host-variant optic instead of the canonical base item.
+  - Fixes `eft:m9130s` (Tarkov Mosin) aligning ADS camera to `murasamet:scope_mosin_pu` while rendering `eft:puscope`, and ensures exact ADS alignment across all polymorphic optics (`PSO-1`, `OKP-7`, `Retro 3x`, `PK-06`, `DeltaPoint`, `ACRO`, `FastFire`).
+
+### 🇧🇷 Português (BR)
+- **Correção de Desalinhamento em ADS nas Miras Polimórficas (`FirstPersonRenderGunHostVariantMixin`):**
+  - Adicionado contexto da arma hospedeira em `FirstPersonRenderGunEvent.applyFirstPersonPositioningTransform` para que `getScopeViewPath`, número de views e offset venham sempre da variante ativa da arma, e não do item canônico base.
+  - Corrige a `eft:m9130s` (Mosin do Tarkov) usando o `scope_view` do `murasamet:scope_mosin_pu` em vez do `eft:puscope`, além de garantir alinhamento exato em todas as demais miras polimórficas (`PSO-1`, `OKP-7`, `Retro 3x`, `PK-06`, `DeltaPoint`, `ACRO`, `FastFire`).
+
+---
+
 ## `[v0.38-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
 
 ### 🇺🇸 English
