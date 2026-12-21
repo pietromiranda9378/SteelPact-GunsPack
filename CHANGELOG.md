@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.38-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
+
+### 🇺🇸 English
+- **Geometry-Aware AK Stock Compatibility (`ar_stock_adapter*`):**
+  - Scanned all AK/RPK/Saiga/VPO/SVD `.geo` models for `ar_stock_adapter*` bones (`24` found) and restored `#steelpact:stock_ar_buffer` on the **`22`** active guns that actually render a buffer-tube adapter (`cib:type56`, `eft:ak107`, `aks74um`, `svds`, `vpo209`, `maxstuff:ak107/108/109/12/15/19/22/308/74m/9`, `dragonuv_svds`, `rpk16`, `rpk_74m`, `saiga12`, `suffuse:svd`, `tacz:ak47`, `tacz:rpk`).
+  - AKs **without** `ar_stock_adapter` (`eft:ak74m`, `ak74n`, `akmn`, `aks74un`, `ak101`–`ak105`, `maxstuff:ak63e`, `ak_alpha`, `rpk_74`, `dragonuv_svdm`, etc.) remain strictly limited to OEM/standard stocks + `#steelpact:stock_ak_pt` (`eft:stock_pt3`, `eft:stock_zhukov`) so nothing ever floats.
+
+### 🇧🇷 Português (BR)
+- **Compatibilidade de Coronhas em AKs Guiada pelo `.geo` (`ar_stock_adapter*`):**
+  - Escaneados todos os modelos `.geo` de AK/RPK/Saiga/VPO/SVD procurando ossos `ar_stock_adapter*` (`24` encontrados) e restaurada a tag `#steelpact:stock_ar_buffer` exclusivamente nas **`22`** armas ativas que realmente exibem adaptador de buffer tube (`cib:type56`, `eft:ak107`, `aks74um`, `svds`, `vpo209`, `maxstuff:ak107/108/109/12/15/19/22/308/74m/9`, `dragonuv_svds`, `rpk16`, `rpk_74m`, `saiga12`, `suffuse:svd`, `tacz:ak47`, `tacz:rpk`).
+  - As AKs **sem** `ar_stock_adapter` (`eft:ak74m`, `ak74n`, `akmn`, `aks74un`, `ak101`–`ak105`, `maxstuff:ak63e`, `ak_alpha`, `rpk_74`, `dragonuv_svdm`, etc.) continuam travadas em coronhas OEM padrão + `#steelpact:stock_ak_pt` (`eft:stock_pt3`, `eft:stock_zhukov`).
+
+---
+
 ## `[v0.37-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
 
 ### 🇺🇸 English
