@@ -10,9 +10,13 @@
       "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
       "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
     },
-    "suffuse:svd": {
+    "maxstuff:rpk_74m": {
       "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
       "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+    },
+    "suffuse:svd": {
+      "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
       "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
     },
     "eft:m9130s": {
@@ -64,6 +68,7 @@
         "eft:vss",
         "maxstuff:ak63e",
         "maxstuff:rpk_74",
+        "maxstuff:rpk_74m",
         "suffuse:svd"
       ]
     }

@@ -1,5 +1,21 @@
 # Changelog
 
+## `[v0.41-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
+
+### 🇺🇸 English
+- **Suffuse SVD Dust Cover & OKP-7 Fix + RPK-74M Dovetail/Picatinny Optics (`v0.41-alpha`):**
+  - **Restored `suffuse:svd` dust cover:** In `v0.40-alpha`, removing the entire `sight_folded` bone tree also removed the dust cover (`sight_folded`, `bone29`, `bone28`, `bone65`). Restored those bones from backup `svd_geo.json` and stripped **only** the top Picatinny rail (`bone64` and `bone27`).
+  - **Fixed `suffuse:svd` OKP-7 clearance:** Removed the `eft:okp7dt` → `maxstuff:sight_okp7_ak` override on `suffuse:svd` (`maxstuff:sight_okp7_ak` has `scope_view.y = 0.4688`, sitting below SVD's `iron_view.y = 13.052`) so `suffuse:svd` uses native `eft:okp7dt` (`scope_view.y = 1.836`, clear above iron sights).
+  - **Restored `PSO-1` & `OKP-7` on `maxstuff:rpk_74m`:** Added `#steelpact:optics_dovetail_ak` and `tacz:scope_retro_2x` to `data/maxstuff/tacz_tags/attachments/allow_attachments/rpk_74m.json` (keeping `#steelpact:optics_picatinny` so it accepts both dovetail and Picatinny optics), and added `maxstuff:rpk_74m` to `steelpact_host_variants.json` (`guns` and `exclude_guns`) matching `maxstuff:rpk_74`.
+
+### 🇧🇷 Português (BR)
+- **Correção do Dust Cover e OKP-7 da `suffuse:svd` + Miras Dovetail/Picatinny na `maxstuff:rpk_74m` (`v0.41-alpha`):**
+  - **Dust cover da `suffuse:svd` restaurado:** Na `v0.40-alpha`, remover toda a árvore `sight_folded` também removeu o dust cover (`sight_folded`, `bone29`, `bone28`, `bone65`). Esses ossos foram restaurados do backup de `svd_geo.json`, mantendo removidos **apenas** o trilho Picatinny superior (`bone64` e `bone27`).
+  - **OKP-7 na `suffuse:svd` desobstruída:** Removido o override de `eft:okp7dt` → `maxstuff:sight_okp7_ak` na `suffuse:svd` (pois a `maxstuff:sight_okp7_ak` tem `scope_view.y = 0.4688`, abaixo do `iron_view.y = 13.052` da SVD), passando a usar a `eft:okp7dt` nativa (`scope_view.y = 1.836`, livre acima do iron sight).
+  - **`PSO-1` e `OKP-7` de volta na `maxstuff:rpk_74m`:** Adicionados `#steelpact:optics_dovetail_ak` e `tacz:scope_retro_2x` em `data/maxstuff/tacz_tags/attachments/allow_attachments/rpk_74m.json` (mantendo `#steelpact:optics_picatinny` para aceitar tanto dovetail quanto Picatinny), e adicionada `maxstuff:rpk_74m` em `steelpact_host_variants.json` (`guns` e `exclude_guns`) com os mesmos mapeamentos da `maxstuff:rpk_74`.
+
+---
+
 ## `[v0.40-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
 
 ### 🇺🇸 English
