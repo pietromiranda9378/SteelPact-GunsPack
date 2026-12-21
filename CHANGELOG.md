@@ -1,5 +1,34 @@
 # Changelog
 
+## `[v0.37-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
+
+### 🇺🇸 English
+- **Symmetric Real-World Caliber Muzzle Compatibility (`steelpact:muzzle_*`):**
+  - Replaced all remaining `#eft:muzzle_*` and bare `eft:muzzle_762x39` pack-locked tags across EFT rifles (`ak74m`, `ak74n`, `akmn`, `aks74um`, `ak101`–`ak109`, `akm_moe`, `adar`, `g36c`, `g36k`, `m4`, `m4sopmod2`, `vpo209`) with symmetric `#steelpact:muzzle_<caliber>` tags (`remEftMuz=0`).
+  - Fixed `eft:aks74um` pack typo (`#eft:muzzle_556` → `#steelpact:muzzle_545`).
+  - Added `eft:muzzle_silencer_tgp_a` to both **`#steelpact:muzzle_545`** and **`#steelpact:muzzle_762x39`** (compatible with AK-74/AKS-74U/AK-105/AKMN/AK-103/AK-104/etc.).
+  - Expanded real-world multi-caliber suppressors: `eft:muzzle_silencer_hybrid46` (9mm, .45 ACP, 5.56, 5.45, 7.62×39, .308, 7.62×54R, heavy), `eft:rotex2` (9mm/4.6 + 5.56), and added dedicated `#steelpact:muzzle_9x39` and `#steelpact:muzzle_127x55` tags.
+- **Migrated All Remaining Legacy/Pack-Locked Tags (`174` `allow_attachments` files, `139` legacy tags, `20` `tacz_default_gun` synced):**
+  - Converted `#tacz:pistol_sight`/`#tacz:scope_pistol` → `#steelpact:optics_pistol_micro`, `#cib:lmg_scope` & legacy `#tacz:scope*` → `#steelpact:optics_picatinny` (or `optics_dovetail_ak`), `#tacz:muzzle_shotgun`/`#cib:muzzle_shotgun` → `#steelpact:muzzle_12g`, `#tacz:amr_muzzle_silencer`/`#cib:muzzle_sniper` → `#steelpact:muzzle_heavy` / `#steelpact:muzzle_762_nato`, `#tacz:ar15grip`/`#maxstuff:ar15grip` → `#steelpact:grips_universal`, `#tacz:laser` → `#steelpact:lasers_universal`.
+  - Fixed previously unprocessed `eft:ak108`, `eft:ak109`, `eft:akm_moe`, and `maxstuff:ak74m`.
+- **Strict AK Stock Rule (`remAkArStock=0`):**
+  - Removed `#steelpact:stock_ar_buffer` and `#tacz:stock` from `44` AK/RPK/Saiga/VPO/SVD family guns so AR stocks never float on AK receivers.
+  - AKs now accept strictly their own OEM/standard stocks (`#tacz:oem_stock` / `oem_stock_*`) plus `#steelpact:stock_ak_pt` (`eft:stock_pt3` and `eft:stock_zhukov` only).
+
+### 🇧🇷 Português (BR)
+- **Compatibilidade Simétrica de Muzzles/Supressores por Calibre Real (`steelpact:muzzle_*`):**
+  - Substituídas todas as tags travadas `#eft:muzzle_*` (incluindo o typo `"eft:muzzle_762x39"` sem `#` em `ak103`/`ak104`) por `#steelpact:muzzle_<calibre>` em todas as armas do EFT (`remEftMuz=0`).
+  - Corrigida a `eft:aks74um` (`#eft:muzzle_556` → `#steelpact:muzzle_545`).
+  - **`eft:muzzle_silencer_tgp_a`** liberado para **ambos `#steelpact:muzzle_545` e `#steelpact:muzzle_762x39`** (AK-74, AKS-74U, AKMN, AK-103, AK-104, etc.).
+  - Supressores multi-calibre reais atualizados (`eft:muzzle_silencer_hybrid46`, `eft:rotex2`) + novas tags `#steelpact:muzzle_9x39` e `#steelpact:muzzle_127x55`.
+- **Migração das Tags Legadas Restantes (`174` arquivos `allow_attachments`, `139` tags migradas, `20` sincronizadas em `tacz_default_gun`):**
+  - Eliminados `#tacz:pistol_sight`, `#cib:lmg_scope`, `#tacz:muzzle_shotgun`, `#cib:muzzle_shotgun`, `#tacz:amr_muzzle_silencer`, `#cib:muzzle_sniper`, `#tacz:ar15grip`, `#tacz:stock_ak`, `#eft:stock_ak_1`, etc., e atualizadas `eft:ak108`, `eft:ak109`, `eft:akm_moe` e `maxstuff:ak74m`.
+- **Regra Estrita de Coronhas em AKs (`remAkArStock=0`):**
+  - Removidas coronhas de AR (`#steelpact:stock_ar_buffer` / `#tacz:stock`) de `44` armas da família AK/RPK/Saiga/VPO/SVD para nada flutuar.
+  - Agora AKs aceitam **somente** suas coronhas padrão OEM + `#steelpact:stock_ak_pt` (`eft:stock_pt3` e `eft:stock_zhukov`).
+
+---
+
 ## `[v0.36-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-20
 
 ### 🇺🇸 English
