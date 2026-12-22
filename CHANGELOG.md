@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.45-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
+
+### 🇺🇸 English
+- **Stage 6 — Milestone 2B (`TaczRecipeBlocker`):**
+  - Added `TaczRecipeBlocker` (`ServerStartedEvent`) removing all TaCZ `gun_smith_table` crafting recipes from the `RecipeManager` whenever **HBM SteelPact Edition** is installed, keeping `tacz:gun_smith_table` exclusively as the **3D Armorer Workbench** while weapons, ammo, and attachments are produced in HBM's `Assembly Machine`.
+  - Paired with **`HBM SteelPact Edition v0.1.3`**, which dynamically registers balanced `Assembly Machine` recipes for every active TaCZ weapon, ammo type, and attachment (skipping all debloated/hidden items) with 9 reusable family Blueprint pools (`discover.sp_*` & `secret.sp_*`).
+
+### 🇧🇷 Português (BR)
+- **Etapa 6 — Marco 2B (`TaczRecipeBlocker`):**
+  - Adicionado `TaczRecipeBlocker` (`ServerStartedEvent`) removendo todas as receitas de craft da `gun_smith_table` do TaCZ quando o **HBM SteelPact Edition** está instalado, mantendo a `tacz:gun_smith_table` exclusivamente como **Bancada de Armeiro 3D** enquanto armas, munições e attachments são fabricados na `Assembly Machine` do HBM.
+  - Em conjunto com **`HBM SteelPact Edition v0.1.3`**, que registra dinamicamente receitas balanceadas na `Assembly Machine` para todas as armas, munições e attachments ativos do TaCZ (pulando ocultos/removidos) com 9 pools reutilizáveis de Blueprints (`discover.sp_*` e `secret.sp_*`).
+
+---
+
 ## `[v0.44-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
 
 ### 🇺🇸 English
