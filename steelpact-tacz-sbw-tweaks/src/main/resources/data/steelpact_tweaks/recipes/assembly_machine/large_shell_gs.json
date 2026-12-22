@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.large_shell_gs",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 10 },
+    { "ingredient": "#c:ingots/lead", "count": 12 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:large_shell_gs", "count": 4 }
+  ],
+  "duration": 180,
+  "power": 140,
+  "order": 91034
+}

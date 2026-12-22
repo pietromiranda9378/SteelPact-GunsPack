@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.small_rocket",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 8 },
+    { "ingredient": "#c:ingots/aluminium", "count": 4 },
+    { "ingredient": "hbm:tnt_ntm", "count": 2 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 6 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:small_rocket", "count": 8 }
+  ],
+  "duration": 140,
+  "power": 120,
+  "order": 91036
+}

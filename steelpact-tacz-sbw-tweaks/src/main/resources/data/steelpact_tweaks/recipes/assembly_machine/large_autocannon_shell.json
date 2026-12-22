@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.large_autocannon_shell",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 14 },
+    { "ingredient": "#c:ingots/copper", "count": 8 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 10 },
+    { "ingredient": "#c:ingots/tungsten", "count": 4 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:large_autocannon_shell", "count": 12 }
+  ],
+  "duration": 200,
+  "power": 150,
+  "order": 91002
+}

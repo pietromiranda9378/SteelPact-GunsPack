@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.missile_engine",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 8 },
+    { "ingredient": "#c:ingots/titanium", "count": 4 },
+    { "ingredient": "#c:ingots/polymer", "count": 2 },
+    { "ingredient": "hbm:circuit_basic" }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:missile_engine", "count": 2 }
+  ],
+  "duration": 200,
+  "power": 160,
+  "order": 91040
+}

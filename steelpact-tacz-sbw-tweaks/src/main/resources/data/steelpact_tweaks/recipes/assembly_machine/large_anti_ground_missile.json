@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.large_anti_ground_missile",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 18 },
+    { "ingredient": "#c:ingots/titanium", "count": 10 },
+    { "ingredient": "hbm:semtex", "count": 4 },
+    { "ingredient": "hbm:circuit_controller", "count": 2 },
+    { "ingredient": "#c:ingots/polymer", "count": 6 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:large_anti_ground_missile", "count": 1 }
+  ],
+  "duration": 420,
+  "power": 320,
+  "order": 91044
+}

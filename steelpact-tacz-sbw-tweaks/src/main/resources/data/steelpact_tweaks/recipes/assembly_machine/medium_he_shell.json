@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.medium_he_shell",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 10 },
+    { "ingredient": "hbm:tnt_ntm", "count": 4 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 6 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:medium_he_shell", "count": 8 }
+  ],
+  "duration": 160,
+  "power": 120,
+  "order": 91004
+}

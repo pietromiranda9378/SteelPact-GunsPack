@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.bvp_spare_parts",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 6 },
+    { "ingredient": "#c:ingots/aluminium", "count": 4 },
+    { "ingredient": "#c:ingots/rubber", "count": 2 }
+  ],
+  "output_items": [
+    { "id": "berts_vehicle_pack:spare_parts", "count": 4 }
+  ],
+  "duration": 120,
+  "power": 80,
+  "order": 91026
+}

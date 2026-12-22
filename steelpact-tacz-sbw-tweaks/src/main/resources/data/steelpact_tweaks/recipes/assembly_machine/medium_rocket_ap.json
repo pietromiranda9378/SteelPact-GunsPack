@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.medium_rocket_ap",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 10 },
+    { "ingredient": "#c:ingots/tungsten", "count": 4 },
+    { "ingredient": "hbm:tnt_ntm", "count": 2 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:medium_rocket_ap", "count": 4 }
+  ],
+  "duration": 180,
+  "power": 150,
+  "order": 91037
+}

@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.small_surface_to_air_missile",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 6 },
+    { "ingredient": "#c:ingots/titanium", "count": 4 },
+    { "ingredient": "hbm:c4", "count": 2 },
+    { "ingredient": "hbm:circuit_basic", "count": 2 },
+    { "ingredient": "#c:ingots/polymer", "count": 2 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:small_surface_to_air_missile", "count": 1 }
+  ],
+  "duration": 240,
+  "power": 200,
+  "order": 91019
+}

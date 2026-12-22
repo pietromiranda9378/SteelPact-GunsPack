@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.medium_aerial_bomb",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 20 },
+    { "ingredient": "hbm:semtex", "count": 4 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:medium_aerial_bomb", "count": 1 }
+  ],
+  "duration": 240,
+  "power": 160,
+  "order": 91046
+}

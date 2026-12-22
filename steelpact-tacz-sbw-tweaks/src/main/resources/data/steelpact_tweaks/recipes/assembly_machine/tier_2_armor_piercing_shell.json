@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.tier_2_armor_piercing_shell",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 12 },
+    { "ingredient": "#c:ingots/tungsten", "count": 4 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:tier_2_armor_piercing_shell", "count": 4 }
+  ],
+  "duration": 180,
+  "power": 150,
+  "order": 91008
+}

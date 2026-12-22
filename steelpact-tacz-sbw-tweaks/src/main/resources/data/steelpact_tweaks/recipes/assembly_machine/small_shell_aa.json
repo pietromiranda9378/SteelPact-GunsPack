@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.small_shell_aa",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 6 },
+    { "ingredient": "hbm:tnt_ntm", "count": 2 },
+    { "ingredient": "hbm:circuit_analog" },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 6 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:small_shell_aa", "count": 24 }
+  ],
+  "duration": 160,
+  "power": 120,
+  "order": 91030
+}

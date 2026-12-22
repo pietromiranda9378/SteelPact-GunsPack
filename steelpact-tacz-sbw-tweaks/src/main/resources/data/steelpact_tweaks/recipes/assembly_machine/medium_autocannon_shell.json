@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.medium_autocannon_shell",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 10 },
+    { "ingredient": "#c:ingots/copper", "count": 6 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 },
+    { "ingredient": "#c:ingots/tungsten", "count": 2 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:medium_autocannon_shell", "count": 20 }
+  ],
+  "duration": 160,
+  "power": 120,
+  "order": 91001
+}

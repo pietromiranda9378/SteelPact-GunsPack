@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.large_shell_wp",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 12 },
+    { "ingredient": "hbm:powder_fire", "count": 4 },
+    { "ingredient": "hbm:tnt_ntm", "count": 2 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:large_shell_wp", "count": 4 }
+  ],
+  "duration": 200,
+  "power": 150,
+  "order": 91035
+}

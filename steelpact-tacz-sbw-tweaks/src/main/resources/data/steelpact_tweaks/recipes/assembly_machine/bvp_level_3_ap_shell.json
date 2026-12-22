@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.bvp_level_3_ap_shell",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 14 },
+    { "ingredient": "#c:ingots/titanium", "count": 6 },
+    { "ingredient": "#c:ingots/tungsten", "count": 6 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 10 }
+  ],
+  "output_items": [
+    { "id": "berts_vehicle_pack:level_3_ap_shell", "count": 4 }
+  ],
+  "duration": 220,
+  "power": 200,
+  "order": 91024
+}

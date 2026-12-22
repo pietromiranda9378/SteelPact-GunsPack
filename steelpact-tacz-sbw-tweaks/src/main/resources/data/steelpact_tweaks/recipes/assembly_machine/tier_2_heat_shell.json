@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.tier_2_heat_shell",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 12 },
+    { "ingredient": "#c:ingots/copper", "count": 8 },
+    { "ingredient": "hbm:c4", "count": 3 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:tier_2_heat_shell", "count": 4 }
+  ],
+  "duration": 200,
+  "power": 160,
+  "order": 91012
+}

@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.small_shell_gs",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 4 },
+    { "ingredient": "#c:ingots/lead", "count": 6 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 6 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:small_shell_gs", "count": 30 }
+  ],
+  "duration": 120,
+  "power": 100,
+  "order": 91029
+}

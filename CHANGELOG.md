@@ -1,5 +1,29 @@
 # Changelog
 
+## `[v0.42-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
+
+### 🇺🇸 English
+- **Stage 6 Industrial Integration — Milestone 1 (HBM `Assembly Machine` + National Weapon Designation):**
+  - **51 balanced `hbm:assembly_machine` recipes** (`data/steelpact_tweaks/recipes/assembly_machine/`, guarded by `forge:mod_loaded("hbm")`):
+    - **All 22 previously-uncraftable `SteelPact-SuperbWarfare` ammo/missile items:** `small`/`medium`/`large_autocannon_shell`, `small`/`medium`/`large`/`huge_he_shell`, `tier_1`–`tier_4_armor_piercing_shell`, `tier_1`/`tier_2_heat_shell`, `tier_1`–`tier_3_anti_tank_rocket`, `small`/`medium`/`large_air_to_ground_missile`, `small`/`medium`/`large_surface_to_air_missile`.
+    - **All embedded vehicle pack ammo & repair items:** `level_1`/`2`/`3_ap_shell`, `3of26_he_shell`, and `spare_parts` (now requires `steel` + `aluminium` + `rubber`).
+    - **24 rebalanced SBW shells/rockets/missiles/bombs/mortar rounds** (`small_shell_*`, `large_shell_*`, `small`/`medium_rocket_*`, `missile_engine`, `javelin_missile`, `medium_anti_air`/`ground_missile`, `large_anti_ground_missile`, `small`/`medium_aerial_bomb`, `mortar_shell*`, `rpg_rocket_*`).
+  - **27 crafting-table overrides** (`data/superbwarfare/recipes/` + `data/berts_vehicle_pack/recipes/spare_parts.json`) removing trivial crafting-table recipes so vehicle munitions and spare parts go through HBM industry.
+  - **Optional `AFTER` ordering** on `superbwarfare`, `berts_vehicle_pack`, and `hbm` in `mods.toml`, plus `#c:` ↔ `#forge:` `aluminum`/`aluminium` tag bridges (`ingots`, `plates`, `dusts`).
+  - **National Weapon Designation foundation (`WeaponDesignationHandler`):** preserves `Base: <Platform> • Origem: <Faction>` in tooltips for renamed TaCZ weapons (even with zero attachments) and adds `/steelpact_rename "<designation>" ["<origin>"]`.
+
+### 🇧🇷 Português (BR)
+- **Etapa 6 — Integração Industrial HBM (Marco 1) + Designação Nacional:**
+  - **51 receitas balanceadas na `Assembly Machine` do HBM** (`data/steelpact_tweaks/recipes/assembly_machine/`, protegidas por `forge:mod_loaded("hbm")`):
+    - **Todos os 22 itens do `SteelPact-SuperbWarfare` antes sem receita:** `small`/`medium`/`large_autocannon_shell`, `small`/`medium`/`large`/`huge_he_shell`, `tier_1`–`tier_4_armor_piercing_shell`, `tier_1`/`tier_2_heat_shell`, `tier_1`–`tier_3_anti_tank_rocket`, `small`/`medium`/`large_air_to_ground_missile`, `small`/`medium`/`large_surface_to_air_missile`.
+    - **Itens do pacote de veículos embutido:** `level_1`/`2`/`3_ap_shell`, `3of26_he_shell` e `spare_parts` (`aço` + `alumínio` + `borracha`).
+    - **24 munições/foguetes/mísseis/bombas/morteiros do SBW** migrados para a indústria HBM (`small_shell_*`, `large_shell_*`, `small`/`medium_rocket_*`, `missile_engine`, `javelin_missile`, `medium_anti_air`/`ground_missile`, `large_anti_ground_missile`, `small`/`medium_aerial_bomb`, `mortar_shell*`, `rpg_rocket_*`).
+  - **27 overrides desativando crafts triviais na crafting table** (`data/superbwarfare/recipes/` + `spare_parts.json`).
+  - **Ordenação `AFTER` opcional** para `superbwarfare`, `berts_vehicle_pack` e `hbm` no `mods.toml` + ponte de tags `#c:` ↔ `#forge:` (`aluminum`/`aluminium`).
+  - **Base da Designação Nacional (`WeaponDesignationHandler`):** preserva no tooltip `Base: <Arma> • Origem: <Facção>` em armas TaCZ renomeadas (mesmo sem attachments) e adiciona o comando `/steelpact_rename "<designação>" ["<origem>"]`.
+
+---
+
 ## `[v0.41-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-21
 
 ### 🇺🇸 English

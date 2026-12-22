@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.mortar_shell",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 6 },
+    { "ingredient": "hbm:tnt_ntm", "count": 2 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 4 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:mortar_shell", "count": 6 }
+  ],
+  "duration": 120,
+  "power": 90,
+  "order": 91047
+}

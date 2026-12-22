@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.large_shell_cm",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 14 },
+    { "ingredient": "hbm:c4", "count": 3 },
+    { "ingredient": "#c:ingots/aluminium", "count": 4 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:large_shell_cm", "count": 4 }
+  ],
+  "duration": 220,
+  "power": 180,
+  "order": 91033
+}

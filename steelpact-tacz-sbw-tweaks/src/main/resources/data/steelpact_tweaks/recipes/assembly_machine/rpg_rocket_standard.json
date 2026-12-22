@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.rpg_rocket_standard",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 6 },
+    { "ingredient": "#c:ingots/copper", "count": 2 },
+    { "ingredient": "hbm:tnt_ntm", "count": 2 },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 4 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:rpg_rocket_standard", "count": 2 }
+  ],
+  "duration": 140,
+  "power": 100,
+  "order": 91049
+}

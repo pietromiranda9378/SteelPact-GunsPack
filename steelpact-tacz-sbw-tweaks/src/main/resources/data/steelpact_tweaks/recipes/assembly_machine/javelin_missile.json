@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.javelin_missile",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 8 },
+    { "ingredient": "#c:ingots/titanium", "count": 6 },
+    { "ingredient": "hbm:c4", "count": 3 },
+    { "ingredient": "hbm:circuit_advanced", "count": 2 },
+    { "ingredient": "#c:ingots/polymer", "count": 4 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:javelin_missile", "count": 1 }
+  ],
+  "duration": 300,
+  "power": 220,
+  "order": 91041
+}

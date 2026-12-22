@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "hbm" }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.tier_3_anti_tank_rocket",
+  "input_items": [
+    { "ingredient": "#c:ingots/steel", "count": 10 },
+    { "ingredient": "#c:ingots/titanium", "count": 4 },
+    { "ingredient": "#c:ingots/polymer", "count": 4 },
+    { "ingredient": "hbm:c4", "count": 3 },
+    { "ingredient": "hbm:circuit_basic" },
+    { "ingredient": "#c:dusts/any_smokeless", "count": 8 }
+  ],
+  "output_items": [
+    { "id": "superbwarfare:tier_3_anti_tank_rocket", "count": 2 }
+  ],
+  "duration": 260,
+  "power": 200,
+  "order": 91015
+}
