@@ -1,5 +1,17 @@
 # Changelog
 
+## `[v0.44-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
+
+### 🇺🇸 English
+- **Hotfix — Startup Mixin Crash (`GunTuckBulletAngleOverrideMixin`):**
+  - Removed illegal mixin registration targeting `com.raiiiden.taczadditions.mixin.GunTuckBulletAngleMixin` from `steelpact_tweaks.client.mixins.json` (SpongePowered Mixin forbids targeting another `@Mixin` class, exposed after `mods.toml` load ordering updates in `v0.42-alpha`).
+
+### 🇧🇷 Português (BR)
+- **Hotfix — Crash ao abrir (`GunTuckBulletAngleOverrideMixin`):**
+  - Removido o registro ilegal de mixin mirando `com.raiiiden.taczadditions.mixin.GunTuckBulletAngleMixin` em `steelpact_tweaks.client.mixins.json` (o SpongePowered Mixin proíbe mirar outra classe `@Mixin`, erro exposto pela nova ordem do `mods.toml` da `v0.42-alpha`).
+
+---
+
 ## `[v0.43-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
 
 ### 🇺🇸 English

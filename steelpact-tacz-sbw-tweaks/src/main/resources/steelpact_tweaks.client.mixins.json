@@ -29,8 +29,7 @@
     "BvpTaczCalibersMixin",
     "OverhaulFreeAimConfigMixin",
     "OverhaulFreeAimShotRev18Mixin",
-    "TaczAdditionsServerFreeAimMixin",
-    "GunTuckBulletAngleOverrideMixin"
+    "TaczAdditionsServerFreeAimMixin"
   ],
   "client": [
     "TaczCrosshairMixin",
