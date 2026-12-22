@@ -1,5 +1,31 @@
 # Changelog
 
+## `[v0.43-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
+
+### 🇺🇸 English
+- **Stage 6 — Milestone 2A: 3D Armorer Workbench (`tacz:gun_smith_table` override) & `preset_blueprint`:**
+  - **New item `steelpact_tweaks:preset_blueprint` (`PresetBlueprintItem`):** physical reusable blueprint storing `GunId`, `BaseName`, `Designation`, `Origin`, and all installed `Attachments` in NBT, with `buildGunFromBlueprint(...)` ready for HBM `Assembly Machine` Option B integration.
+  - **Overrode `tacz:gun_smith_table` right-click (`ArmorerWorkbenchHandler`):** opens the custom **3D Armorer Workbench** when holding a TaCZ gun or a `preset_blueprint`.
+  - **Interactive 3D GUI (`ArmorerWorkbenchScreen`):**
+    - 360° draggable 3D weapon preview with scroll zoom, `360° Auto` toggle, live attachments, and polymorphic `HostAttachmentVariantManager` resolution.
+    - Real-time stats panel (`Caliber`, `Damage`, `RPM`, `Muzzle Velocity`, `Weight`, `Ergonomics/ADS`, `ADS Dispersion`, `Base Recoil`).
+    - Compatible attachment selector filtered by `allow_attachments` & `AttachmentDebloatManager`.
+    - Optional **`Designação Nacional`** and **`Origem / Facção`** fields (works with zero attachments).
+    - Server-authoritative **`CreatePresetBlueprintPacket`** (ID `7` on `TarkovHealthNet`) generating the preset blueprint without consuming the prototype.
+
+### 🇧🇷 Português (BR)
+- **Etapa 6 — Marco 2A: Bancada de Armeiro 3D (`tacz:gun_smith_table` sobrescrita) & `preset_blueprint`:**
+  - **Novo item `steelpact_tweaks:preset_blueprint` (`PresetBlueprintItem`):** blueprint físico reusável salvando `GunId`, `BaseName`, `Designation`, `Origin` e `Attachments` no NBT, com `buildGunFromBlueprint(...)` pronto para a `Assembly Machine` do HBM (Opção B).
+  - **Clique direito na `tacz:gun_smith_table` sobrescrito (`ArmorerWorkbenchHandler`):** abre a **Bancada de Armeiro 3D** ao segurar uma arma TaCZ ou um `preset_blueprint`.
+  - **Interface 3D interativa (`ArmorerWorkbenchScreen`):**
+    - Preview 3D giratório 360° com arrasto do mouse, zoom no scroll, botão `360° Auto`, attachments ao vivo e variantes polimórficas.
+    - Painel de estatísticas em tempo real (`Calibre`, `Dano`, `RPM`, `Velocidade`, `Peso`, `Ergonomia / ADS`, `Dispersão ADS`, `Recuo Base`).
+    - Seletor realista de attachments filtrado por `allow_attachments` e `AttachmentDebloatManager`.
+    - Campos **`Designação Nacional`** e **`Origem / Facção`** (funciona mesmo sem attachments).
+    - Packet server-autoritativo **`CreatePresetBlueprintPacket`** (ID `7` no `TarkovHealthNet`) gerando o blueprint sem consumir o protótipo.
+
+---
+
 ## `[v0.42-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
 
 ### 🇺🇸 English

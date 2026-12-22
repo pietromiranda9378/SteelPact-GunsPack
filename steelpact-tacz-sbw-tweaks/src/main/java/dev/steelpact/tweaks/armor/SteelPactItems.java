@@ -31,6 +31,9 @@ public final class SteelPactItems {
     public static final RegistryObject<BallisticPlateItem> PLATE_NIJ_4 =
         ITEMS.register(BallisticPlateTier.NIJ_4.itemId, () -> new BallisticPlateItem(BallisticPlateTier.NIJ_4));
 
+    public static final RegistryObject<dev.steelpact.tweaks.armorer.PresetBlueprintItem> PRESET_BLUEPRINT =
+        ITEMS.register("preset_blueprint", dev.steelpact.tweaks.armorer.PresetBlueprintItem::new);
+
     public static final RegistryObject<CreativeModeTab> BALLISTIC_PLATES_TAB =
         CREATIVE_TABS.register("ballistic_plates", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.steelpact_tweaks.ballistic_plates"))
@@ -42,6 +45,7 @@ public final class SteelPactItems {
                 output.accept(PLATE_NIJ_3A.get());
                 output.accept(PLATE_NIJ_3.get());
                 output.accept(PLATE_NIJ_4.get());
+                output.accept(PRESET_BLUEPRINT.get());
             })
             .build());
 

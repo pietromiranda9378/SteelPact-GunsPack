@@ -64,6 +64,11 @@ public final class TarkovHealthNet {
             .decoder(CreativeRefitAttachmentPacket::decode)
             .consumerMainThread(CreativeRefitAttachmentPacket::handle)
             .add();
+        CHANNEL.messageBuilder(CreatePresetBlueprintPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(CreatePresetBlueprintPacket::encode)
+            .decoder(CreatePresetBlueprintPacket::decode)
+            .consumerMainThread(CreatePresetBlueprintPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -388,6 +393,108 @@ public final class TarkovHealthNet {
                     new com.tacz.guns.network.message.ServerMessageRefreshRefitScreen(),
                     sender
                 );
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static final class CreatePresetBlueprintPacket {
+        private final ResourceLocation gunId;
+        private final String baseName;
+        private final String designation;
+        private final String origin;
+        private final java.util.EnumMap<com.tacz.guns.api.item.attachment.AttachmentType, ResourceLocation> attachments;
+
+        public CreatePresetBlueprintPacket(
+            ResourceLocation gunId,
+            String baseName,
+            String designation,
+            String origin,
+            java.util.Map<com.tacz.guns.api.item.attachment.AttachmentType, ResourceLocation> attachments
+        ) {
+            this.gunId = gunId;
+            this.baseName = baseName == null ? "" : baseName;
+            this.designation = designation == null ? "" : designation;
+            this.origin = origin == null ? "" : origin;
+            this.attachments = new java.util.EnumMap<>(com.tacz.guns.api.item.attachment.AttachmentType.class);
+            if (attachments != null) {
+                this.attachments.putAll(attachments);
+            }
+        }
+
+        public static void encode(CreatePresetBlueprintPacket pkt, FriendlyByteBuf buf) {
+            buf.writeResourceLocation(pkt.gunId);
+            buf.writeUtf(pkt.baseName, 64);
+            buf.writeUtf(pkt.designation, 40);
+            buf.writeUtf(pkt.origin, 40);
+            buf.writeVarInt(pkt.attachments.size());
+            for (java.util.Map.Entry<com.tacz.guns.api.item.attachment.AttachmentType, ResourceLocation> e : pkt.attachments.entrySet()) {
+                buf.writeEnum(e.getKey());
+                buf.writeResourceLocation(e.getValue());
+            }
+        }
+
+        public static CreatePresetBlueprintPacket decode(FriendlyByteBuf buf) {
+            ResourceLocation gunId = buf.readResourceLocation();
+            String baseName = buf.readUtf(64);
+            String designation = buf.readUtf(40);
+            String origin = buf.readUtf(40);
+            int count = Math.min(16, buf.readVarInt());
+            java.util.EnumMap<com.tacz.guns.api.item.attachment.AttachmentType, ResourceLocation> map =
+                new java.util.EnumMap<>(com.tacz.guns.api.item.attachment.AttachmentType.class);
+            for (int i = 0; i < count; i++) {
+                com.tacz.guns.api.item.attachment.AttachmentType t =
+                    buf.readEnum(com.tacz.guns.api.item.attachment.AttachmentType.class);
+                ResourceLocation aid = buf.readResourceLocation();
+                if (t != com.tacz.guns.api.item.attachment.AttachmentType.NONE) {
+                    map.put(t, aid);
+                }
+            }
+            return new CreatePresetBlueprintPacket(gunId, baseName, designation, origin, map);
+        }
+
+        public static void handle(CreatePresetBlueprintPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer sender = ctx.getSender();
+                if (sender == null || pkt.gunId == null) {
+                    return;
+                }
+                if (com.tacz.guns.api.TimelessAPI.getCommonGunIndex(pkt.gunId).isEmpty()) {
+                    return;
+                }
+                net.minecraft.world.item.ItemStack bare = com.tacz.guns.api.item.builder.GunItemBuilder.create()
+                    .setId(pkt.gunId).build();
+                com.tacz.guns.api.item.IGun iGun = com.tacz.guns.api.item.IGun.getIGunOrNull(bare);
+                if (iGun == null) {
+                    return;
+                }
+                java.util.EnumMap<com.tacz.guns.api.item.attachment.AttachmentType, ResourceLocation> verified =
+                    new java.util.EnumMap<>(com.tacz.guns.api.item.attachment.AttachmentType.class);
+                for (java.util.Map.Entry<com.tacz.guns.api.item.attachment.AttachmentType, ResourceLocation> e : pkt.attachments.entrySet()) {
+                    if (com.tacz.guns.api.TimelessAPI.getCommonAttachmentIndex(e.getValue()).isEmpty()) {
+                        continue;
+                    }
+                    if (dev.steelpact.tweaks.AttachmentDebloatManager.isHiddenAttachment(e.getValue())) {
+                        continue;
+                    }
+                    net.minecraft.world.item.ItemStack att = com.tacz.guns.api.item.builder.AttachmentItemBuilder.create()
+                        .setId(e.getValue()).build();
+                    if (iGun.allowAttachment(bare, att)) {
+                        verified.put(e.getKey(), e.getValue());
+                    }
+                }
+                net.minecraft.world.item.ItemStack bp = dev.steelpact.tweaks.armorer.PresetBlueprintItem.createBlueprint(
+                    pkt.gunId,
+                    pkt.baseName,
+                    pkt.designation,
+                    pkt.origin,
+                    verified,
+                    dev.steelpact.tweaks.armor.SteelPactItems.PRESET_BLUEPRINT.get()
+                );
+                if (!sender.getInventory().add(bp)) {
+                    sender.drop(bp, false);
+                }
             });
             ctx.setPacketHandled(true);
         }
