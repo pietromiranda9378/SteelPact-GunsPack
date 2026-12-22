@@ -48,8 +48,9 @@ Reúne dezenas de packs de armas curados, deduplicados e balanceados em um únic
 
 ## Como Instalar
 
-1. **Minecraft `1.20.1`** com **Forge `47.x`**, **TaCZ `1.2.0-hotfix2`** e **Curios API**.
-2. Baixe **ambos** os arquivos da última release em [Releases](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases):
+1. **Minecraft `1.20.1`** com **Forge `47.3.19+`**, **TaCZ `1.2.0-hotfix2`** e **Curios API**.
+2. **Dependência obrigatória (cliente):** [**Accelerated Rendering**](https://github.com/Argon4W/AcceleratedRendering) (`1.0.18-1.20.1-alpha` ou compatível — obrigatório para renderizar as armas `poly_mesh` na GPU via *compute shaders* e evitar quedas de ~71 para ~27 FPS na CPU).
+3. Baixe **ambos** os arquivos da última release em [Releases](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases):
    - `steelpact-tacz-sbw-tweaks-1.2.0.jar` → coloque na pasta **`mods/`**.
    - `SteelPact-GunsPack-0.8-Alpha.zip` → coloque na pasta **`tacz/`**.
-3. *(Recomendado)* Use junto com **SteelPact SuperbWarfare** e **Simple Voice Chat**.
+4. *(Recomendado)* Use junto com **SteelPact SuperbWarfare** e **Simple Voice Chat**.

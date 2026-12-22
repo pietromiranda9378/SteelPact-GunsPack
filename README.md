@@ -21,7 +21,8 @@ Bundles a curated, deduplicated, and balanced unified gunpack (**`SteelPact-Guns
 
 ## Installation
 
-1. **Minecraft `1.20.1`** with **Forge `47.x`**, **TaCZ `1.2.0-hotfix2`**, and **Curios API**.
-2. Download **both** assets from the latest [Release](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases):
+1. **Minecraft `1.20.1`** with **Forge `47.3.19+`**, **TaCZ `1.2.0-hotfix2`**, and **Curios API**.
+2. **Mandatory client dependency:** [**Accelerated Rendering**](https://github.com/Argon4W/AcceleratedRendering) (`1.0.18-1.20.1-alpha` or compatible — required so `poly_mesh` weapons render on the GPU instead of dropping from ~71 to ~27 FPS on the CPU).
+3. Download **both** assets from the latest [Release](https://github.com/pietromiranda9378/SteelPact-GunsPack/releases):
    - `steelpact-tacz-sbw-tweaks-1.2.0.jar` → place in **`mods/`**.
    - `SteelPact-GunsPack-0.8-Alpha.zip` → place in **`tacz/`**.
