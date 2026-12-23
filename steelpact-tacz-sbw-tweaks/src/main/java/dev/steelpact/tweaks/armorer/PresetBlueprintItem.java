@@ -21,15 +21,22 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Physical, reusable weapon preset blueprint produced by the Armorer Workbench
+ * Physical, reusable blueprint issued freely by the Blueprint Box (overridden
+ * superbwarfare:blueprint_research_table) or customized in the 3D Armorer Workbench
  * (overridden tacz:gun_smith_table).
  *
- * Stores base gun ID, exact selected attachments, optional national designation
- * (e.g., "PM md. 63") and origin faction (e.g., "República de Valéria").
+ * Supports both weapons (Kind="gun", with optional attachments & national designation)
+ * and vehicles (Kind="vehicle", storing the SBW/VehiclePack EntityType ID).
  */
 public class PresetBlueprintItem extends Item {
 
+    public static final String NBT_KIND = "Kind";
+    public static final String KIND_GUN = "gun";
+    public static final String KIND_VEHICLE = "vehicle";
+
     public static final String NBT_GUN_ID = "GunId";
+    public static final String NBT_VEHICLE_ID = "VehicleId";
+    public static final String NBT_TIER = "Tier";
     public static final String NBT_BASE_NAME = "BaseName";
     public static final String NBT_DESIGNATION = "Designation";
     public static final String NBT_ORIGIN = "Origin";
@@ -47,6 +54,7 @@ public class PresetBlueprintItem extends Item {
                                             Item selfItem) {
         ItemStack stack = new ItemStack(selfItem);
         CompoundTag tag = stack.getOrCreateTag();
+        tag.putString(NBT_KIND, KIND_GUN);
         tag.putString(NBT_GUN_ID, gunId.toString());
         if (baseName != null && !baseName.isBlank()) {
             tag.putString(NBT_BASE_NAME, baseName.trim());
@@ -69,6 +77,43 @@ public class PresetBlueprintItem extends Item {
         return stack;
     }
 
+    public static ItemStack createVehicleBlueprint(ResourceLocation vehicleId,
+                                                   String baseName,
+                                                   int tier,
+                                                   String origin,
+                                                   Item selfItem) {
+        ItemStack stack = new ItemStack(selfItem);
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putString(NBT_KIND, KIND_VEHICLE);
+        tag.putString(NBT_VEHICLE_ID, vehicleId.toString());
+        tag.putInt(NBT_TIER, Math.max(1, Math.min(4, tier)));
+        if (baseName != null && !baseName.isBlank()) {
+            tag.putString(NBT_BASE_NAME, baseName.trim());
+        }
+        if (origin != null && !origin.isBlank()) {
+            tag.putString(NBT_ORIGIN, origin.trim());
+        }
+        return stack;
+    }
+
+    public static String getKind(ItemStack bp) {
+        if (bp == null || bp.isEmpty() || !bp.hasTag()) {
+            return "";
+        }
+        String k = bp.getTag().getString(NBT_KIND);
+        if (!k.isEmpty()) {
+            return k;
+        }
+        if (!bp.getTag().getString(NBT_VEHICLE_ID).isEmpty()) {
+            return KIND_VEHICLE;
+        }
+        return !bp.getTag().getString(NBT_GUN_ID).isEmpty() ? KIND_GUN : "";
+    }
+
+    public static boolean isVehicleBlueprint(ItemStack bp) {
+        return KIND_VEHICLE.equals(getKind(bp)) && getVehicleId(bp) != null;
+    }
+
     @Nullable
     public static ResourceLocation getGunId(ItemStack bp) {
         if (bp == null || bp.isEmpty() || !bp.hasTag()) {
@@ -76,6 +121,22 @@ public class PresetBlueprintItem extends Item {
         }
         String raw = bp.getTag().getString(NBT_GUN_ID);
         return raw.isEmpty() ? null : ResourceLocation.tryParse(raw);
+    }
+
+    @Nullable
+    public static ResourceLocation getVehicleId(ItemStack bp) {
+        if (bp == null || bp.isEmpty() || !bp.hasTag()) {
+            return null;
+        }
+        String raw = bp.getTag().getString(NBT_VEHICLE_ID);
+        return raw.isEmpty() ? null : ResourceLocation.tryParse(raw);
+    }
+
+    public static int getTier(ItemStack bp) {
+        if (bp == null || bp.isEmpty() || !bp.hasTag()) {
+            return 0;
+        }
+        return bp.getTag().getInt(NBT_TIER);
     }
 
     public static String getBaseName(ItemStack bp) {
@@ -120,10 +181,6 @@ public class PresetBlueprintItem extends Item {
         return map;
     }
 
-    /**
-     * Builds the exact configured TaCZ weapon ItemStack represented by this preset blueprint,
-     * including all attachments and national designation/origin metadata.
-     */
     public static ItemStack buildGunFromBlueprint(ItemStack bp) {
         ResourceLocation gunId = getGunId(bp);
         if (gunId == null) {
@@ -149,24 +206,54 @@ public class PresetBlueprintItem extends Item {
         return gun;
     }
 
+    /**
+     * Resolves the matching SBW vehicle container ItemStack for a vehicle blueprint.
+     */
+    public static ItemStack buildVehicleContainerFromBlueprint(ItemStack bp) {
+        ResourceLocation vehId = getVehicleId(bp);
+        if (vehId == null) {
+            return ItemStack.EMPTY;
+        }
+        return BlueprintCatalogIndex.findVehicleContainer(vehId.toString());
+    }
+
     @Override
     public Component getName(ItemStack stack) {
+        if (isVehicleBlueprint(stack)) {
+            String base = getBaseName(stack);
+            if (base.isBlank()) {
+                ResourceLocation vid = getVehicleId(stack);
+                base = vid != null ? vid.toString() : "Ve\u00edculo";
+            }
+            return Component.literal("Planta: " + base).withStyle(ChatFormatting.GOLD);
+        }
         String des = getDesignation(stack);
         if (!des.isBlank()) {
-            return Component.literal("Blueprint: " + des).withStyle(ChatFormatting.AQUA);
+            return Component.literal("Planta: " + des).withStyle(ChatFormatting.AQUA);
         }
         String base = getBaseName(stack);
         if (!base.isBlank()) {
-            return Component.literal("Blueprint: " + base).withStyle(ChatFormatting.AQUA);
+            return Component.literal("Planta: " + base).withStyle(ChatFormatting.AQUA);
         }
         return super.getName(stack);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        if (isVehicleBlueprint(stack)) {
+            ResourceLocation vid = getVehicleId(stack);
+            int tier = getTier(stack);
+            String origin = getOrigin(stack);
+            String meta = (tier > 0 ? ("Tier " + tier) : "Ve\u00edculo")
+                + (origin.isBlank() ? "" : (" \u2022 " + origin));
+            tooltip.add(Component.literal(meta).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.literal(vid != null ? vid.toString() : "").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.literal("Coloque no slot 1 da Assembly Machine (HBM).").withStyle(ChatFormatting.DARK_AQUA));
+            return;
+        }
         ResourceLocation gunId = getGunId(stack);
         if (gunId == null) {
-            tooltip.add(Component.literal("Blueprint vazio — registre na Bancada de Armeiro.").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.literal("Pegue uma planta na Caixa de Blueprints.").withStyle(ChatFormatting.GRAY));
             return;
         }
         String base = getBaseName(stack);
@@ -181,16 +268,10 @@ public class PresetBlueprintItem extends Item {
 
         EnumMap<AttachmentType, ResourceLocation> atts = getAttachments(stack);
         if (atts.isEmpty()) {
-            tooltip.add(Component.literal("Configura\u00e7\u00e3o: Padr\u00e3o (sem attachments)").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.literal("Config: Padr\u00e3o").withStyle(ChatFormatting.DARK_GRAY));
         } else {
-            tooltip.add(Component.literal("Attachments (" + atts.size() + "):").withStyle(ChatFormatting.GOLD));
-            for (Map.Entry<AttachmentType, ResourceLocation> e : atts.entrySet()) {
-                String attName = TimelessAPI.getCommonAttachmentIndex(e.getValue())
-                    .map(idx -> Component.translatable(idx.getPojo().getName()).getString())
-                    .orElse(e.getValue().toString());
-                tooltip.add(Component.literal("  - " + e.getKey().name() + ": " + attName).withStyle(ChatFormatting.YELLOW));
-            }
+            tooltip.add(Component.literal("Attachments: " + atts.size() + " instalado(s)").withStyle(ChatFormatting.YELLOW));
         }
-        tooltip.add(Component.literal("Use na Bancada de Armeiro (3D) ou Assembly Machine do HBM.").withStyle(ChatFormatting.DARK_AQUA));
+        tooltip.add(Component.literal("Bancada 3D (customizar) ou Assembly Machine (HBM).").withStyle(ChatFormatting.DARK_AQUA));
     }
 }

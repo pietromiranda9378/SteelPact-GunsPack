@@ -7,5 +7,6 @@
   "item.steelpact_tweaks.ballistic_plate_nij_3a": "Placa Balística NIJ IIIA",
   "item.steelpact_tweaks.ballistic_plate_nij_3": "Placa Balística NIJ III",
   "item.steelpact_tweaks.ballistic_plate_nij_4": "Placa Balística NIJ IV",
-  "item.steelpact_tweaks.preset_blueprint": "Blueprint de Preset de Arma"
+  "item.steelpact_tweaks.preset_blueprint": "Planta / Blueprint (SteelPact)",
+  "block.superbwarfare.blueprint_research_table": "Caixa de Blueprints"
 }

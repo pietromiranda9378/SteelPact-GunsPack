@@ -69,6 +69,11 @@ public final class TarkovHealthNet {
             .decoder(CreatePresetBlueprintPacket::decode)
             .consumerMainThread(CreatePresetBlueprintPacket::handle)
             .add();
+        CHANNEL.messageBuilder(IssueCatalogBlueprintPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(IssueCatalogBlueprintPacket::encode)
+            .decoder(IssueCatalogBlueprintPacket::decode)
+            .consumerMainThread(IssueCatalogBlueprintPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -494,6 +499,62 @@ public final class TarkovHealthNet {
                 );
                 if (!sender.getInventory().add(bp)) {
                     sender.drop(bp, false);
+                }
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static final class IssueCatalogBlueprintPacket {
+        private final boolean isVehicle;
+        private final ResourceLocation targetId;
+
+        public IssueCatalogBlueprintPacket(boolean isVehicle, ResourceLocation targetId) {
+            this.isVehicle = isVehicle;
+            this.targetId = targetId;
+        }
+
+        public static void encode(IssueCatalogBlueprintPacket pkt, FriendlyByteBuf buf) {
+            buf.writeBoolean(pkt.isVehicle);
+            buf.writeResourceLocation(pkt.targetId);
+        }
+
+        public static IssueCatalogBlueprintPacket decode(FriendlyByteBuf buf) {
+            return new IssueCatalogBlueprintPacket(buf.readBoolean(), buf.readResourceLocation());
+        }
+
+        public static void handle(IssueCatalogBlueprintPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer sender = ctx.getSender();
+                if (sender == null || pkt.targetId == null) return;
+                if (pkt.isVehicle) {
+                    if (!dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.isAllowedVehicle(pkt.targetId)) return;
+                    String key = "entity." + pkt.targetId.getNamespace() + "." + pkt.targetId.getPath();
+                    String name = net.minecraft.network.chat.Component.translatable(key).getString();
+                    if (name == null || name.equals(key) || name.isBlank()) {
+                        name = pkt.targetId.getPath().replace("heli_", "").replace('_', ' ').toUpperCase(java.util.Locale.ROOT);
+                    }
+                    int tier = dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.getVehicleTier(pkt.targetId);
+                    String origin = dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.getCountryLabel(pkt.targetId);
+                    net.minecraft.world.item.ItemStack bp = dev.steelpact.tweaks.armorer.PresetBlueprintItem.createVehicleBlueprint(
+                        pkt.targetId, name, tier, origin, dev.steelpact.tweaks.armor.SteelPactItems.PRESET_BLUEPRINT.get()
+                    );
+                    if (!sender.getInventory().add(bp)) {
+                        sender.drop(bp, false);
+                    }
+                } else {
+                    if (!dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.isAllowedGun(pkt.targetId)) return;
+                    String name = com.tacz.guns.api.TimelessAPI.getCommonGunIndex(pkt.targetId)
+                        .map(idx -> net.minecraft.network.chat.Component.translatable(idx.getPojo().getName()).getString())
+                        .orElse(pkt.targetId.toString());
+                    String origin = dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.getCountryLabel(pkt.targetId);
+                    net.minecraft.world.item.ItemStack bp = dev.steelpact.tweaks.armorer.PresetBlueprintItem.createBlueprint(
+                        pkt.targetId, name, "", origin, null, dev.steelpact.tweaks.armor.SteelPactItems.PRESET_BLUEPRINT.get()
+                    );
+                    if (!sender.getInventory().add(bp)) {
+                        sender.drop(bp, false);
+                    }
                 }
             });
             ctx.setPacketHandled(true);

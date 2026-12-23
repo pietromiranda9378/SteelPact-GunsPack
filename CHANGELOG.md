@@ -1,5 +1,23 @@
 # Changelog
 
+## `[v0.46-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-23
+
+### 🇺🇸 English
+- **Free Blueprint Box / Catalog (`superbwarfare:blueprint_research_table` override):**
+  - Overrode right-click on `superbwarfare:blueprint_research_table` (`BlueprintCatalogHandler`) with a cheap Day-1 recipe (planks + paper + crafting table) opening the new **`BlueprintCatalogScreen`** — a free military blueprint browser for all ~600 TaCZ weapons and ~400 SBW/VehiclePack vehicles.
+  - Live search bar, **`ARMAS` / `VEÍCULOS`** tabs, filters for **Category**, **Geopolitical Bloc**, **Country**, and **Tier (`T1–T4`)**, interactive 360° 3D gun preview (vehicle container icon preview for vehicles), real stats, HBM `Assembly Machine` cost estimate, free **`EMITIR BLUEPRINT`** issuance, and direct **`BANCADA 3D`** jump for weapons.
+  - Extended `PresetBlueprintItem` to support **`Kind = "gun" | "vehicle"`** (`VehicleId`, `Tier`) with clean 3-line tooltips, and added server-authoritative **`IssueCatalogBlueprintPacket`** (ID `8` on `TarkovHealthNet`) enforcing blocklists (`cib:error`, removed guns, hidden vehicles).
+  - Updated `ArmorerWorkbenchHandler` to guide players when holding a vehicle blueprint.
+
+### 🇧🇷 Português (BR)
+- **Caixa / Catálogo Gratuito de Blueprints (`superbwarfare:blueprint_research_table` sobrescrita):**
+  - Sobrescrito o clique direito na `superbwarfare:blueprint_research_table` (`BlueprintCatalogHandler`), com receita barata de Dia 1 (tábuas + papel + bancada), abrindo a nova **`BlueprintCatalogScreen`** — um navegador gratuito de plantas para todas as ~600 armas TaCZ e ~400 veículos SBW/VehiclePack.
+  - Busca em tempo real, abas **`ARMAS` / `VEÍCULOS`**, filtros de **Categoria**, **Bloco Geopolítico**, **País** e **Tier (`T1–T4`)**, preview 3D 360° para armas (ícone ampliado para veículos), stats reais, custo estimado no HBM, botão **`EMITIR BLUEPRINT`** (grátis/reutilizável) e atalho **`BANCADA 3D`** para armas.
+  - Estendido `PresetBlueprintItem` para **`Kind = "gun" | "vehicle"`** (`VehicleId`, `Tier`) com tooltip limpo de 3 linhas, e adicionado **`IssueCatalogBlueprintPacket`** (ID `8` no `TarkovHealthNet`, server-autoritativo, bloqueando `cib:error`, armas removidas e veículos ocultos).
+  - Atualizado `ArmorerWorkbenchHandler` com mensagem clara ao segurar planta de veículo.
+
+---
+
 ## `[v0.45-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-22
 
 ### 🇺🇸 English

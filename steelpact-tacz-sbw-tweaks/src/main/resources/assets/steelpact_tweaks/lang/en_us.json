@@ -7,5 +7,6 @@
   "item.steelpact_tweaks.ballistic_plate_nij_3a": "Ballistic Plate NIJ IIIA",
   "item.steelpact_tweaks.ballistic_plate_nij_3": "Ballistic Plate NIJ III",
   "item.steelpact_tweaks.ballistic_plate_nij_4": "Ballistic Plate NIJ IV",
-  "item.steelpact_tweaks.preset_blueprint": "Weapon Preset Blueprint"
+  "item.steelpact_tweaks.preset_blueprint": "Blueprint (SteelPact)",
+  "block.superbwarfare.blueprint_research_table": "Blueprint Box"
 }
