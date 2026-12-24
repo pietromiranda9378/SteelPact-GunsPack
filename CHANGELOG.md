@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.49-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-24
+
+### 🇺🇸 English
+- **Blueprint Box — Embedded `SteelPact Vehicle Pack` vehicles added (`402` visible vehicles):**
+  - Updated `BlueprintCatalogIndex.ensureVehicleMap()` to also index the embedded vehicle pack via `BvpCreativeCatalog.categories()`, `BvpDisabledVehicles.isDisabled(...)`, and `BvpVehicleItem.create(EntityType)` (previously it only read `RegisterContainersEvent.CONTAINERS`, which only holds native SuperbWarfare vehicles).
+  - Reused the embedded pack's authoritative category metadata (`tanks`, `ifv_apc`, `light_vehicles`, `jets`, `helicopters`, `prop_aircraft`, `stationary`, `watercraft`) with `SPAA / AA` & `Artilharia` refinement, added `ItemStack.getHoverName()` name fallback, and enabled server-side `IssueCatalogBlueprintPacket` validation for all embedded vehicles.
+
+### 🇧🇷 Português (BR)
+- **Caixa de Blueprints — Adicionados todos os `402` veículos visíveis do `SteelPact Vehicle Pack` embutido:**
+  - Atualizado `BlueprintCatalogIndex.ensureVehicleMap()` para também indexar o pacote de veículos embutido via `BvpCreativeCatalog.categories()`, `BvpDisabledVehicles.isDisabled(...)` e `BvpVehicleItem.create(EntityType)` (antes ele lia somente `RegisterContainersEvent.CONTAINERS`, que contém apenas os veículos nativos do SuperbWarfare).
+  - Aproveitadas as categorias oficiais do pacote (`tanks`, `ifv_apc`, `light_vehicles`, `jets`, `helicopters`, `prop_aircraft`, `stationary`, `watercraft`) com sub-classificação de `SPAA / AA` e `Artilharia`, fallback de nome via `ItemStack.getHoverName()` e validação server-side no `IssueCatalogBlueprintPacket`.
+
+---
+
 ## `[v0.48-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-23
 
 ### 🇺🇸 English

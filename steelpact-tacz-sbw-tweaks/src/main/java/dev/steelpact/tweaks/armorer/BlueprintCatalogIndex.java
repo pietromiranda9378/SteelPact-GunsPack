@@ -9,9 +9,14 @@ import dev.steelpact.tweaks.GunDebloatManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -78,9 +83,12 @@ public final class BlueprintCatalogIndex {
         }
     }
 
+    private static final Logger LOGGER = LoggerFactory.getLogger("steelpact_tweaks");
+
     private static volatile List<CatalogEntry> cachedGuns;
     private static volatile List<CatalogEntry> cachedVehicles;
     private static volatile Map<String, ItemStack> vehicleContainerMap;
+    private static volatile Map<String, String> vehiclePackCategoryMap;
 
     private BlueprintCatalogIndex() {
     }
@@ -89,6 +97,7 @@ public final class BlueprintCatalogIndex {
         cachedGuns = null;
         cachedVehicles = null;
         vehicleContainerMap = null;
+        vehiclePackCategoryMap = null;
     }
 
     public static boolean isAllowedGun(ResourceLocation id) {
@@ -210,12 +219,15 @@ public final class BlueprintCatalogIndex {
     private static synchronized void ensureVehicleMap() {
         if (vehicleContainerMap != null && !vehicleContainerMap.isEmpty()) return;
         Map<String, ItemStack> map = new HashMap<>();
+        Map<String, String> packCats = new HashMap<>();
+        Set<String> seen = new HashSet<>();
+
+        // 1) Native SuperbWarfare vehicle containers
         try {
             Class<?> evtCls = Class.forName("com.atsuishio.superbwarfare.api.event.RegisterContainersEvent");
             Field f = evtCls.getField("CONTAINERS");
             Object val = f.get(null);
             if (val instanceof List<?> rawList) {
-                Set<String> seen = new HashSet<>();
                 for (Object obj : rawList) {
                     if (!(obj instanceof ItemStack st) || st.isEmpty()) continue;
                     CompoundTag tag = st.getTag();
@@ -230,9 +242,63 @@ public final class BlueprintCatalogIndex {
                     }
                 }
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            LOGGER.warn("Failed to read SuperbWarfare RegisterContainersEvent.CONTAINERS: {}", t.toString());
         }
+
+        // 2) Embedded SteelPact Vehicle Pack (uses BvpCreativeCatalog + BvpVehicleItem, NOT RegisterContainersEvent)
+        try {
+            Class<?> catCls = Class.forName("com.yourname.berts_vehicle_pack.init.BvpCreativeCatalog");
+            Class<?> recCls = Class.forName("com.yourname.berts_vehicle_pack.init.BvpCreativeCatalog$Category");
+            Class<?> disCls = Class.forName("com.yourname.berts_vehicle_pack.init.BvpDisabledVehicles");
+            Class<?> itemCls = Class.forName("com.yourname.berts_vehicle_pack.item.BvpVehicleItem");
+
+            Method categoriesM = catCls.getMethod("categories");
+            Method idM = recCls.getMethod("id");
+            Method vehicleIdsM = recCls.getMethod("vehicleIds");
+            Method isDisabledM = disCls.getMethod("isDisabled", String.class);
+            Method createM = itemCls.getMethod("create", EntityType.class);
+
+            Object rawMap = categoriesM.invoke(null);
+            if (rawMap instanceof Map<?, ?> catMap) {
+                for (Object catObj : catMap.values()) {
+                    if (catObj == null) continue;
+                    String catId = String.valueOf(idM.invoke(catObj));
+                    Object idsObj = vehicleIdsM.invoke(catObj);
+                    if (!(idsObj instanceof List<?> rawIds)) continue;
+                    for (Object rawIdObj : rawIds) {
+                        if (rawIdObj == null) continue;
+                        String rawId = rawIdObj.toString().trim();
+                        if (rawId.isEmpty()) continue;
+                        if (Boolean.TRUE.equals(isDisabledM.invoke(null, rawId))) continue;
+
+                        ResourceLocation rl = rawId.contains(":")
+                            ? ResourceLocation.tryParse(rawId)
+                            : new ResourceLocation("berts_vehicle_pack", rawId);
+                        if (rl == null || !ForgeRegistries.ENTITY_TYPES.containsKey(rl)) continue;
+                        EntityType<?> et = ForgeRegistries.ENTITY_TYPES.getValue(rl);
+                        if (et == null) continue;
+
+                        String fullId = rl.toString();
+                        if (!seen.add(fullId)) continue;
+                        Object stackObj = createM.invoke(null, et);
+                        if (stackObj instanceof ItemStack vpStack && !vpStack.isEmpty()) {
+                            vpStack.setCount(1);
+                            map.put(fullId, vpStack);
+                            packCats.put(fullId, catId);
+                        }
+                    }
+                }
+            }
+        } catch (ClassNotFoundException ignored) {
+            // Embedded vehicle pack not present
+        } catch (Throwable t) {
+            LOGGER.warn("Failed to index embedded SteelPact Vehicle Pack catalog: {}", t.toString());
+        }
+
         vehicleContainerMap = map;
+        vehiclePackCategoryMap = packCats;
+        LOGGER.info("BlueprintCatalogIndex loaded {} vehicles ({} from embedded vehicle pack).", map.size(), packCats.size());
     }
 
     private static String formatVehicleName(ResourceLocation id, ItemStack containerStack) {
@@ -240,6 +306,12 @@ public final class BlueprintCatalogIndex {
         String translated = Component.translatable(key).getString();
         if (translated != null && !translated.equals(key) && !translated.isBlank()) {
             return translated;
+        }
+        if (containerStack != null && !containerStack.isEmpty()) {
+            String hover = containerStack.getHoverName().getString();
+            if (hover != null && !hover.isBlank() && !hover.equals(key) && !hover.equalsIgnoreCase("Vehicle")) {
+                return hover;
+            }
         }
         String fallback = id.getPath().replace("heli_", "").replace('_', ' ').trim();
         return fallback.toUpperCase(Locale.ROOT);
@@ -272,6 +344,29 @@ public final class BlueprintCatalogIndex {
 
     private static String classifyVehicleCategory(String idStr) {
         String p = idStr.toLowerCase(Locale.ROOT);
+        Map<String, String> packCats = vehiclePackCategoryMap;
+        String packCat = packCats != null ? packCats.get(idStr) : null;
+        if (packCat != null) {
+            switch (packCat) {
+                case "helicopters": return "Helic\u00f3ptero";
+                case "jets":
+                case "prop_aircraft": return "Avi\u00e3o";
+                case "watercraft": return "Naval";
+                case "stationary": return "Defesa";
+                case "light_vehicles":
+                    if (containsAny(p, "tunguska", "gepard", "zsu", "shilka", "avenger", "lav_ad", "vads", "strela", "pgz_95", "hq_6", "type_87_spaa", "type_93_sam", "vodnik_aa", "btr_zd", "amx_30_dca", "zu23", "m142_mml")) return "SPAA / AA";
+                    if (containsAny(p, "m109", "2s19", "pzh_2000", "himars", "grad", "smerch", "lars", "kooryong", "tos_1a", "scud", "type_63_mlrs", "fh70", "bl_55")) return "Artilharia";
+                    return "Carro / Transp.";
+                case "ifv_apc":
+                    if (containsAny(p, "tunguska", "gepard", "zsu", "shilka", "avenger", "lav_ad", "vads", "strela", "pgz_95", "hq_6", "type_87_spaa", "type_93_sam", "vodnik_aa", "btr_zd", "amx_30_dca", "zu23", "m142_mml")) return "SPAA / AA";
+                    return "IFV / APC";
+                case "tanks":
+                    if (containsAny(p, "tunguska", "gepard", "zsu", "shilka", "avenger", "lav_ad", "vads", "strela", "pgz_95", "hq_6", "type_87_spaa", "type_93_sam", "vodnik_aa", "btr_zd", "amx_30_dca", "zu23", "m142_mml")) return "SPAA / AA";
+                    if (containsAny(p, "m109", "2s19", "pzh_2000", "himars", "grad", "smerch", "lars", "kooryong", "tos_1a", "scud", "type_63_mlrs", "fh70", "bl_55")) return "Artilharia";
+                    return "Tanque / MBT";
+                default: break;
+            }
+        }
         if (containsAny(p, "heli_", "ah_1", "ah_6", "ah_64", "apache", "uh_1", "uh_60", "ch_47", "ch_53", "mi_4", "mi_6", "mi_8", "mi_17", "mi_24", "mi_26", "mi_28", "mi_35", "ka_27", "ka_29", "ka_31", "ka_50", "ka_52", "ka_60", "z_8", "z_9", "z_10", "z_11", "z_19", "z_20", "nh90", "oh_1", "as350", "ec135", "aw101", "bo_105", "sa_330", "sa_342", "wildcat", "lch", "tiger_", "cv_22", "rah_66", "mh_53", "mh_60", "md_500")) return "Helic\u00f3ptero";
         if (containsAny(p, "f_14", "f_15", "f_16", "f_18", "f_22", "f_35", "f_4", "f_5", "f_8", "f_10", "f_11", "f2h", "f3h", "f8f", "f9f", "fa_18", "a_10", "a_4", "a_7", "harrier", "tornado", "typhoon", "rafale", "gripen", "mirage", "su_9", "su_15", "su_17", "su_22", "su_24", "su_25", "su_27", "su_30", "su_33", "su_34", "su_35", "su_37", "su_39", "su_57", "mig_", "j_2", "j_5", "j_7", "j_8", "j_10", "j_11", "j_15", "j_16", "j_20", "jh_7", "fc_1", "fc_31", "q_5", "h_6", "h_20", "hy_6", "tu_", "il_", "an_12", "yak_", "b_1", "b_21", "b_47", "b_52", "c_130", "ac_130", "ea_", "alpha_jet", "hawk", "l_39", "buccaneer", "vulcan", "ju_87", "p_51", "spitfire", "me_262", "ho_229", "meteor", "sabre", "saab", "kfir", "g_91", "md_11", "757", "f_ck_1", "y_8")) return "Avi\u00e3o";
         if (containsAny(p, "essex", "kiev", "lcac", "dv15", "rhib", "boat")) return "Naval";

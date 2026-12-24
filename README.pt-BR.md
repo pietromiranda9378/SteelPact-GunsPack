@@ -1,6 +1,6 @@
 [🇧🇷 Português (BR)](README.pt-BR.md) | [🇺🇸 English](README.md)
 
-# SteelPact GunsPack (`v0.48-alpha`) & SteelPact Tweaks (`v1.2.0`)
+# SteelPact GunsPack (`v0.49-alpha`) & SteelPact Tweaks (`v1.2.0`)
 
 O arsenal oficial de infantaria, medicina tática e proteção balística do modpack **SteelPact** (Minecraft **Forge 1.20.1** / **TaCZ 1.2.0**).
 
