@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.47-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-23
+
+### 🇺🇸 English
+- **Neo-Voxy ↔ Forge 1.20.1 / HBM block compatibility patch:**
+  - Added optional mixin config `steelpact_tweaks.voxy.mixins.json` gated by `VoxyCompatMixinPlugin` (active only when `voxy` is installed).
+  - Added `VoxySoftwareBakeryMixin` redirecting `BakedModel.getQuads(state, side, rand)` inside Neo-Voxy's `SoftwareModelTextureBakery.bakeBlockModel` to Forge's 5-arg overload `getQuads(state, side, rand, ModelData.EMPTY, renderType)` (with fallback to `null` `RenderType`, then vanilla 3-arg). Fixes **HBM / Golem-Core** connected textures, disguised blocks, and multi-layer models turning invisible or artifacting in distant LODs.
+
+### 🇧🇷 Português (BR)
+- **Patch de compatibilidade Neo-Voxy ↔ Forge 1.20.1 / HBM:**
+  - Adicionado `steelpact_tweaks.voxy.mixins.json` controlado por `VoxyCompatMixinPlugin` (ativado somente quando `voxy` está instalado).
+  - Adicionado `VoxySoftwareBakeryMixin` redirecionando `BakedModel.getQuads(state, side, rand)` dentro de `SoftwareModelTextureBakery.bakeBlockModel` do Neo-Voxy para o overload Forge de 5 argumentos `getQuads(state, side, rand, ModelData.EMPTY, renderType)` (com fallback para `RenderType = null` e 3 argumentos vanilla). Corrige blocos do **HBM / Golem-Core** (texturas conectadas, disfarces e modelos multi-layer) sumindo ou gerando artefatos nos LODs distantes.
+
+---
+
 ## `[v0.46-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-23
 
 ### 🇺🇸 English

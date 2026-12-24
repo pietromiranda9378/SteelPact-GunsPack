@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.steelpact.tweaks.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "dev.steelpact.tweaks.mixin.VoxyCompatMixinPlugin",
+  "client": [
+    "VoxySoftwareBakeryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
