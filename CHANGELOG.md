@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.48-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-23
+
+### 🇺🇸 English
+- **Far TaCZ Bullet Impact VFX (`32m–1500m`, Voxy/LOD visibility):**
+  - Added `FarBulletImpactHandler` listening to `AmmoHitBlockEvent` and `EntityHurtByGunEvent.Post`, classifying 7 surface types (`DIRT`, `STONE`, `SAND`, `WOOD`, `METAL`, `WATER`, `ENTITY`) and 4 caliber intensity tiers (`0–3`), rate-limited to `12` packets/tick, and broadcasting only to players `32m–1500m` from the impact.
+  - Added `FarBulletImpactClient` + `FarBulletImpactPacket` (ID `9` on `TarkovHealthNet`) spawning distance-scaled, always-visible (`overrideLimiter = true`) surface dust plumes, upward smoke puffs, and hot sparks on metal/vehicle or `.50cal+` hits (`28m–1600m`).
+
+### 🇧🇷 Português (BR)
+- **Efeitos de impacto de balas do TaCZ à distância (`32m–1500m`, visível no Voxy/LOD):**
+  - Adicionado `FarBulletImpactHandler` escutando `AmmoHitBlockEvent` e `EntityHurtByGunEvent.Post`, classificando 7 superfícies (`DIRT`, `STONE`, `SAND`, `WOOD`, `METAL`, `WATER`, `ENTITY`) e 4 faixas de calibre (`0–3`), com limite de `12` pacotes/tick e envio somente para jogadores entre `32m` e `1500m` do impacto.
+  - Adicionado `FarBulletImpactClient` + `FarBulletImpactPacket` (ID `9` no `TarkovHealthNet`) renderizando nuvens de poeira escalonadas pela distância (`addAlwaysVisibleParticle` com `overrideLimiter = true`), fumaça ascendente e faíscas em impactos metálicos/veículos ou `.50cal+` (`28m–1600m`).
+
+---
+
 ## `[v0.47-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-23
 
 ### 🇺🇸 English

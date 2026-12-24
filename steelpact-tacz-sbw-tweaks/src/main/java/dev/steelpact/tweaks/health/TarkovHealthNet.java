@@ -74,6 +74,11 @@ public final class TarkovHealthNet {
             .decoder(IssueCatalogBlueprintPacket::decode)
             .consumerMainThread(IssueCatalogBlueprintPacket::handle)
             .add();
+        CHANNEL.messageBuilder(FarBulletImpactPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(FarBulletImpactPacket::encode)
+            .decoder(FarBulletImpactPacket::decode)
+            .consumerMainThread(FarBulletImpactPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -557,6 +562,56 @@ public final class TarkovHealthNet {
                     }
                 }
             });
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static final class FarBulletImpactPacket {
+        private final double x, y, z;
+        private final float nx, ny, nz;
+        private final byte surface;
+        private final byte intensity;
+
+        public FarBulletImpactPacket(double x, double y, double z,
+                                     float nx, float ny, float nz,
+                                     byte surface, byte intensity) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.nx = nx;
+            this.ny = ny;
+            this.nz = nz;
+            this.surface = surface;
+            this.intensity = intensity;
+        }
+
+        public static void encode(FarBulletImpactPacket pkt, FriendlyByteBuf buf) {
+            buf.writeDouble(pkt.x);
+            buf.writeDouble(pkt.y);
+            buf.writeDouble(pkt.z);
+            buf.writeFloat(pkt.nx);
+            buf.writeFloat(pkt.ny);
+            buf.writeFloat(pkt.nz);
+            buf.writeByte(pkt.surface);
+            buf.writeByte(pkt.intensity);
+        }
+
+        public static FarBulletImpactPacket decode(FriendlyByteBuf buf) {
+            return new FarBulletImpactPacket(
+                buf.readDouble(), buf.readDouble(), buf.readDouble(),
+                buf.readFloat(), buf.readFloat(), buf.readFloat(),
+                buf.readByte(), buf.readByte()
+            );
+        }
+
+        public static void handle(FarBulletImpactPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> () -> dev.steelpact.tweaks.vfx.FarBulletImpactClient.spawn(
+                    pkt.x, pkt.y, pkt.z, pkt.nx, pkt.ny, pkt.nz, pkt.surface, pkt.intensity
+                )
+            ));
             ctx.setPacketHandled(true);
         }
     }

@@ -1,6 +1,6 @@
 [🇧🇷 Português (BR)](README.pt-BR.md) | [🇺🇸 English](README.md)
 
-# SteelPact GunsPack (`v0.27-alpha`) & SteelPact Tweaks (`v1.2.0`)
+# SteelPact GunsPack (`v0.48-alpha`) & SteelPact Tweaks (`v1.2.0`)
 
 O arsenal oficial de infantaria, medicina tática e proteção balística do modpack **SteelPact** (Minecraft **Forge 1.20.1** / **TaCZ 1.2.0**).
 
@@ -20,7 +20,9 @@ Reúne dezenas de packs de armas curados, deduplicados e balanceados em um únic
 - **Balística de verdade:** Velocidades de projéteis baseadas nos calibres reais, queda balística realista, dano/penetração padronizados e dano proporcional contra aeronaves.
 - **Escopetas realistas (Buckshot):** Chumbo grosso tem **0% de penetração** contra placas balísticas — ideal para acertar membros desprotegidos ou causar trauma contuso.
 - **Postura e apoio:** Deitar (`prone`) reduz drasticamente recuo e dispersão em fuzis, LMGs, DMRs e snipers. Apoiar metralhadoras pesadas (DShK, M2, Mk19) em muretas de 1 bloco reduz o recuo — e essas armas pesadas só disparam agachado ou deitado.
-- **Free Aim real e servidor-autoritativo:** `TaCZ Overhaul` e `TaCZ Additions` são mutuamente exclusivos e controlados pelo servidor; os tiros acompanham fielmente o deslocamento da mira/cano.
+- **Free Aim real (`TaCZ Additions`) e menu `F8`:** O Free Aim do `TaCZ Overhaul` foi desativado; o `TaCZ Additions` é o único sistema de Free Aim/fire kick, com alinhamento físico do cano à bala, recuo estilo Squad por postura e interface ao vivo no `F8` (incluindo aba `TACZOP`).
+- **Caixa Gratuita de Blueprints, Bancada 3D e Integração HBM:** Navegador gratuito de armas e veículos na `superbwarfare:blueprint_research_table`, montador 3D 360° de presets na `tacz:gun_smith_table` (`steelpact_tweaks:preset_blueprint`) e bloqueio automático das receitas de craft do TaCZ quando **HBM SteelPact Edition** está instalado.
+- **Compatibilidade Voxy / LOD e impactos à distância:** Patch opcional de `getQuads` Forge para blocos HBM/Golem-Core no Neo-Voxy e efeitos de impacto de balas do TaCZ visíveis entre `32m` e `1500m`.
 - **Arsenal limpo e coerente:** Mais de 138 munições e armas duplicadas removidas, carregadores unificados por família real (STANAG 5.56, AK-74, AKM, SVD, FAL, G3, MP5, Glock, etc.) e SKS clássica alimentada diretamente por munição solta.
 
 ### 🩺 Sistema Médico (6 Membros — Estilo Tarkov)
