@@ -1,5 +1,17 @@
 # Changelog
 
+## `[v0.55-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
+
+### 🇺🇸 English
+- **Dedicated Server log spam fix (`Attempted to load class com/tacz/guns/client/resource/ClientIndexManager for invalid dist DEDICATED_SERVER` every tick):**
+  - Guarded `GunDebloatManager.purgeClientMap()` and the `ClientIndexManager` revision check inside `GunDebloatManager.ensureApplied()` with `FMLEnvironment.dist == Dist.CLIENT` (matching `AmmoDebloatManager`), stopping the 20×/sec `RuntimeDistCleaner` error flood on dedicated servers.
+
+### 🇧🇷 Português (BR)
+- **Correção de spam de erros no servidor dedicado (`Attempted to load class com/tacz/guns/client/resource/ClientIndexManager for invalid dist DEDICATED_SERVER` a cada tick):**
+  - Protegidos `GunDebloatManager.purgeClientMap()` e a verificação de `ClientIndexManager` em `GunDebloatManager.ensureApplied()` com `FMLEnvironment.dist == Dist.CLIENT` (seguindo o mesmo padrão de `AmmoDebloatManager`), eliminando a enxurrada de 20 erros/s no painel do servidor.
+
+---
+
 ## `[v0.54-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
 
 ### 🇺🇸 English

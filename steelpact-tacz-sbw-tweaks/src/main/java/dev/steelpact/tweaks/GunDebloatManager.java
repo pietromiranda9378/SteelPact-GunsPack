@@ -4,6 +4,8 @@ import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.client.resource.ClientIndexManager;
 import com.tacz.guns.resource.CommonAssetsManager;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -115,6 +117,7 @@ public final class GunDebloatManager {
     }
 
     public static int purgeClientMap() {
+        if (FMLEnvironment.dist != Dist.CLIENT) return 0;
         try {
             if (ClientIndexManager.GUN_INDEX.isEmpty()) return 0;
             int before = ClientIndexManager.GUN_INDEX.size();
@@ -140,13 +143,15 @@ public final class GunDebloatManager {
         } catch (Throwable ignored) {
         }
 
-        try {
-            long rev = ClientIndexManager.resourceRevision();
-            if (!ClientIndexManager.GUN_INDEX.isEmpty() && (rev != lastClientRevision || ClientIndexManager.GUN_INDEX.containsKey(new ResourceLocation("tacz", "ak47")))) {
-                purgeClientMap();
-                lastClientRevision = rev;
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            try {
+                long rev = ClientIndexManager.resourceRevision();
+                if (!ClientIndexManager.GUN_INDEX.isEmpty() && (rev != lastClientRevision || ClientIndexManager.GUN_INDEX.containsKey(new ResourceLocation("tacz", "ak47")))) {
+                    purgeClientMap();
+                    lastClientRevision = rev;
+                }
+            } catch (Throwable ignored) {
             }
-        } catch (Throwable ignored) {
         }
     }
 }
