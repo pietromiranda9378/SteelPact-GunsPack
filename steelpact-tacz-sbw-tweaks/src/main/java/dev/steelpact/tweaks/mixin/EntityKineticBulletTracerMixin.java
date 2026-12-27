@@ -74,7 +74,8 @@ public abstract class EntityKineticBulletTracerMixin {
     @Inject(method = "getTracerSizeOverride()F", at = @At("HEAD"), cancellable = true)
     private void steelpact$overrideTracerSize(CallbackInfoReturnable<Float> cir) {
         if (this.isTracerAmmo && this.steelpact$tracerRgb >= 0) {
-            cir.setReturnValue(1.6F);
+            // Exact native 12ga realistic tracer thickness (1.0F = 0.005F base streak)
+            cir.setReturnValue(1.0F);
         }
     }
 }

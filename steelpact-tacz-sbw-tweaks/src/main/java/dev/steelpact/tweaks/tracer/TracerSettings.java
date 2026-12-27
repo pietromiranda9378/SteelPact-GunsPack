@@ -29,11 +29,11 @@ public final class TracerSettings {
     public static final String NBT_PATTERN = "SteelPactTracerPattern";
 
     public enum TracerColor {
-        YELLOW("Amarelo", 0xFFD84A),
-        WHITE("Branco", 0xF5F7FF),
-        GREEN("Verde", 0x45FF6A),
-        RED("Vermelho", 0xFF4545),
-        ORANGE("Laranja", 0xFF8C2A);
+        YELLOW("Amarelo", 0xFFE030),
+        WHITE("Branco", 0xFFF4F0),
+        GREEN("Verde", 0x30FF4A),
+        RED("Vermelho", 0xFF3030),
+        ORANGE("Laranja", 0xFF7B24);
 
         public final String label;
         public final int rgb;

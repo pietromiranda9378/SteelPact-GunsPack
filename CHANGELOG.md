@@ -1,5 +1,15 @@
 # Changelog
 
+## `[v0.51-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
+
+### 🇺🇸 English
+- **Realistic `12ga`-matched tracers:** reset `EntityKineticBulletTracerMixin` `getTracerSizeOverride` from `1.6F` to exact native `1.0F` (`0.005F` realistic thin streak used by `tacz:12g` / `maxstuff:12g_db`) and matched `TracerColor.RED` to exact `#FF3030` from `12g_display.json`, balancing `YELLOW` (`#FFE030`), `WHITE` (`#FFF4F0`), `GREEN` (`#30FF4A`), and `ORANGE` (`#FF7B24`) to the same realistic intensity.
+
+### 🇧🇷 Português (BR)
+- **Traçantes no padrão realista da `12ga`:** ajustado `getTracerSizeOverride` de `1.6F` para **`1.0F`** exato (mesma espessura fina/realista do `tacz:12g` e `maxstuff:12g_db`) e `TracerColor.RED` para `#FF3030` exato do `12g_display.json`, alinhando `Amarelo` (`#FFE030`), `Branco` (`#FFF4F0`), `Verde` (`#30FF4A`) e `Laranja` (`#FF7B24`) na mesma intensidade.
+
+---
+
 ## `[v0.50-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
 
 ### 🇺🇸 English
