@@ -23,3 +23,15 @@
 	#Enable TaCZ Overhaul physical item drops.
 	enablePhysicalItemDrops = false
 
+[sway_and_suppression]
+	#Enable temporary weapon sway penalty after sprinting.
+	enablePostSprintSway = true
+	#Strength multiplier for post-sprint weapon sway.
+	#Range: 0.0 ~ 4.0
+	postSprintSwayStrength = 1.0
+	#Enable aim tremor while suppressed (integrated with Suppression Mod).
+	enableSuppressionTremor = true
+	#Strength multiplier for suppression aim tremor.
+	#Range: 0.0 ~ 4.0
+	suppressionTremorStrength = 1.0
+

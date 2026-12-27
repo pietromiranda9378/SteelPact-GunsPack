@@ -1,5 +1,21 @@
 # Changelog
 
+## `[v0.56-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
+
+### 🇺🇸 English
+- **Curated keybinds + full subfolder configs with versioned one-time migration (`DefaultConfigInstaller` v2):**
+  - Bundled all **224** curated `key_*` keybinds from `custom-devtesting` (plus `key_key.steelpact.factions:key.keyboard.p`, with `lastServer:` cleared and `renderDistance:15`).
+  - Synced **115** curated mod config files (66 flat + 49 nested in `Mekanism/`, `voicechat/`, `waila/`, `roughlyenoughitems/`, `explosionoverhaul/`, `hbmConfig/`, `mezz_config/`, `QuantifiedAPI/`, `ragdollified/`, `chunky/`), excluding caches/backups/personal files.
+  - Added version marker `config/.steelpact_defaults_version` (`2`): on clients, applies updated configs and merges keybinds/options **once** (saving backups in `config/.steelpact_backup_v1/` and `options.txt.pre-steelpact-v2.bak`) while preserving personal settings (`lastServer`, `lang`, audio volumes, `fullscreen`, `gamma`, `mouseSensitivity`, `maxFps`, resource packs). Dedicated servers remain strictly non-forced.
+
+### 🇧🇷 Português (BR)
+- **Keybinds curadas + configs em subpastas com migração única versionada (`DefaultConfigInstaller` v2):**
+  - Incluídas todas as **224** keybinds curadas do `custom-devtesting` (mais `key_key.steelpact.factions:key.keyboard.p`, com `lastServer:` limpo e `renderDistance:15`).
+  - Sincronizados **115** arquivos de configuração (66 na raiz + 49 em subpastas: `Mekanism/`, `voicechat/`, `waila/`, `roughlyenoughitems/`, `explosionoverhaul/`, `hbmConfig/`, `mezz_config/`, `QuantifiedAPI/`, `ragdollified/`, `chunky/`), excluindo caches, backups e arquivos pessoais.
+  - Adicionado marcador de versão `config/.steelpact_defaults_version` (`2`): no cliente, aplica os configs e mescla as keybinds/opções **uma única vez** (com backup em `config/.steelpact_backup_v1/` e `options.txt.pre-steelpact-v2.bak`), preservando preferências pessoais (`lastServer`, `lang`, volumes, `fullscreen`, `gamma`, `mouseSensitivity`, `maxFps`, resource packs). No servidor dedicado permanece estritamente não forçado.
+
+---
+
 ## `[v0.55-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
 
 ### 🇺🇸 English
