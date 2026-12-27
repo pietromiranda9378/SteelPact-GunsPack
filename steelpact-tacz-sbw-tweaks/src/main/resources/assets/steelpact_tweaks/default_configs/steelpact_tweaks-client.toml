@@ -1,0 +1,25 @@
+
+[tacz]
+	#Hide TaCZ hip-fire crosshair
+	hideTaczCrosshair = true
+	#Hide TaCZ hitmarker and kill marker
+	hideTaczHitmarker = true
+	#Hide TaCZ killfeed / kill counter overlay
+	hideTaczKillfeed = true
+
+[superbwarfare]
+	#Hide Superb Warfare gun crosshair
+	hideSbwCrosshair = true
+	#Hide Superb Warfare hitmarker, headshot marker, and kill marker
+	hideSbwHitmarker = true
+	#Hide Superb Warfare killfeed overlay
+	hideSbwKillfeed = true
+
+[tacz_overhaul]
+	#Enable TaCZ Overhaul first-person body rendering.
+	enableFirstPersonBody = false
+	#Enable TaCZ Overhaul PiP scopes.
+	enablePipScopes = false
+	#Enable TaCZ Overhaul physical item drops.
+	enablePhysicalItemDrops = false
+

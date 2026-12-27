@@ -83,6 +83,30 @@
       },
       "path": "META-INF/jarjar/sbwmeshloader-0.1.1.jar",
       "isObfuscated": true
+    },
+    {
+      "identifier": {
+        "group": "com.raiiiden",
+        "artifact": "taczso"
+      },
+      "version": {
+        "range": "[1.4.5,)",
+        "artifactVersion": "1.4.5"
+      },
+      "path": "META-INF/jarjar/taczso-forge-1.20.1-1.4.5.jar",
+      "isObfuscated": true
+    },
+    {
+      "identifier": {
+        "group": "ru.liko",
+        "artifact": "suppressionmod"
+      },
+      "version": {
+        "range": "[1.1.1,)",
+        "artifactVersion": "1.1.1"
+      },
+      "path": "META-INF/jarjar/suppressionmod-1.1.1.jar",
+      "isObfuscated": true
     }
   ]
 }

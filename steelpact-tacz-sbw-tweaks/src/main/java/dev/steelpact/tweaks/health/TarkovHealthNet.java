@@ -79,6 +79,16 @@ public final class TarkovHealthNet {
             .decoder(FarBulletImpactPacket::decode)
             .consumerMainThread(FarBulletImpactPacket::handle)
             .add();
+        CHANNEL.messageBuilder(SetTracerSettingsPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(SetTracerSettingsPacket::encode)
+            .decoder(SetTracerSettingsPacket::decode)
+            .consumerMainThread(SetTracerSettingsPacket::handle)
+            .add();
+        CHANNEL.messageBuilder(FarExplosionPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(FarExplosionPacket::encode)
+            .decoder(FarExplosionPacket::decode)
+            .consumerMainThread(FarExplosionPacket::handle)
+            .add();
     }
 
     public static TarkovLimbStatus clientStatus() {
@@ -610,6 +620,106 @@ public final class TarkovHealthNet {
                 net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> dev.steelpact.tweaks.vfx.FarBulletImpactClient.spawn(
                     pkt.x, pkt.y, pkt.z, pkt.nx, pkt.ny, pkt.nz, pkt.surface, pkt.intensity
+                )
+            ));
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static void sendTracerSettings(int slot,
+                                          dev.steelpact.tweaks.tracer.TracerSettings.TracerColor color,
+                                          dev.steelpact.tweaks.tracer.TracerSettings.TracerPattern pattern) {
+        CHANNEL.sendToServer(new SetTracerSettingsPacket(slot, color.name(), pattern.name()));
+    }
+
+    public static final class SetTracerSettingsPacket {
+        private final int slot;
+        private final String colorName;
+        private final String patternName;
+
+        public SetTracerSettingsPacket(int slot, String colorName, String patternName) {
+            this.slot = slot;
+            this.colorName = colorName == null ? "" : colorName;
+            this.patternName = patternName == null ? "" : patternName;
+        }
+
+        public static void encode(SetTracerSettingsPacket pkt, FriendlyByteBuf buf) {
+            buf.writeVarInt(pkt.slot);
+            buf.writeUtf(pkt.colorName, 24);
+            buf.writeUtf(pkt.patternName, 24);
+        }
+
+        public static SetTracerSettingsPacket decode(FriendlyByteBuf buf) {
+            return new SetTracerSettingsPacket(buf.readVarInt(), buf.readUtf(24), buf.readUtf(24));
+        }
+
+        public static void handle(SetTracerSettingsPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer sender = ctx.getSender();
+                if (sender == null || pkt.slot < 0 || pkt.slot >= sender.getInventory().getContainerSize()) return;
+                net.minecraft.world.item.ItemStack stack = sender.getInventory().getItem(pkt.slot);
+                if (com.tacz.guns.api.item.IGun.getIGunOrNull(stack) == null) return;
+                dev.steelpact.tweaks.tracer.TracerSettings.TracerColor c =
+                    dev.steelpact.tweaks.tracer.TracerSettings.TracerColor.byNameOrDefault(pkt.colorName, null);
+                dev.steelpact.tweaks.tracer.TracerSettings.TracerPattern p =
+                    dev.steelpact.tweaks.tracer.TracerSettings.TracerPattern.byNameOrDefault(pkt.patternName, null);
+                dev.steelpact.tweaks.tracer.TracerSettings.setSettings(stack, c, p);
+                sender.inventoryMenu.broadcastChanges();
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static final class FarExplosionPacket {
+        private final double x, y, z;
+        private final float radius;
+        private final int[] chunkCoords;
+        private final boolean spawnParticles;
+
+        public FarExplosionPacket(double x, double y, double z, float radius,
+                                  int[] chunkCoords, boolean spawnParticles) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.radius = radius;
+            this.chunkCoords = chunkCoords == null ? new int[0] : chunkCoords;
+            this.spawnParticles = spawnParticles;
+        }
+
+        public static void encode(FarExplosionPacket pkt, FriendlyByteBuf buf) {
+            buf.writeDouble(pkt.x);
+            buf.writeDouble(pkt.y);
+            buf.writeDouble(pkt.z);
+            buf.writeFloat(pkt.radius);
+            buf.writeBoolean(pkt.spawnParticles);
+            int len = Math.min(32, pkt.chunkCoords.length);
+            buf.writeVarInt(len);
+            for (int i = 0; i < len; i++) {
+                buf.writeInt(pkt.chunkCoords[i]);
+            }
+        }
+
+        public static FarExplosionPacket decode(FriendlyByteBuf buf) {
+            double x = buf.readDouble();
+            double y = buf.readDouble();
+            double z = buf.readDouble();
+            float r = buf.readFloat();
+            boolean spawn = buf.readBoolean();
+            int len = Math.min(32, buf.readVarInt());
+            int[] coords = new int[len];
+            for (int i = 0; i < len; i++) {
+                coords[i] = buf.readInt();
+            }
+            return new FarExplosionPacket(x, y, z, r, coords, spawn);
+        }
+
+        public static void handle(FarExplosionPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
+            NetworkEvent.Context ctx = ctxSupplier.get();
+            ctx.enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> () -> dev.steelpact.tweaks.vfx.FarExplosionClient.handle(
+                    pkt.x, pkt.y, pkt.z, pkt.radius, pkt.chunkCoords, pkt.spawnParticles
                 )
             ));
             ctx.setPacketHandled(true);

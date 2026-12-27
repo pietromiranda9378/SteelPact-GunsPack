@@ -1,0 +1,80 @@
+
+[tacz_overhaul]
+	#Enable TaCZ Overhaul gun durability, wear, and jamming mechanics.
+	enableGunDurability = false
+	#Enable TaCZ Overhaul stronger recoil multiplier.
+	enableStrongerRecoil = false
+	#Enable TaCZ Overhaul Advanced Health System.
+	enableHealthSystem = true
+	#Enable TaCZ Overhaul stamina mechanics.
+	enableStamina = false
+	#Enable TaCZ Overhaul magazine retention mechanics.
+	enableMagazineRetention = true
+	#Allow reloading while sprinting (TaCZ Overhaul).
+	reloadWhileSprinting = false
+
+[immersion]
+	#Weapon Immersion System: 1 = TaCZ Additions (sole active Free Aim system; Overhaul Free Aim removed)
+	#Range: 1 ~ 2
+	weaponImmersionSystem = 1
+
+[ballistic_plates]
+	#Exigir um colete Ganesha (namespace tap_armors, slot de calças) para equipar e manter placas balísticas no Curios.
+	requireGaneshaVest = true
+	#Placa balística protege apenas o tórax (braços e pernas sempre expostos).
+	protectThoraxOnly = true
+	#NIJ I (Obsoleto) - Durabilidade inicial da placa
+	#Range: 1 ~ 1000
+	nij1Durability = 12
+	#NIJ I - Penetração máxima bloqueada (mm RHA eq.)
+	#Range: 0.0 ~ 200.0
+	nij1MaxRhaMm = 2.0
+	#NIJ I - Fração de blunt damage transmitido ao reter projétil
+	#Range: 0.0 ~ 1.0
+	nij1BluntFraction = 0.22
+	#NIJ IIA (Obsoleto) - Durabilidade inicial da placa
+	#Range: 1 ~ 1000
+	nij2aDurability = 18
+	#NIJ IIA - Penetração máxima bloqueada (mm RHA eq.)
+	#Range: 0.0 ~ 200.0
+	nij2aMaxRhaMm = 3.0
+	#NIJ IIA - Fração de blunt damage transmitido
+	#Range: 0.0 ~ 1.0
+	nij2aBluntFraction = 0.2
+	#NIJ II (Flexível) - Durabilidade inicial da placa
+	#Range: 1 ~ 1000
+	nij2Durability = 25
+	#NIJ II - Penetração máxima bloqueada (mm RHA eq.)
+	#Range: 0.0 ~ 200.0
+	nij2MaxRhaMm = 5.5
+	#NIJ II - Fração de blunt damage transmitido
+	#Range: 0.0 ~ 1.0
+	nij2BluntFraction = 0.18
+	#NIJ IIIA (Flexível) - Durabilidade inicial da placa
+	#Range: 1 ~ 1000
+	nij3aDurability = 35
+	#NIJ IIIA - Penetração máxima bloqueada (mm RHA eq.)
+	#Range: 0.0 ~ 200.0
+	nij3aMaxRhaMm = 9.0
+	#NIJ IIIA - Fração de blunt damage transmitido
+	#Range: 0.0 ~ 1.0
+	nij3aBluntFraction = 0.16
+	#NIJ III (Placa Rígida) - Durabilidade inicial da placa
+	#Range: 1 ~ 1000
+	nij3Durability = 55
+	#NIJ III - Penetração máxima bloqueada (mm RHA eq.)
+	#Range: 0.0 ~ 200.0
+	nij3MaxRhaMm = 15.5
+	#NIJ III - Fração de blunt damage transmitido
+	#Range: 0.0 ~ 1.0
+	nij3BluntFraction = 0.1
+	#NIJ IV (Placa Rígida) - Durabilidade inicial da placa
+	#Range: 1 ~ 1000
+	nij4Durability = 80
+	#NIJ IV - Penetração máxima bloqueada (mm RHA eq.)
+	#Range: 0.0 ~ 200.0
+	nij4MaxRhaMm = 24.0
+	#NIJ IV - Fração de blunt damage transmitido
+	#Range: 0.0 ~ 1.0
+	nij4BluntFraction = 0.08
+

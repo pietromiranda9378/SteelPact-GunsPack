@@ -1,0 +1,23 @@
+
+[accelerated_rendering]
+	#How mesh guns are drawn when Accelerated Rendering is installed (no shader pack).
+	#MESH = cache the mesh in AR (fastest), OFF = do not use AR for mesh guns (old behavior).
+	#Allowed Values: MESH, OFF
+	arMode = "MESH"
+	#Same as arMode, but used while an Oculus shader pack is active.
+	#MESH is safe as long as renderMeshShadows is false (mesh shadows can draw broken black spikes).
+	#Allowed Values: MESH, OFF
+	arModeWithShaders = "MESH"
+	#Also use AR for scopes and sights in first person.
+	#false = scopes/sights use the old stencil path (the gun itself still uses AR).
+	arForScopes = false
+
+[shaders]
+	#Whether mesh parts cast shadows while a shader pack is active.
+	#Set to false if shaders make mesh guns heavy (cube parts still cast shadows).
+	renderMeshShadows = false
+
+[debug]
+	#Write rendering statistics of mesh guns to latest.log every 5 seconds.
+	debugStats = false
+

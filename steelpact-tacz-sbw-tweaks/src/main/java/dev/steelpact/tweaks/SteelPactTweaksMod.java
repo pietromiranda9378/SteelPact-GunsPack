@@ -48,6 +48,7 @@ public class SteelPactTweaksMod {
     public static KeyMapping openHealthKey;
 
     public SteelPactTweaksMod() {
+        DefaultConfigInstaller.install();
         EmbeddedPacksInstaller.install();
         TarkovHealthNet.init();
         MissileNet.init();
@@ -94,6 +95,8 @@ public class SteelPactTweaksMod {
             MinecraftForge.EVENT_BUS.addListener(MissileClientHandler::onClientTick);
             MinecraftForge.EVENT_BUS.addListener(MissileClientHandler::onRenderOverlayPost);
             MinecraftForge.EVENT_BUS.addListener(MissileClientHandler::onGunShootClient);
+            MinecraftForge.EVENT_BUS.addListener(TacticalSwayClient::onClientTick);
+            MinecraftForge.EVENT_BUS.addListener(TacticalSwayClient::onComputeCameraAngles);
         }
     }
 

@@ -1,0 +1,8 @@
+
+[effects]
+	#How long the smoke trail of a rocket lingers, in seconds for an S-8 sized motor (heavier motors
+	#linger longer, lighter ones shorter: half to one and a half times this). 0 turns the lingering
+	#trail off and brings back the short boost smoke.
+	#Range: 0 ~ 180
+	rocketSmokeTrailSeconds = 60
+

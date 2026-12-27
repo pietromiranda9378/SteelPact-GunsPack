@@ -1,5 +1,37 @@
 # Changelog
 
+## `[v0.50-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
+
+### 🇺🇸 English
+- **Embedded `TACZOP` (`taczso-forge-1.20.1-1.4.5.jar`) & `Suppression Mod` (`suppressionmod-1.1.1.jar`) via Jar-in-Jar** inside `steelpact-tacz-sbw-tweaks` (no separate download required).
+- **TaCZ Tracers + Nationality Defaults + `Z`-menu Selector:**
+  - `TracerSettings` + `EntityKineticBulletTracerMixin` (synced atomically via `writeSpawnData`/`readSpawnData`, zero extra packets) — Russia/USSR/China weapons (incl. **PKM** and **SVD**) default to **Green**; USA/NATO/Brazil/Western default to **Red**.
+  - Added **`TRACER`** tab inside `GunRefitScreen` (`Z` key, Survival & Creative) with **5 colors** (`Amarelo`, `Branco`, `Verde`, `Vermelho`, `Laranja`) and **7 patterns** (`1 a cada 3`, `1 a cada 5`, `Últimos 5`, `Últimos 10`, `Últimos 15`, `50% abaixo`, `Sem tracer`), server-validated via `SetTracerSettingsPacket` (ID `10`).
+- **Vehicle AP/HE Block Penetration & Destruction (`VehicleBallisticsHandler`):**
+  - Integrated with `TaCZ Overhaul`'s persistent `BlockHpData`: autocannon/tank **AP** pierces at `2× .50cal` strength, destroying struck blocks and punching through up to `2` (`20–40mm`) or `4` (`100–125mm`) blocks with spalling behind cover; **HE** detonates on impact with **zero penetration**, destroying the core and cracking surrounding blocks in a blast radius.
+- **Voxy Distant Explosion VFX & Crater Sync (`FarExplosionHandler` / `FarExplosionClient`):**
+  - Broadcasts `FarExplosionPacket` (ID `11`, `32m–2500m`) for distance-scaled fireball, smoke plume, and debris VFX while calling `VoxelIngestService.tryAutoIngestChunk` on affected chunks so craters update immediately in Neo-Voxy LODs.
+- **Post-Sprint Sway & Suppression Tremor (`TacticalSwayClient`):**
+  - Temporary figure-8 weapon sway penalty after sprinting (weighted by weapon category & stance) and live aim tremor driven by embedded `Suppression Mod` (respecting Cigarette immunity & Painkillers), configurable via `[sway_and_suppression]` in `steelpact_tweaks-client.toml`.
+- **Non-Forced First-Run Default Configs (`DefaultConfigInstaller`):**
+  - Bundles curated snapshots of all **66** mod config files (Tweaks, TaCZ, TaCZ Additions, TACZOP, Overhaul, SBW, BVP, Voxy/VSS, Suppression, HBM, etc.) and **96** non-keybind `options.txt` settings; installed **only if absent** on first launch (never overwrites player changes or touches keybinds).
+
+### 🇧🇷 Português (BR)
+- **Embutidos via Jar-in-Jar:** `TACZOP` (`taczso-forge-1.20.1-1.4.5.jar`) e `Suppression Mod` (`suppressionmod-1.1.1.jar`) agora vêm integrados no `steelpact-tacz-sbw-tweaks`.
+- **Traçantes do TaCZ por nacionalidade + Seletor na aba `Z`:**
+  - Padrão automático: Rússia/URSS/China (incluindo **PKM** e **SVD**) em **Verde**; EUA/OTAN/Brasil/Ocidente em **Vermelho**.
+  - Nova aba **`TRACER`** no menu `Z` (`GunRefitScreen`, Survival e Criativo) com **5 cores** (`Amarelo`, `Branco`, `Verde`, `Vermelho`, `Laranja`) e **7 padrões** (`1 a cada 3`, `1 a cada 5`, `Últimos 5`, `Últimos 10`, `Últimos 15`, `50% abaixo`, `Sem tracer`), sincronizados atomicamente no pacote de spawn da bala (`SetTracerSettingsPacket` ID `10`).
+- **Penetração e destruição de blocos por munição de veículos (`VehicleBallisticsHandler`):**
+  - Integrado ao `BlockHpData` do `TaCZ Overhaul`: **AP** de autocanhão/tanque perfura com **o dobro da força da `.50`**, destruindo o bloco atingido e atravessando até `2` (`20–40mm`) ou `4` (`100–125mm`) blocos; **HE** explode no impacto **sem penetrar**, destruindo/danificando blocos em raio.
+- **Explosões e crateras no LOD do Voxy (`FarExplosionHandler` / `FarExplosionClient`):**
+  - Efeitos de bola de fogo, fumaça e destroços visíveis entre `32m` e `2500m` (`FarExplosionPacket` ID `11`) + atualização imediata das crateras no cache LOD via `VoxelIngestService.tryAutoIngestChunk`.
+- **Sway pós-sprint e tremor sob supressão (`TacticalSwayClient`):**
+  - Penalidade temporária de sway após correr (escalonada por categoria/postura) e tremor de mira ao vivo sob supressão do `Suppression Mod` (respeitando cigarro/analgésico).
+- **Configs padrão NÃO forçadas (`DefaultConfigInstaller`):**
+  - Inclui **66** arquivos de config padrão e **96** opções não-bind de `options.txt` aplicados **somente na primeira instalação** (nunca sobrescreve edições do jogador nem mexe em keybinds).
+
+---
+
 ## `[v0.49-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-24
 
 ### 🇺🇸 English

@@ -1,0 +1,156 @@
+
+[arm]
+	#Keep the shoulders on the body and pull the gun to where the hands can reach. Off = the old free-floating arms.
+	tether = true
+	#How far (blocks) the shoulder may move into the body. Negative = no limit.
+	#Range: -1.0 ~ 2.0
+	limit_in = 0.0
+	#How far (blocks) the shoulder may move out from the body. Negative = no limit.
+	#Range: -1.0 ~ 2.0
+	limit_out = 0.03
+	#How far (blocks) the shoulder may rise. Negative = no limit.
+	#Range: -1.0 ~ 2.0
+	limit_up = 0.1
+	#How far (blocks) the shoulder may drop. Negative = no limit.
+	#Range: -1.0 ~ 2.0
+	limit_down = 0.0
+	#How far (blocks) the shoulder may slide back. Negative = no limit.
+	#Range: -1.0 ~ 2.0
+	limit_back = 0.1
+	#How far (blocks) the shoulder may slide forward. Negative = no limit.
+	#Range: -1.0 ~ 2.0
+	limit_forward = 0.1
+	#How far (blocks) in front of the chest a hand is kept, so it never goes into or behind the torso. Negative = off.
+	#Range: -1.0 ~ 0.5
+	torso_gap = 0.03
+	#How much (0-1) the arms twist about their length when the gun cants as a whole (crouch tilts, inspects that roll the gun), as the first-person arms do. A grip the gun holds at an angle doesn't twist them. 0 = always held flat.
+	#Range: 0.0 ~ 1.0
+	grip_twist = 1.0
+	#How far (blocks) ahead of the model's shoulder the arm anchor sits. The limits are measured from it.
+	#Range: -0.3 ~ 0.3
+	anchor_forward = 0.0625
+
+[gun]
+	#How far (degrees) the gun and arms follow the head when looking down. Negative = all the way.
+	#Range: -1.0 ~ 90.0
+	pitch_down = 25.0
+	#How far (blocks) the gun sits above the hands' grip point.
+	#Range: -0.3 ~ 0.3
+	raise = 0.0625
+	#How far (blocks) the gun is held out from the chest, ahead of where the animation puts it.
+	#Range: -0.3 ~ 0.3
+	forward = 0.0625
+	#How strongly (0-1) the gun is pulled to where the tethered hands can reach.
+	#Range: 0.0 ~ 1.0
+	follow = 1.0
+	#The furthest (blocks) the gun may be pulled toward the hands.
+	#Range: 0.0 ~ 1.0
+	follow_max = 0.15
+	#The furthest (blocks) the gun may sit from the hand holding it. Beyond that it is pulled back at once. Negative = no limit.
+	#Range: -1.0 ~ 1.0
+	hand_gap = 0.125
+	#While sprinting, how far (0-1) the gun is brought to the carry TaCZ's own third-person run uses: rifles across the chest, muzzle angled to the side; pistols low in front. 0 = held out as in first person.
+	#Range: 0.0 ~ 1.0
+	sprint_carry = 1.0
+	#Which sprint carry (0-1): 0 = the gun hand low in front of the chest, the gun turned as its run animation has it; 1 = TaCZ's own third-person run carry (rifles across the chest, muzzle angled to the side; pistols low in front). In between blends the two.
+	#Range: 0.0 ~ 1.0
+	sprint_style = 0.5
+	#How far (blocks) in front of the chest the gun model is kept: if any part of it goes into the torso, the gun (and the hands on it) is moved out, and the support arm may reach a little further across the body. Negative = off.
+	#Range: -1.0 ~ 0.5
+	torso_clear = 0.0
+	#Turn the whole body to face where you look while holding a gun, as TaCZ's own third person does, so the gun can't swing into it.
+	turn_body = true
+	#How much (0-1) the gun and shoulders follow the torso when another mod rolls it to the side (leaning mods such as Leaning or Not).
+	#Range: 0.0 ~ 1.0
+	torso_roll = 1.0
+
+[r6]
+	#Move every gun sideways in third person (blocks).
+	#Range: -0.8 ~ 0.8
+	offset_x = 0.0
+	#Move every gun up or down in third person (blocks).
+	#Range: -0.8 ~ 0.8
+	offset_y = 0.0
+	#Move every gun forward or back in third person (blocks).
+	#Range: -0.8 ~ 0.8
+	offset_z = 0.0
+	#Third-person gun scale.
+	#Range: 0.3 ~ 1.25
+	scale_v018 = 0.605
+
+	[r6.v018]
+		#How much (0-1) the right arm swings from the gun's grip toward its shoulder.
+		#Range: 0.0 ~ 1.0
+		right_strength = 0.61
+		#The most (degrees) the right arm swings toward its shoulder.
+		#Range: 0.0 ~ 50.0
+		right_angle = 25.5
+		#How much (0-1) the left arm swings from the gun's grip toward its shoulder.
+		#Range: 0.0 ~ 1.0
+		left_strength = 0.29
+		#The most (degrees) the left arm swings toward its shoulder.
+		#Range: 0.0 ~ 45.0
+		left_angle = 14.5
+
+[reload]
+	#On tactical reloads, send the support hand and its mag to a belt pouch when the animation takes it out of view.
+	pouch = true
+	#Where the pouch is, blocks from the top centre of the torso, toward the player's left.
+	#Range: -0.6 ~ 0.6
+	pouch_x = 0.22
+	#Where the pouch is, blocks down from the top of the torso.
+	#Range: 0.0 ~ 1.0
+	pouch_y = 0.68
+	#Where the pouch is, blocks toward the player's back.
+	#Range: -0.6 ~ 0.6
+	pouch_z = -0.2
+
+[aim]
+	#Play the aim-down-sights pose in third person.
+	enabled = true
+	#Hold the gun by its sight, the way TaCZ does in first person: sliding from the hip sight to the iron sight or scope as you aim.
+	anchor = true
+	#How far (blocks) the hands rise while aiming.
+	#Range: -0.4 ~ 0.4
+	lift = 0.0
+	#How far (blocks) the hands move forward while aiming.
+	#Range: -0.4 ~ 0.4
+	forward = 0.0
+	#How far (blocks) the hands move toward the body's centre while aiming.
+	#Range: -0.3 ~ 0.3
+	inward = 0.0
+	#How far (blocks) the shoulders rise while aiming.
+	#Range: -0.4 ~ 0.4
+	shoulder_lift = 0.0
+	#How quickly the pose moves in and out of aiming. Higher = snappier.
+	#Range: 1.0 ~ 60.0
+	smoothing = 14.0
+	#How far into aiming (0-1) the tacz_aiming variable for Fresh Animations models turns on (used for winks and the like).
+	#Range: 0.0 ~ 1.0
+	wink_threshold = 0.5
+	#Log the aim progress once a second.
+	debug = false
+
+[fa]
+	#Follow a Fresh Animations body instead of swapping in the vanilla model while the gun is drawn. Takes effect after a restart.
+	keep_animation = true
+	#How much (0-1) the gun and arms follow a Fresh Animations body.
+	#Range: 0.0 ~ 1.0
+	body_strength = 1.0
+	#How much (0-1) the gun bobs with the Fresh Animations body.
+	#Range: 0.0 ~ 1.0
+	gun_bob = 0.5
+	#How much (0-1) the gun sways with the Fresh Animations body.
+	#Range: 0.0 ~ 1.0
+	gun_sway = 0.0
+	#Turn the gun and arms with the body when lying prone.
+	prone_fix = true
+	#How much (-1 to 1) of the prone body's tilt the gun follows.
+	#Range: -1.0 ~ 1.0
+	prone_strength = 1.0
+	#How far (blocks) the gun is raised while prone.
+	#Range: -1.0 ~ 1.0
+	prone_lift = 0.0
+	#Log the prone correction.
+	prone_debug = false
+

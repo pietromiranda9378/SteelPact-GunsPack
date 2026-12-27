@@ -17,6 +17,11 @@ public final class TweaksConfig {
     public static final ForgeConfigSpec.BooleanValue ENABLE_PIP_SCOPES;
     public static final ForgeConfigSpec.BooleanValue ENABLE_PHYSICAL_ITEM_DROPS;
 
+    public static final ForgeConfigSpec.BooleanValue ENABLE_POST_SPRINT_SWAY;
+    public static final ForgeConfigSpec.DoubleValue POST_SPRINT_SWAY_STRENGTH;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_SUPPRESSION_TREMOR;
+    public static final ForgeConfigSpec.DoubleValue SUPPRESSION_TREMOR_STRENGTH;
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
@@ -54,6 +59,21 @@ public final class TweaksConfig {
         ENABLE_PHYSICAL_ITEM_DROPS = builder
             .comment("Enable TaCZ Overhaul physical item drops.")
             .define("enablePhysicalItemDrops", false);
+        builder.pop();
+
+        builder.push("sway_and_suppression");
+        ENABLE_POST_SPRINT_SWAY = builder
+            .comment("Enable temporary weapon sway penalty after sprinting.")
+            .define("enablePostSprintSway", true);
+        POST_SPRINT_SWAY_STRENGTH = builder
+            .comment("Strength multiplier for post-sprint weapon sway.")
+            .defineInRange("postSprintSwayStrength", 1.0, 0.0, 4.0);
+        ENABLE_SUPPRESSION_TREMOR = builder
+            .comment("Enable aim tremor while suppressed (integrated with Suppression Mod).")
+            .define("enableSuppressionTremor", true);
+        SUPPRESSION_TREMOR_STRENGTH = builder
+            .comment("Strength multiplier for suppression aim tremor.")
+            .defineInRange("suppressionTremorStrength", 1.0, 0.0, 4.0);
         builder.pop();
 
         SPEC = builder.build();

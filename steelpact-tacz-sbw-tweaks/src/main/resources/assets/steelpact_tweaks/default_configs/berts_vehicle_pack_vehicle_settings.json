@@ -1,0 +1,19 @@
+{
+  "format": "bvp-vehicle-settings",
+  "version": 2,
+  "aircraftEffectsVolume": 1.0,
+  "categories": {
+    "LAND": {
+      "engineVolume": 1.0,
+      "firingVolume": 1.0
+    },
+    "PLANE": {
+      "engineVolume": 1.0,
+      "firingVolume": 1.0
+    },
+    "HELICOPTER": {
+      "engineVolume": 1.0,
+      "firingVolume": 1.0
+    }
+  }
+}
