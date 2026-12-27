@@ -1,5 +1,21 @@
 # Changelog
 
+## `[v0.54-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
+
+### 🇺🇸 English
+- **Critical Dedicated Server crash fix (`Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER`):**
+  - Isolated all client-only registrations, keybindings, config screens, HUD/blackout/suppression/sway/missile/tooltip listeners, and GUI openers into **`SteelPactTweaksClient`**, invoked strictly via `DistExecutor.unsafeRunWhenOn(Dist.CLIENT, ...)`.
+  - Removed all direct `net.minecraft.client.*`, `net.minecraftforge.client.*`, and `*Client`/`*Screen` references from `SteelPactTweaksMod`, `TarkovHealthNet` (`BlackoutPacket`, `SuppressionImmunityPacket`), `ArmorerWorkbenchHandler`, and `BlueprintCatalogHandler`.
+  - Guarded `DefaultConfigInstaller.installDefaultOptions` to client only (`Dist.CLIENT`) and removed the duplicate `OverhaulFreeAimConfigMixin` entry from `"client"` in `steelpact_tweaks.client.mixins.json` (remains active in common `"mixins"`).
+
+### 🇧🇷 Português (BR)
+- **Correção crítica de crash em servidor dedicado (`Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER`):**
+  - Isolados todos os registros, atalhos, telas, HUDs, tooltips e handlers exclusivos de cliente em **`SteelPactTweaksClient`**, carregado exclusivamente via `DistExecutor.unsafeRunWhenOn(Dist.CLIENT, ...)`.
+  - Removidas todas as referências diretas a `net.minecraft.client.*`, `net.minecraftforge.client.*`, `*Client` e `*Screen` de `SteelPactTweaksMod`, `TarkovHealthNet` (`BlackoutPacket`, `SuppressionImmunityPacket`), `ArmorerWorkbenchHandler` e `BlueprintCatalogHandler`.
+  - `DefaultConfigInstaller.installDefaultOptions` agora roda apenas no cliente (`Dist.CLIENT`), e removida a entrada duplicada de `OverhaulFreeAimConfigMixin` no bloco `"client"` de `steelpact_tweaks.client.mixins.json`.
+
+---
+
 ## `[v0.53-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
 
 ### 🇺🇸 English

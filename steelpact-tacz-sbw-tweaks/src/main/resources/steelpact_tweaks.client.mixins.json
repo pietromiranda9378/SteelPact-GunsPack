@@ -50,7 +50,6 @@
     "OverhaulConditionBarMixin",
     "OverhaulExtrasScreenMixin",
     "OverhaulScopeClientConfigMixin",
-    "OverhaulFreeAimConfigMixin",
     "OverhaulAimRecoilMixin",
     "GunRecoilMixin",
     "TaczAdditionsFreeAimMixin",

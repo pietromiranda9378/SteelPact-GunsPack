@@ -1,17 +1,16 @@
 package dev.steelpact.tweaks.armorer;
 
 import com.tacz.guns.api.item.IGun;
+import dev.steelpact.tweaks.SteelPactTweaksClient;
 import dev.steelpact.tweaks.SteelPactTweaksMod;
 import dev.steelpact.tweaks.armor.SteelPactItems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
@@ -71,12 +70,7 @@ public final class ArmorerWorkbenchHandler {
 
         if (event.getLevel().isClientSide()) {
             final ItemStack snapshot = held.copy();
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> openClientScreen(snapshot));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> SteelPactTweaksClient.openArmorerWorkbench(snapshot));
         }
-    }
-
-    @OnlyIn(Dist.CLIENT)
-    private static void openClientScreen(ItemStack sourceStack) {
-        Minecraft.getInstance().setScreen(new ArmorerWorkbenchScreen(sourceStack));
     }
 }

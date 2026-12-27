@@ -32,7 +32,9 @@ public final class DefaultConfigInstaller {
     public static void install() {
         Path gameDir = FMLPaths.GAMEDIR.get();
         installConfigs(gameDir.resolve("config"));
-        installDefaultOptions(gameDir.resolve("options.txt"));
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            installDefaultOptions(gameDir.resolve("options.txt"));
+        }
     }
 
     private static void installConfigs(Path configDir) {

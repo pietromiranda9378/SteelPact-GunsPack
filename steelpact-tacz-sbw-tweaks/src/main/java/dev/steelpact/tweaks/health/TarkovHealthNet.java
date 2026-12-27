@@ -246,7 +246,12 @@ public final class TarkovHealthNet {
 
         public static void handle(BlackoutPacket msg, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() ->
-                VehicleBlackoutClient.trigger(msg.fadeInTicks, msg.holdTicks, msg.fadeOutTicks)
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                    net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.steelpact.tweaks.SteelPactTweaksClient.triggerBlackout(
+                        msg.fadeInTicks, msg.holdTicks, msg.fadeOutTicks
+                    )
+                )
             );
             ctx.get().setPacketHandled(true);
         }
@@ -268,7 +273,12 @@ public final class TarkovHealthNet {
         }
 
         public static void handle(SuppressionImmunityPacket msg, Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> SuppressionCompatHandler.grantImmunity(msg.ticks));
+            ctx.get().enqueueWork(() ->
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                    net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> dev.steelpact.tweaks.SteelPactTweaksClient.grantSuppressionImmunity(msg.ticks)
+                )
+            );
             ctx.get().setPacketHandled(true);
         }
     }

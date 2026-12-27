@@ -1,12 +1,11 @@
 package dev.steelpact.tweaks.armorer;
 
+import dev.steelpact.tweaks.SteelPactTweaksClient;
 import dev.steelpact.tweaks.SteelPactTweaksMod;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
@@ -39,12 +38,7 @@ public final class BlueprintCatalogHandler {
         event.setCancellationResult(InteractionResult.SUCCESS);
 
         if (event.getLevel().isClientSide()) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> BlueprintCatalogHandler::openClientScreen);
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> SteelPactTweaksClient::openBlueprintCatalog);
         }
-    }
-
-    @OnlyIn(Dist.CLIENT)
-    private static void openClientScreen() {
-        Minecraft.getInstance().setScreen(new BlueprintCatalogScreen());
     }
 }
