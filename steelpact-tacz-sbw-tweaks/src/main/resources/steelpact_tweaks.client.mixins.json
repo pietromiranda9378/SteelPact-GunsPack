@@ -41,6 +41,7 @@
     "GunMuzzleCaptureMixin",
     "GunRefitScreenCreativeMixin",
     "GunRefitScreenTracerMixin",
+    "InputConstantsGuardMixin",
     "OverhaulDofSettingsMixin",
     "OverhaulStandaloneBodyMixin",
     "HumanoidArmorLayerMixin",

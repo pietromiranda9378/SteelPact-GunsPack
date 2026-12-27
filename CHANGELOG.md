@@ -1,5 +1,19 @@
 # Changelog
 
+## `[v0.52-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
+
+### 🇺🇸 English
+- **Critical FPS Fix (`65539: Invalid key -1` spam eliminated):**
+  - Added `InputConstantsGuardMixin` guarding `InputConstants.isKeyDown(long window, int key)` to immediately return `false` when `key < 0` (`GLFW_KEY_UNKNOWN`). Fixes `Golem-Core` (`KeyMappings.isHeld` used by HBM) and `SuperbWarfare` (`VehicleControlBindings`) spamming `2,877+` synchronous `GL ERROR 65539: Invalid key -1 @ Pre render` log blocks (`~10 FPS`) whenever keys are unbound.
+- **VSS client CPU tuning (bundled default updated):** lowered `predictionDetail` (`"high"` → `"low"`), `predictionExactDistanceBlocks` (`1024` → `256`), `predictionDistanceBlocks` (`2048` → `1024`), `predictionFarDecorations` (`true` → `false`), `farDynamicQuality` (`2` → `1`), `lodDistanceChunks` (`256` → `128`), and `predictionWorkerThreads` (`0` → `2`) while keeping distant terrain prediction enabled.
+
+### 🇧🇷 Português (BR)
+- **Correção crítica de FPS (`65539: Invalid key -1` eliminado):**
+  - Adicionado `InputConstantsGuardMixin` bloqueando chamadas a `InputConstants.isKeyDown(window, key)` quando `key < 0` (`GLFW_KEY_UNKNOWN`), retornando `false` imediatamente. Elimina o spam de `2.877+` erros síncronos `GL ERROR 65539: Invalid key -1 @ Pre render` causados por `Golem-Core`/`HBM` e `SuperbWarfare` quando teclas estão desbindadas (que derrubavam o jogo para `~10 FPS`).
+- **Ajuste de CPU do VSS (e config padrão atualizada):** reduzidos `predictionDetail` (`low`), `predictionExactDistanceBlocks` (`256`), `predictionDistanceBlocks` (`1024`), `predictionFarDecorations` (`false`), `farDynamicQuality` (`1`), `lodDistanceChunks` (`128`) e `predictionWorkerThreads` (`2`), mantendo a predição de horizonte distante ligada.
+
+---
+
 ## `[v0.51-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
 
 ### 🇺🇸 English
