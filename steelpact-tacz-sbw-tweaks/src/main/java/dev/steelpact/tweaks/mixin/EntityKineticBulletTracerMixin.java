@@ -5,7 +5,6 @@ import dev.steelpact.tweaks.tracer.TracerSettings;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.projectile.Projectile;
-import org.joml.Vector2d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -17,9 +16,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Optional;
 
 /**
- * Evaluates SteelPact tracer settings on bullet fire (nationality defaults + Z-menu overrides),
- * syncs both isTracerAmmo and custom RGB cleanly inside the spawn packet (zero extra packets),
- * and feeds EntityBulletRenderer via getTracerColorOverride / getTracerSizeOverride.
+ * Server-authoritative tracer evaluation & multiplayer sync for ALL TaCZ weapons.
+ *
+ * Hooks writeSpawnData (HEAD) instead of shoot(DDFLorg/joml/Vector2d;)V because ~95%
+ * of TaCZ guns (including RPK-74M) fire via Projectile.shootFromRotation (m_37251_),
+ * which bypassed the Vector2d shoot overload completely. Evaluating once per bullet
+ * in writeSpawnData (HEAD) guarantees:
+ *   1. Every single TaCZ gun & ammo respects nationality defaults + Z/C-menu overrides.
+ *   2. Every player on the server receives the exact same tracer flag & glowing RGB.
+ *   3. Exact native 12ga tracer thickness (1.0F = 0.005F base streak).
  */
 @Mixin(value = EntityKineticBullet.class, remap = false)
 public abstract class EntityKineticBulletTracerMixin {
@@ -36,9 +41,15 @@ public abstract class EntityKineticBulletTracerMixin {
     @Unique
     private int steelpact$tracerRgb = -1;
 
-    @Inject(method = "shoot(DDFLorg/joml/Vector2d;)V", at = @At("HEAD"))
-    private void steelpact$applyTracerOnShoot(double velocity, double inaccuracy, float scatter,
-                                              Vector2d spread, CallbackInfo ci) {
+    @Unique
+    private boolean steelpact$tracerEvaluated = false;
+
+    @Inject(method = "writeSpawnData(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At("HEAD"))
+    private void steelpact$evaluateTracerBeforeSpawnSync(FriendlyByteBuf buf, CallbackInfo ci) {
+        if (this.steelpact$tracerEvaluated) {
+            return;
+        }
+        this.steelpact$tracerEvaluated = true;
         EntityKineticBullet self = (EntityKineticBullet) (Object) this;
         if (self.level().isClientSide()) {
             return;
@@ -61,6 +72,7 @@ public abstract class EntityKineticBulletTracerMixin {
         if (buf.readableBytes() >= 5) {
             this.isTracerAmmo = buf.readBoolean();
             this.steelpact$tracerRgb = buf.readInt();
+            this.steelpact$tracerEvaluated = true;
         }
     }
 

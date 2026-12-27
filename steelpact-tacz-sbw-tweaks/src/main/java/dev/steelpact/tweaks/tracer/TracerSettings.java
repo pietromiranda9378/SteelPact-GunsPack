@@ -29,11 +29,11 @@ public final class TracerSettings {
     public static final String NBT_PATTERN = "SteelPactTracerPattern";
 
     public enum TracerColor {
-        YELLOW("Amarelo", 0xFFE030),
-        WHITE("Branco", 0xFFF4F0),
-        GREEN("Verde", 0x30FF4A),
+        YELLOW("Amarelo", 0xFFE620),
+        WHITE("Branco", 0xFFFFFF),
+        GREEN("Verde", 0x20FF40),
         RED("Vermelho", 0xFF3030),
-        ORANGE("Laranja", 0xFF7B24);
+        ORANGE("Laranja", 0xFF7018);
 
         public final String label;
         public final int rgb;
@@ -57,6 +57,7 @@ public final class TracerSettings {
     }
 
     public enum TracerPattern {
+        FULL_TRACER("Full Tracer"),
         EVERY_3("1 a cada 3"),
         EVERY_5("1 a cada 5"),
         LAST_5("Últimos 5"),
@@ -92,7 +93,7 @@ public final class TracerSettings {
         float r = ((rgb >> 16) & 0xFF) / 255.0F;
         float g = ((rgb >> 8) & 0xFF) / 255.0F;
         float b = (rgb & 0xFF) / 255.0F;
-        return new float[]{r, g, b};
+        return new float[]{r, g, b, 1.0F};
     }
 
     public static TracerColor getDefaultColor(ResourceLocation gunId, ResourceLocation ammoId) {
@@ -178,6 +179,7 @@ public final class TracerSettings {
         int maxAmmo = getMaxAmmo(gunId, gunStack);
 
         boolean tracer = switch (pattern) {
+            case FULL_TRACER -> true;
             case EVERY_3 -> (shotIdx % 3L) == 0L;
             case EVERY_5 -> (shotIdx % 5L) == 0L;
             case LAST_5 -> remaining <= 5;

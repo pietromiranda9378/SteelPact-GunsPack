@@ -92,7 +92,7 @@ public abstract class GunRefitScreenTracerMixin extends Screen {
             this.addRenderableWidget(cb);
         }
 
-        // 7 Pattern buttons
+        // 8 Pattern buttons (4x2 symmetric grid incl. Full Tracer)
         int py = cy + 54;
         TracerSettings.TracerPattern[] patterns = TracerSettings.TracerPattern.values();
         for (int i = 0; i < patterns.length; i++) {
@@ -101,7 +101,7 @@ public abstract class GunRefitScreenTracerMixin extends Screen {
             int row = i / 2;
             int bx = cx + col * 93;
             int by = py + row * 17;
-            int bw = (i == patterns.length - 1 && col == 0) ? 184 : 90;
+            int bw = 90;
             String lbl = (p == curPattern ? "▶ " : "") + p.label;
             Button pb = Button.builder(Component.literal(lbl), b -> {
                 TracerSettings.setSettings(gunStack, curColor, p);

@@ -1,5 +1,21 @@
 # Changelog
 
+## `[v0.53-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
+
+### 🇺🇸 English
+- **Fixed server-side TaCZ tracers on ALL guns (incl. `RPK-74M`) + `Full Tracer` mode:**
+  - Moved tracer evaluation in `EntityKineticBulletTracerMixin` from `shoot(DDFLorg/joml/Vector2d;)V` (bypassed by ~95% of TaCZ guns firing via `Projectile.shootFromRotation` / `m_37251_`) to **`writeSpawnData` (`@At("HEAD")`)**, guarded to evaluate **once per bullet on the server** so every player sees the exact same tracer flag and vivid glowing RGB color.
+  - Added **`Full Tracer`** pattern (`FULL_TRACER`) in the symmetric `4×2` pattern grid inside the refit menu `TRACER` tab (`C` key).
+  - Updated `rgbToFloats` to 4-element RGBA (`[r, g, b, 1.0F]`) matching TaCZ's native `getTracerColorOverride()` contract with vivid incandescent colors (`RED=#FF3030` matching `12g_display.json`, `GREEN=#20FF40`, `YELLOW=#FFE620`, `WHITE=#FFFFFF`, `ORANGE=#FF7018`).
+
+### 🇧🇷 Português (BR)
+- **Corrigidos traçantes server-side em TODAS as armas (incl. `RPK-74M`) + opção `Full Tracer`:**
+  - Movida a avaliação de traçante em `EntityKineticBulletTracerMixin` de `shoot(DDFLorg/joml/Vector2d;)V` (ignorado por ~95% das armas que disparam via `Projectile.shootFromRotation` / `m_37251_`) para **`writeSpawnData` (`@At("HEAD")`)**, executando **uma única vez por bala no servidor** para todos os jogadores verem exatamente a mesma cor brilhante e frequência.
+  - Adicionado o modo **`Full Tracer`** (`FULL_TRACER`) no seletor `TRACER` (agora grade simétrica `4×2` no menu `C`).
+  - `rgbToFloats` agora retorna RGBA de 4 posições (`[r, g, b, 1.0F]`) no formato nativo do TaCZ, com cores incandescentes vivas (`Vermelho #FF3030` igual à `12ga`, `Verde #20FF40`, `Amarelo #FFE620`, `Branco #FFFFFF`, `Laranja #FF7018`).
+
+---
+
 ## `[v0.52-alpha]` & `Steel Pact Tacz/SBW Tweaks v1.2.0` — 2026-12-27
 
 ### 🇺🇸 English
