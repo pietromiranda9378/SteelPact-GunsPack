@@ -37,6 +37,8 @@
     "TaczKillAmountMixin",
     "SbwKillMessageMixin",
     "SbwCrossHairMixin",
+    "EntityBulletRendererTracerMixin",
+    "AmmoParticleSpawnerMixin",
     "GunItemRendererWrapperMixin",
     "GunMuzzleCaptureMixin",
     "GunRefitScreenCreativeMixin",

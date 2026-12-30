@@ -3,22 +3,63 @@
     "maxstuff:ak63e": {
       "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
       "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
-      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" },
+      "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" }
     },
     "maxstuff:rpk_74": {
       "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
       "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
-      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" },
+      "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" }
     },
     "maxstuff:rpk_74m": {
       "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
       "eft:okp7dt": { "render": "maxstuff:sight_okp7_ak" },
-      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" },
+      "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" }
     },
     "suffuse:svd": {
       "eft:pso1": { "render": "maxstuff:scope_pso1_ak" },
-      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" }
+      "tacz:scope_retro_2x": { "render": "maxstuff:retro_2x_ak" },
+      "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" }
     },
+    "eft:ak74m": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak74n": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:akmn": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:akm_moe": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:aks74un": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:aks74um": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak101": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak102": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak103": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak104": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak105": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak107": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak108": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:ak109": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:svds": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:vss": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:asval": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:asval_mod4": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:sr3m": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:sr3m_n": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:vpo101": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "eft:vpo209": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:ak74m": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:ak107": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:ak108": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:ak109": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:ak9": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:ak_alpha": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:dragonuv_svdm": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:dragonuv_svds": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:saiga12": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "maxstuff:saiga9": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "suffuse:an94": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "suffuse:pp19": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "suffuse:pkp": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "tacz:rpk": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
+    "tacz:pkm": { "eft:sight_ekp_8_18": { "render": "eft:sight_ekp_8_02" } },
     "eft:m9130s": {
       "murasamet:scope_mosin_pu": { "render": "eft:puscope" }
     },
@@ -36,6 +77,21 @@
     }
   },
   "rules": [
+    {
+      "gun_type": "*",
+      "attachment": "tacz:sight_1p87",
+      "render": "rfp:1p87"
+    },
+    {
+      "gun_type": "*",
+      "attachment": "maxstuff:vuduu",
+      "render": "tacz:scope_vudu"
+    },
+    {
+      "gun_type": "*",
+      "attachment": "huinuo:leupoldhamr",
+      "render": "tacz:scope_hamr"
+    },
     {
       "gun_type": "pistol",
       "attachment": "huinuo:pk06",
@@ -61,15 +117,50 @@
       "attachment": "eft:okp7dt",
       "render": "tacz:sight_okp7",
       "exclude_guns": [
+        "eft:ak74m",
         "eft:ak74n",
         "eft:akmn",
+        "eft:akm_moe",
         "eft:aks74un",
+        "eft:aks74um",
+        "eft:ak101",
+        "eft:ak102",
+        "eft:ak103",
+        "eft:ak104",
+        "eft:ak105",
+        "eft:ak107",
+        "eft:ak108",
+        "eft:ak109",
         "eft:svds",
         "eft:vss",
+        "eft:asval",
+        "eft:asval_mod4",
+        "eft:sr3m",
+        "eft:sr3m_n",
+        "eft:vpo101",
+        "eft:vpo209",
         "maxstuff:ak63e",
+        "maxstuff:ak74m",
+        "maxstuff:ak107",
+        "maxstuff:ak108",
+        "maxstuff:ak109",
+        "maxstuff:ak9",
+        "maxstuff:ak_alpha",
+        "maxstuff:dragonuv_svdm",
+        "maxstuff:dragonuv_svds",
         "maxstuff:rpk_74",
         "maxstuff:rpk_74m",
-        "suffuse:svd"
+        "maxstuff:saiga12",
+        "maxstuff:saiga9",
+        "suffuse:svd",
+        "suffuse:an94",
+        "suffuse:pp19",
+        "suffuse:pkp",
+        "tacz:ak47",
+        "tacz:ak74m",
+        "tacz:rpk",
+        "tacz:svd",
+        "tacz:pkm"
       ]
     }
   ]

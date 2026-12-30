@@ -135,8 +135,8 @@ public final class TracerSettings {
     }
 
     public static TracerPattern getPattern(ItemStack gunStack) {
-        if (gunStack == null || gunStack.isEmpty() || !gunStack.hasTag()) return TracerPattern.EVERY_5;
-        return TracerPattern.byNameOrDefault(gunStack.getTag().getString(NBT_PATTERN), TracerPattern.EVERY_5);
+        if (gunStack == null || gunStack.isEmpty() || !gunStack.hasTag()) return TracerPattern.FULL_TRACER;
+        return TracerPattern.byNameOrDefault(gunStack.getTag().getString(NBT_PATTERN), TracerPattern.FULL_TRACER);
     }
 
     public static void setSettings(ItemStack gunStack, TracerColor color, TracerPattern pattern) {
