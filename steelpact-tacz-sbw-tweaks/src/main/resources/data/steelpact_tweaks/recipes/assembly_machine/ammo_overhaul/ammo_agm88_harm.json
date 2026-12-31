@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_agm88_harm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 16
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:ingots/polymer",
+      "count": 6
+    },
+    {
+      "ingredient": "hbm:semtex",
+      "count": 4
+    },
+    {
+      "ingredient": "hbm:circuit_controller",
+      "count": 1
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_agm88_harm",
+      "count": 1
+    }
+  ],
+  "duration": 380,
+  "power": 320,
+  "order": 92020
+}

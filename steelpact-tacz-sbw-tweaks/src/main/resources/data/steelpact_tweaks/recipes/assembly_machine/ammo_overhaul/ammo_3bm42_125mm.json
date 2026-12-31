@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_3bm42_125mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 16
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 12
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 1
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_3bm42_125mm",
+      "count": 4
+    }
+  ],
+  "duration": 220,
+  "power": 180,
+  "order": 92152
+}

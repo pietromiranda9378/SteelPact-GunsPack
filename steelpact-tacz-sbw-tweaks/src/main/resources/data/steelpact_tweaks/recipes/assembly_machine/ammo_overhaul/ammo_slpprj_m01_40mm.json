@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_slpprj_m01_40mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 14
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/tungsten",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_slpprj_m01_40mm",
+      "count": 2
+    }
+  ],
+  "duration": 180,
+  "power": 140,
+  "order": 92087
+}

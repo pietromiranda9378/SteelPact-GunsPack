@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_agm158_jassm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 24
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/polymer",
+      "count": 6
+    },
+    {
+      "ingredient": "hbm:semtex",
+      "count": 8
+    },
+    {
+      "ingredient": "hbm:circuit_controller",
+      "count": 2
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_agm158_jassm",
+      "count": 1
+    }
+  ],
+  "duration": 480,
+  "power": 320,
+  "order": 92116
+}

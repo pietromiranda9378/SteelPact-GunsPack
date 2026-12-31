@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_dbp87_58mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 5
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 6
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_dbp87_58mm",
+      "count": 2
+    }
+  ],
+  "duration": 120,
+  "power": 90,
+  "order": 92110
+}

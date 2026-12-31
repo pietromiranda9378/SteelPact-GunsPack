@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_dm12a1_120mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 16
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 4
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 2
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_dm12a1_120mm",
+      "count": 4
+    }
+  ],
+  "duration": 220,
+  "power": 180,
+  "order": 92155
+}

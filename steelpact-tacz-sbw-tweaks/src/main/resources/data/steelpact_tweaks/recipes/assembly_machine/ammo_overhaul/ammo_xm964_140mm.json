@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_xm964_140mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 22
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 14
+    },
+    {
+      "ingredient": "#c:ingots/tungsten",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_xm964_140mm",
+      "count": 4
+    }
+  ],
+  "duration": 220,
+  "power": 180,
+  "order": 92163
+}

@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_rbk500_cluster",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 20
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 13
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_rbk500_cluster",
+      "count": 1
+    }
+  ],
+  "duration": 242,
+  "power": 160,
+  "order": 92104
+}

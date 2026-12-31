@@ -45,6 +45,7 @@ public final class SteelPactTweaksClient {
         MinecraftForge.EVENT_BUS.addListener(SteelPactTweaksClient::onClientPlayerLogout);
         MinecraftForge.EVENT_BUS.addListener(MedicalItemClientHandler::onItemTooltip);
         MinecraftForge.EVENT_BUS.addListener(GunCaliberTooltipHandler::onItemTooltip);
+        MinecraftForge.EVENT_BUS.addListener(dev.steelpact.tweaks.ammo.VehicleAmmoTooltipHandler::onItemTooltip);
         MinecraftForge.EVENT_BUS.addListener(RealDeathHandler::onScreenRenderPost);
         MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onRenderOverlayPost);
         MinecraftForge.EVENT_BUS.addListener(VehicleBlackoutClient::onMovementInput);

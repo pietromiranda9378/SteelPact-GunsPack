@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_milan_atgm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/polymer",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 6
+    },
+    {
+      "ingredient": "hbm:semtex",
+      "count": 3
+    },
+    {
+      "ingredient": "hbm:circuit_advanced",
+      "count": 1
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_milan_atgm",
+      "count": 1
+    }
+  ],
+  "duration": 340,
+  "power": 260,
+  "order": 92046
+}

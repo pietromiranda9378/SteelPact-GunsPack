@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_type63_107mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/aluminium",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 6
+    },
+    {
+      "ingredient": "hbm:tnt_ntm",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 8
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_type63_107mm",
+      "count": 6
+    }
+  ],
+  "duration": 180,
+  "power": 140,
+  "order": 92120
+}

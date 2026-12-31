@@ -34,11 +34,15 @@ public final class SteelPactItems {
     public static final RegistryObject<dev.steelpact.tweaks.armorer.PresetBlueprintItem> PRESET_BLUEPRINT =
         ITEMS.register("preset_blueprint", dev.steelpact.tweaks.armorer.PresetBlueprintItem::new);
 
+    public static final RegistryObject<dev.steelpact.tweaks.manual.FieldManualItem> FIELD_MANUAL =
+        ITEMS.register("field_manual", dev.steelpact.tweaks.manual.FieldManualItem::new);
+
     public static final RegistryObject<CreativeModeTab> BALLISTIC_PLATES_TAB =
         CREATIVE_TABS.register("ballistic_plates", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.steelpact_tweaks.ballistic_plates"))
             .icon(() -> new ItemStack(PLATE_NIJ_4.get()))
             .displayItems((params, output) -> {
+                output.accept(FIELD_MANUAL.get());
                 output.accept(PLATE_NIJ_1.get());
                 output.accept(PLATE_NIJ_2A.get());
                 output.accept(PLATE_NIJ_2.get());

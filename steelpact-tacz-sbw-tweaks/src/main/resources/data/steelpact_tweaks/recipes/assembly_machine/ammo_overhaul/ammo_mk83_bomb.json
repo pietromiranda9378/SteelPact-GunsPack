@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_mk83_bomb",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 20
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 11
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_mk83_bomb",
+      "count": 1
+    }
+  ],
+  "duration": 243,
+  "power": 160,
+  "order": 92094
+}

@@ -44,6 +44,7 @@ public class SteelPactTweaksMod {
 
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         SteelPactItems.register(modBus);
+        dev.steelpact.tweaks.ammo.AmmoCatalogRegistry.ensureLoadedAndRegister(modBus);
         SteelPactSounds.register(modBus);
         modBus.addListener(EventPriority.LOWEST, this::onBuildCreativeTabContents);
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
@@ -113,6 +114,16 @@ public class SteelPactTweaksMod {
     private void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             TarkovHealthNet.sendServerConfig(player, TweaksCommonConfig.WEAPON_IMMERSION_SYSTEM.get());
+            // Grant the SteelPact Field Manual once on first spawn (survives respawns via persisted tag)
+            var persisted = player.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+            if (!persisted.getBoolean("steelpact_received_field_manual")) {
+                persisted.putBoolean("steelpact_received_field_manual", true);
+                player.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, persisted);
+                ItemStack manual = new ItemStack(SteelPactItems.FIELD_MANUAL.get());
+                if (!player.getInventory().add(manual)) {
+                    player.drop(manual, false);
+                }
+            }
         }
     }
 

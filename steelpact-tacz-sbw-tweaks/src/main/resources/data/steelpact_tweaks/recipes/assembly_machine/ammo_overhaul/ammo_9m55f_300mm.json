@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_9m55f_300mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/aluminium",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 18
+    },
+    {
+      "ingredient": "hbm:semtex",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 14
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_9m55f_300mm",
+      "count": 1
+    }
+  ],
+  "duration": 300,
+  "power": 220,
+  "order": 92132
+}

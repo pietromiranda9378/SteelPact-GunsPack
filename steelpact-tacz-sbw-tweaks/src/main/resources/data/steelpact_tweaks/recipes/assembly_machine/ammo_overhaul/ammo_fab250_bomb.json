@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_fab250_bomb",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 11
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 6
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_fab250_bomb",
+      "count": 1
+    }
+  ],
+  "duration": 223,
+  "power": 160,
+  "order": 92097
+}

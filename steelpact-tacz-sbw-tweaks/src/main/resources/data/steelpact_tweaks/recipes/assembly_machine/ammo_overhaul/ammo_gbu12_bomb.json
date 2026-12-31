@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_gbu12_bomb",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 18
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/aluminium",
+      "count": 4
+    },
+    {
+      "ingredient": "hbm:circuit_basic",
+      "count": 1
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_gbu12_bomb",
+      "count": 1
+    }
+  ],
+  "duration": 238,
+  "power": 240,
+  "order": 92091
+}

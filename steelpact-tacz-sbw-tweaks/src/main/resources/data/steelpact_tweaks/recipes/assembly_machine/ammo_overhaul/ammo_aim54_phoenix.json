@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_aim54_phoenix",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/aluminium",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 8
+    },
+    {
+      "ingredient": "hbm:semtex",
+      "count": 3
+    },
+    {
+      "ingredient": "hbm:circuit_controller",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 10
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_aim54_phoenix",
+      "count": 1
+    }
+  ],
+  "duration": 400,
+  "power": 320,
+  "order": 92013
+}

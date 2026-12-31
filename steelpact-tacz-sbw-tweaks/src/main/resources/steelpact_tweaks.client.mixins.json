@@ -17,6 +17,7 @@
     "LrFlashShieldMixin",
     "LrModItemsMixin",
     "OverhaulLimbSystemMixin",
+    "OverhaulArmorVestSlotMixin",
     "OverhaulLimbStateMixin",
     "OverhaulLrMedicalMixin",
     "OverhaulMedicalRev101Mixin",
@@ -28,6 +29,8 @@
     "EntityKineticBulletDoubleHurtMixin",
     "EntityKineticBulletTracerMixin",
     "BvpTaczCalibersMixin",
+    "BvpTankShellsTagMixin",
+    "AmmoConsumerBeltMixin",
     "OverhaulFreeAimConfigMixin",
     "OverhaulFreeAimShotRev18Mixin",
     "TaczAdditionsServerFreeAimMixin"

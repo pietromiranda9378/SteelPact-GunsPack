@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_l13a2_30mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 10
+    },
+    {
+      "ingredient": "hbm:powder_fire",
+      "count": 3
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_l13a2_30mm",
+      "count": 2
+    }
+  ],
+  "duration": 180,
+  "power": 140,
+  "order": 92085
+}

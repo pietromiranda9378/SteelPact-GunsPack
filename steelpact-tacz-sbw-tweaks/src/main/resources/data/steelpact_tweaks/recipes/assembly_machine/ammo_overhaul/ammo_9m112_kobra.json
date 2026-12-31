@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_9m112_kobra",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:ingots/polymer",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 2
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 2
+    },
+    {
+      "ingredient": "hbm:circuit_basic",
+      "count": 1
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_9m112_kobra",
+      "count": 1
+    }
+  ],
+  "duration": 250,
+  "power": 180,
+  "order": 92032
+}

@@ -1,5 +1,7 @@
 package dev.steelpact.tweaks.health;
 
+import dev.steelpact.tweaks.ammo.AmmoCatalogRegistry;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -78,12 +80,13 @@ public final class OverpressureHandler {
             double dist = vehicle.position().distanceTo(pos);
             double falloff = Math.max(0.15, 1.0 - (dist / (searchRadius + 1.0)));
 
-            // Scale HE overpressure by blast size:
-            // Small ~2.5-3.5 (30mm/40mm HE) -> ~14-24 per direct hit (needs rapid sequence)
-            // Medium ~4.0-6.0 (105-125mm HE / RPG) -> ~45-68
-            // Heavy >= 7.0 (207mm / artillery / heavy bomb) -> 105-150 (1-shot crew wipe)
+            // Scale HE/blast overpressure using real dimensionless pressureCoeff (y) when available
+            double yCoeff = resolveExplosionPressureCoeff(exp);
             float basePressure;
-            if (radius >= 7.0f) {
+            if (yCoeff > 0.0) {
+                // y = 0.20 (25mm HEI) -> ~12; y = 1.74 (3OF26) -> ~56; y = 3.12 (Kornet-HE) -> ~112; y = 4.90 (Mk82) -> ~185
+                basePressure = (float) (yCoeff * 32.0 + Math.max(0.0, yCoeff - 1.5) * 14.0);
+            } else if (radius >= 7.0f) {
                 basePressure = 115.0f + (radius - 7.0f) * 15.0f;
             } else if (radius >= 4.0f) {
                 basePressure = 35.0f + (radius - 4.0f) * 14.0f;
@@ -110,9 +113,12 @@ public final class OverpressureHandler {
         // Ignore light infantry small-arms bullets for tank overpressure
         if (cls.contains("kineticbullet") && speed < 1.5) return;
 
-        // AP / non-explosive heavy shells give smaller overpressure shock than HE
+        // Use real dimensionless pressureCoeff (y) from AmmoCatalogRegistry when present
+        double yCoeff = resolveProjectilePressureCoeff(proj);
         float apPressure = 0.0f;
-        if (cls.contains("cannon") || cls.contains("shell") || cls.contains("rocket") || cls.contains("missile")) {
+        if (yCoeff > 0.0) {
+            apPressure = (float) (yCoeff * 28.0);
+        } else if (cls.contains("cannon") || cls.contains("shell") || cls.contains("rocket") || cls.contains("missile")) {
             apPressure = 14.0f;
         } else if (cls.contains("superbwarfare") || cls.contains("berts_vehicle_pack")) {
             apPressure = 10.0f;
@@ -123,6 +129,34 @@ public final class OverpressureHandler {
         if (apPressure > 0.0f) {
             addVehicleOverpressure(target, apPressure);
         }
+    }
+
+    private static double resolveExplosionPressureCoeff(Explosion exp) {
+        if (exp == null) return 0.0;
+        Entity src = exp.getDirectSourceEntity();
+        double p = resolveProjectilePressureCoeff(src);
+        if (p > 0.0) return p;
+        return resolveProjectilePressureCoeff(exp.getIndirectSourceEntity());
+    }
+
+    private static double resolveProjectilePressureCoeff(Entity entity) {
+        if (entity == null) return 0.0;
+        CompoundTag data = entity.getPersistentData();
+        if (data.contains("SteelPactPressureY")) {
+            return Math.max(0.0, data.getDouble("SteelPactPressureY"));
+        }
+        String[] keys = {"BvpRound", "RoundId", "Profile", "BvpProfile"};
+        for (String k : keys) {
+            if (data.contains(k)) {
+                double y = AmmoCatalogRegistry.lookupPressureCoeff(data.getString(k));
+                if (y > 0.0) return y;
+            }
+        }
+        // Fallback: inspect entity type id / class name against known munitions
+        String typeId = entity.getType().toString();
+        double y = AmmoCatalogRegistry.lookupPressureCoeff(typeId);
+        if (y > 0.0) return y;
+        return AmmoCatalogRegistry.lookupPressureCoeff(entity.getClass().getSimpleName());
     }
 
     private static float estimateExplosionRadius(ExplosionEvent.Detonate event) {

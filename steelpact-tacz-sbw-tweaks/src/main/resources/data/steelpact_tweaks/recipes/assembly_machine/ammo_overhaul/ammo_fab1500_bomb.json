@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_fab1500_bomb",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 60
+    },
+    {
+      "ingredient": "hbm:semtex",
+      "count": 24
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_fab1500_bomb",
+      "count": 1
+    }
+  ],
+  "duration": 325,
+  "power": 160,
+  "order": 92096
+}

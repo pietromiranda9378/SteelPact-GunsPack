@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_hispano_20mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 10
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_hispano_20mm",
+      "count": 2
+    }
+  ],
+  "duration": 180,
+  "power": 140,
+  "order": 92069
+}

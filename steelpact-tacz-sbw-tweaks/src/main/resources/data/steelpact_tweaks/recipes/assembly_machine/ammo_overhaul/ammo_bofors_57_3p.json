@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_bofors_57_3p",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 14
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 12
+    },
+    {
+      "ingredient": "hbm:powder_fire",
+      "count": 6
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_bofors_57_3p",
+      "count": 2
+    }
+  ],
+  "duration": 180,
+  "power": 140,
+  "order": 92061
+}

@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_k13_aam",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 19
+    },
+    {
+      "ingredient": "hbm:c4",
+      "count": 18
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_k13_aam",
+      "count": 1
+    }
+  ],
+  "duration": 240,
+  "power": 160,
+  "order": 92101
+}

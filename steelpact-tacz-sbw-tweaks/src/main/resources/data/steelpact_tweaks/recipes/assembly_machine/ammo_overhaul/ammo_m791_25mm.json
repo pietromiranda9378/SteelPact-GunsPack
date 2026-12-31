@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_m791_25mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/tungsten",
+      "count": 5
+    },
+    {
+      "ingredient": "#c:ingots/titanium",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_m791_25mm",
+      "count": 2
+    }
+  ],
+  "duration": 180,
+  "power": 140,
+  "order": 92074
+}

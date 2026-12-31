@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_akan_132mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/lead",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_akan_132mm",
+      "count": 2
+    }
+  ],
+  "duration": 120,
+  "power": 90,
+  "order": 92107
+}

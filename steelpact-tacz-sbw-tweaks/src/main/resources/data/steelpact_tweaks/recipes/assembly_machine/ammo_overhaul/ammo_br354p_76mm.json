@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_br354p_76mm",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:dusts/any_smokeless",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:ingots/tungsten",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_br354p_76mm",
+      "count": 4
+    }
+  ],
+  "duration": 220,
+  "power": 180,
+  "order": 92142
+}

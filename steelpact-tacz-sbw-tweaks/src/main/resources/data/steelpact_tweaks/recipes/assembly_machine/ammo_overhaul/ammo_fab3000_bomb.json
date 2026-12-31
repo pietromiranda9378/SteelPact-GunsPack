@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "name": "sp.ammo_fab3000_bomb",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 96
+    },
+    {
+      "ingredient": "hbm:semtex",
+      "count": 32
+    }
+  ],
+  "output_items": [
+    {
+      "id": "steelpact_tweaks:ammo_fab3000_bomb",
+      "count": 1
+    }
+  ],
+  "duration": 456,
+  "power": 160,
+  "order": 92098
+}
