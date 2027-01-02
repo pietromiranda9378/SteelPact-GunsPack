@@ -79,6 +79,7 @@ public final class SteelPactTweaksClient {
     private static void onClientPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() != null && event.getEntity().level().isClientSide) {
             TweaksCommonConfig.setServerWeaponImmersionOverride(null);
+            MissileClientHandler.resetAllOnLogout();
         }
     }
 
@@ -97,7 +98,10 @@ public final class SteelPactTweaksClient {
             mc.setScreen(new TweaksConfigScreen(null));
         }
         while (openHealthKey != null && openHealthKey.consumeClick()) {
-            if (TarkovHealthHandler.isEnabled()) {
+            boolean sbwVehicleHConflict = openHealthKey.getKey().getValue() == GLFW.GLFW_KEY_H
+                && mc.player.getVehicle() != null
+                && mc.player.getVehicle().getClass().getName().startsWith("com.atsuishio.superbwarfare.");
+            if (!sbwVehicleHConflict && TarkovHealthHandler.isEnabled()) {
                 mc.setScreen(new TarkovHealthScreen());
             }
         }

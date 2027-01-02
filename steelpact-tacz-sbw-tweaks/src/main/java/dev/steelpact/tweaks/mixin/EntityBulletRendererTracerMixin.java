@@ -77,13 +77,13 @@ public abstract class EntityBulletRendererTracerMixin extends EntityRenderer<Ent
             return;
         }
 
-        double maxLen = Math.max(0.15, distFromOwner * 0.85);
-        double outerLen = Math.min(1.40 * speed, maxLen);
-        double coreLen = Math.min(1.05 * speed, maxLen);
+        double maxLen = Math.max(0.15, distFromOwner * 0.65);
+        double outerLen = Math.min(0.45 * speed, Math.min(5.0, maxLen));
+        double coreLen = Math.min(0.30 * speed, Math.min(3.2, maxLen));
 
-        float baseWidth = 0.0055F * bullet.getTracerSizeOverride() * (float) Math.max(1.0, Math.min(3.5, distFromOwner / 9.0));
-        float haloWidth = baseWidth * 1.10F;
-        float coreWidth = baseWidth * 0.48F;
+        float baseWidth = 0.022F * bullet.getTracerSizeOverride() * (float) Math.max(1.0, Math.min(2.6, distFromOwner / 16.0));
+        float haloWidth = baseWidth * 1.35F;
+        float coreWidth = baseWidth * 0.52F;
 
         float r = Mth.clamp(color[0], 0.0F, 1.0F);
         float g = Mth.clamp(color[1], 0.0F, 1.0F);

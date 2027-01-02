@@ -6,6 +6,7 @@ import com.tacz.guns.api.item.IGun;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -30,13 +31,17 @@ import java.util.Set;
 import java.util.UUID;
 
 public final class MissileClientHandler {
+    private static final int MANPADS_MAX_GRACE_TICKS = 14;
+    private static final double LOCK_HOLD_ANGLE_MULTIPLIER = 1.45;
+    private static final int AIRBORNE_MIN_CLEARANCE_BLOCKS = 2;
+
     private static UUID currentTargetUuid = null;
     private static String currentTargetName = "";
     private static double currentTargetDist = 0.0;
     private static int lockingTicks = 0;
+    private static int lostLockTicks = 0;
+    private static int lockSyncCounter = 0;
     private static boolean locked = false;
-    private static boolean lockSoundActive = false;
-    private static long lastLockedSoundTick = 0L;
     private static MissileSpec activeSpec = null;
 
     private static Method sbwFarVehiclesMethod;
@@ -47,9 +52,17 @@ public final class MissileClientHandler {
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
-        Player player = mc.player;
+        LocalPlayer player = mc.player;
         Level level = mc.level;
-        if (player == null || level == null || mc.isPaused()) return;
+        if (player == null || level == null || !player.isAlive()) {
+            resetLock(true);
+            TweaksManpadsSoundLoop.stopAll();
+            return;
+        }
+        if (mc.isPaused()) {
+            TweaksManpadsSoundLoop.stopAll();
+            return;
+        }
 
         ItemStack held = player.getMainHandItem();
         IGun iGun = IGun.getIGunOrNull(held);
@@ -57,49 +70,70 @@ public final class MissileClientHandler {
         activeSpec = spec;
 
         if (spec == null) {
-            resetLock();
+            resetLock(true);
+            TweaksManpadsSoundLoop.stopAll();
             return;
         }
 
         float aimProgress = IGunOperator.fromLivingEntity(player).getSynAimingProgress();
-        if (aimProgress < 0.7f) {
-            resetLock();
+        float minAim = (currentTargetUuid != null) ? 0.55f : 0.7f;
+        if (aimProgress < minAim) {
+            resetLock(true);
+            if (spec.isManpads()) {
+                TweaksManpadsSoundLoop.setStage(player, 0);
+            } else {
+                TweaksManpadsSoundLoop.stopAll();
+            }
             return;
         }
 
         Entity best = findBestTarget(player, level, spec);
         if (best == null) {
-            resetLock();
+            if (currentTargetUuid != null) {
+                lostLockTicks++;
+                if (lostLockTicks <= MANPADS_MAX_GRACE_TICKS) {
+                    if (spec.isManpads()) {
+                        TweaksManpadsSoundLoop.setStage(player, locked ? 2 : 1);
+                    }
+                    return;
+                }
+            }
+            resetLock(true);
+            if (spec.isManpads()) {
+                TweaksManpadsSoundLoop.setStage(player, 0);
+            }
             return;
         }
+
+        lostLockTicks = 0;
 
         if (currentTargetUuid == null || !currentTargetUuid.equals(best.getUUID())) {
             currentTargetUuid = best.getUUID();
             currentTargetName = best.getDisplayName().getString();
             lockingTicks = 0;
             locked = false;
-            lastLockedSoundTick = 0L;
+            lockSyncCounter = 0;
             MissileNet.sendLockTarget(null);
         }
 
         currentTargetDist = player.getEyePosition().distanceTo(best.getBoundingBox().getCenter());
         lockingTicks++;
 
-        if (lockingTicks == 2) {
-            lockSoundActive = true;
-            MissileNet.sendManpadsSound(1);
-        }
-
         if (lockingTicks >= spec.lockingTimeTicks()) {
             if (!locked) {
                 locked = true;
+                lockSyncCounter = 0;
+                MissileNet.sendLockTarget(currentTargetUuid);
+            } else if (++lockSyncCounter >= 10) {
+                lockSyncCounter = 0;
                 MissileNet.sendLockTarget(currentTargetUuid);
             }
-            long now = level.getGameTime();
-            if (now - lastLockedSoundTick >= 74L) {
-                lastLockedSoundTick = now;
-                lockSoundActive = true;
-                MissileNet.sendManpadsSound(2);
+            if (spec.isManpads()) {
+                TweaksManpadsSoundLoop.setStage(player, 2);
+            }
+        } else {
+            if (spec.isManpads()) {
+                TweaksManpadsSoundLoop.setStage(player, 1);
             }
         }
     }
@@ -121,6 +155,12 @@ public final class MissileClientHandler {
                 Component.literal("Sem travamento de alvo (LOCK REQUIRED)").withStyle(ChatFormatting.RED),
                 true
             );
+            return;
+        }
+
+        if (locked && currentTargetUuid != null) {
+            // Re-send target right on shot so the server always has it before projectile join.
+            MissileNet.sendLockTarget(currentTargetUuid);
         }
     }
 
@@ -128,7 +168,9 @@ public final class MissileClientHandler {
         if (activeSpec == null) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) return;
-        if (IGunOperator.fromLivingEntity(mc.player).getSynAimingProgress() < 0.7f) return;
+        float aimProgress = IGunOperator.fromLivingEntity(mc.player).getSynAimingProgress();
+        float minAim = (currentTargetUuid != null) ? 0.55f : 0.7f;
+        if (aimProgress < minAim) return;
 
         GuiGraphics gg = event.getGuiGraphics();
         int sw = mc.getWindow().getGuiScaledWidth();
@@ -157,19 +199,24 @@ public final class MissileClientHandler {
         }
     }
 
-    private static void resetLock() {
-        if (currentTargetUuid != null || locked || lockingTicks > 0) {
+    public static void resetAllOnLogout() {
+        resetLock(false);
+        TweaksManpadsSoundLoop.stopAll();
+        activeSpec = null;
+    }
+
+    private static void resetLock(boolean notifyServer) {
+        if (currentTargetUuid != null || locked || lockingTicks > 0 || lostLockTicks > 0) {
             currentTargetUuid = null;
             currentTargetName = "";
             currentTargetDist = 0.0;
             lockingTicks = 0;
+            lostLockTicks = 0;
+            lockSyncCounter = 0;
             locked = false;
-            lastLockedSoundTick = 0L;
-            MissileNet.sendLockTarget(null);
-        }
-        if (lockSoundActive) {
-            lockSoundActive = false;
-            MissileNet.sendManpadsSound(0);
+            if (notifyServer) {
+                MissileNet.sendLockTarget(null);
+            }
         }
     }
 
@@ -192,31 +239,66 @@ public final class MissileClientHandler {
             }
         }
 
+        // First try holding onto the currently locking/locked target with hysteresis angle.
+        if (currentTargetUuid != null) {
+            double holdAngle = spec.maxOffAxisAngleLockingDeg() * LOCK_HOLD_ANGLE_MULTIPLIER;
+            for (Entity e : candidates) {
+                if (!currentTargetUuid.equals(e.getUUID())) continue;
+                if (isValidTarget(player, level, spec, e, eye, look, maxDistSqr, holdAngle)) {
+                    return e;
+                }
+                break;
+            }
+        }
+
         Entity best = null;
         double bestAngle = spec.maxOffAxisAngleLockingDeg();
 
         for (Entity e : candidates) {
-            if (!e.isAlive() || e == player || e == player.getVehicle() || e.isSpectator()) continue;
-            if (e instanceof Projectile || e instanceof ItemEntity || e instanceof ExperienceOrb) continue;
-
-            Vec3 center = e.getBoundingBox().getCenter();
-            double d2 = eye.distanceToSqr(center);
-            if (d2 > maxDistSqr || d2 < 4.0) continue;
-
-            Vec3 dir = center.subtract(eye).normalize();
-            double dot = Math.max(-1.0, Math.min(1.0, look.dot(dir)));
-            double angle = Math.toDegrees(Math.acos(dot));
-            if (angle > bestAngle) continue;
-
-            if (spec.offTheGroundOnly() && !isAirborneTarget(level, e)) continue;
-
-            HitResult hit = level.clip(new ClipContext(eye, center, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-            if (hit.getType() == HitResult.Type.BLOCK) continue;
-
-            bestAngle = angle;
-            best = e;
+            if (!isValidTarget(player, level, spec, e, eye, look, maxDistSqr, bestAngle)) continue;
+            double angle = offAxisAngleDeg(eye, look, e.getBoundingBox().getCenter());
+            if (angle < bestAngle) {
+                bestAngle = angle;
+                best = e;
+            }
         }
         return best;
+    }
+
+    private static boolean isValidTarget(
+        Player player,
+        Level level,
+        MissileSpec spec,
+        Entity e,
+        Vec3 eye,
+        Vec3 look,
+        double maxDistSqr,
+        double maxAngleDeg
+    ) {
+        if (!e.isAlive() || e == player || e == player.getVehicle() || e.isSpectator()) return false;
+        if (e instanceof Projectile || e instanceof ItemEntity || e instanceof ExperienceOrb) return false;
+        if (isFlareDecoy(e)) return false;
+
+        Vec3 center = e.getBoundingBox().getCenter();
+        double d2 = eye.distanceToSqr(center);
+        if (d2 > maxDistSqr || d2 < 4.0) return false;
+
+        if (offAxisAngleDeg(eye, look, center) > maxAngleDeg) return false;
+        if (spec.offTheGroundOnly() && !isAirborneTarget(level, e)) return false;
+
+        HitResult hit = level.clip(new ClipContext(eye, center, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        return hit.getType() != HitResult.Type.BLOCK;
+    }
+
+    private static double offAxisAngleDeg(Vec3 eye, Vec3 look, Vec3 targetCenter) {
+        Vec3 dir = targetCenter.subtract(eye).normalize();
+        double dot = Math.max(-1.0, Math.min(1.0, look.dot(dir)));
+        return Math.toDegrees(Math.acos(dot));
+    }
+
+    private static boolean isFlareDecoy(Entity e) {
+        String name = e.getClass().getName();
+        return name.endsWith("FlareDecoyEntity") || name.contains("FlareDecoy");
     }
 
     private static Iterable<Entity> mcEntities(Level level) {
@@ -230,10 +312,9 @@ public final class MissileClientHandler {
         if (e.onGround() || e.isInWater()) return false;
         BlockPos pos = e.blockPosition();
         if (!level.isLoaded(pos)) {
-            // Far LOD entity in unloaded chunk: allow if it is above ground or a far vehicle copy
             return true;
         }
-        for (int dy = 1; dy <= 5; dy++) {
+        for (int dy = 1; dy <= AIRBORNE_MIN_CLEARANCE_BLOCKS; dy++) {
             if (!level.getBlockState(pos.below(dy)).isAir()) {
                 return false;
             }
@@ -241,7 +322,6 @@ public final class MissileClientHandler {
         return true;
     }
 
-    @SuppressWarnings("unchecked")
     private static List<Entity> getSbwFarVehicles() {
         if (!sbwFarVehiclesLookedUp) {
             sbwFarVehiclesLookedUp = true;

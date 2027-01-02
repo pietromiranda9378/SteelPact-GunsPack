@@ -132,15 +132,9 @@ public final class MissileNet {
                     }
                     case 1 -> {
                         tag.putInt(TAG_SOUND_STATE, 1);
-                        stopAllSoundsNearby(level, player.getX(), player.getY(), player.getZ());
-                        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                            SteelPactSounds.MANPADS_LOCKING_IN.get(), SoundSource.PLAYERS, 1.8F, 1.0F);
                     }
                     case 2 -> {
                         tag.putInt(TAG_SOUND_STATE, 2);
-                        stopAllSoundsNearby(level, player.getX(), player.getY(), player.getZ());
-                        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                            SteelPactSounds.MANPADS_READY_TO_FIRE.get(), SoundSource.PLAYERS, 1.8F, 1.0F);
                     }
                     default -> {}
                 }
