@@ -520,7 +520,7 @@ public final class TarkovHealthNet {
                     pkt.designation,
                     pkt.origin,
                     verified,
-                    dev.steelpact.tweaks.armor.SteelPactItems.PRESET_BLUEPRINT.get()
+                    dev.steelpact.tweaks.armorer.PresetBlueprintItem.resolveBlueprintItem()
                 );
                 if (!sender.getInventory().add(bp)) {
                     sender.drop(bp, false);
@@ -563,7 +563,7 @@ public final class TarkovHealthNet {
                     int tier = dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.getVehicleTier(pkt.targetId);
                     String origin = dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.getCountryLabel(pkt.targetId);
                     net.minecraft.world.item.ItemStack bp = dev.steelpact.tweaks.armorer.PresetBlueprintItem.createVehicleBlueprint(
-                        pkt.targetId, name, tier, origin, dev.steelpact.tweaks.armor.SteelPactItems.PRESET_BLUEPRINT.get()
+                        pkt.targetId, name, tier, origin, dev.steelpact.tweaks.armorer.PresetBlueprintItem.resolveBlueprintItem()
                     );
                     if (!sender.getInventory().add(bp)) {
                         sender.drop(bp, false);
@@ -575,7 +575,7 @@ public final class TarkovHealthNet {
                         .orElse(pkt.targetId.toString());
                     String origin = dev.steelpact.tweaks.armorer.BlueprintCatalogIndex.getCountryLabel(pkt.targetId);
                     net.minecraft.world.item.ItemStack bp = dev.steelpact.tweaks.armorer.PresetBlueprintItem.createBlueprint(
-                        pkt.targetId, name, "", origin, null, dev.steelpact.tweaks.armor.SteelPactItems.PRESET_BLUEPRINT.get()
+                        pkt.targetId, name, "", origin, null, dev.steelpact.tweaks.armorer.PresetBlueprintItem.resolveBlueprintItem()
                     );
                     if (!sender.getInventory().add(bp)) {
                         sender.drop(bp, false);

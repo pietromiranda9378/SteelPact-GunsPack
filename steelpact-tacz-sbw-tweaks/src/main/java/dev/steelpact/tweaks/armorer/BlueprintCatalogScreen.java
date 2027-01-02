@@ -44,7 +44,7 @@ public class BlueprintCatalogScreen extends Screen {
     private int catIndex = 0;
     private int blocIndex = 0;
     private int countryIndex = 0;
-    private int tierFilter = 0; // 0=Todos, 1..4=T1..T4
+    private int tierFilter = 0; // 0=Todos, 1..5=T1..T5
 
     private List<String> categories = List.of("Todos");
     private List<String> blocs = List.of("Todos");
@@ -52,6 +52,9 @@ public class BlueprintCatalogScreen extends Screen {
     private List<BlueprintCatalogIndex.CatalogEntry> filtered = List.of();
     private int selectedIndex = 0;
     private int scrollOffset = 0;
+    private int costScroll = 0;
+    private int lastSelectedCostIdx = -1;
+    private int costX, costY, costW, costH;
 
     private EditBox searchBox;
     private Button gunsTabBtn, vehTabBtn, catBtn, blocBtn, countryBtn, tierBtn;
@@ -136,7 +139,7 @@ public class BlueprintCatalogScreen extends Screen {
         }).bounds(bx, by, bw, 20).build();
         by += 32;
         tierBtn = Button.builder(Component.literal("Tier: Todos"), b -> {
-            tierFilter = (tierFilter + 1) % 5;
+            tierFilter = (tierFilter + 1) % 6;
             resetList();
         }).bounds(bx, by, bw, 20).build();
         by += 28;
@@ -167,7 +170,7 @@ public class BlueprintCatalogScreen extends Screen {
 
         issueBtn = Button.builder(Component.literal("EMITIR BLUEPRINT"), b -> issueSelected(false))
             .bounds(pbx, prevY + prevH - 46, pbw, 20).build();
-        workbenchBtn = Button.builder(Component.literal("BANCADA 3D"), b -> issueSelected(true))
+        workbenchBtn = Button.builder(Component.literal("EDITAR ARMAMENTO"), b -> issueSelected(true))
             .bounds(pbx, prevY + prevH - 24, pbw, 18).build();
         this.addRenderableWidget(issueBtn);
         this.addRenderableWidget(workbenchBtn);
@@ -186,6 +189,8 @@ public class BlueprintCatalogScreen extends Screen {
         this.tierFilter = 0;
         this.scrollOffset = 0;
         this.selectedIndex = 0;
+        this.costScroll = 0;
+        this.lastSelectedCostIdx = -1;
         rebuildFilterOptions();
         applyFilter();
         updateTabButtons();
@@ -200,6 +205,8 @@ public class BlueprintCatalogScreen extends Screen {
     private void resetList() {
         scrollOffset = 0;
         selectedIndex = 0;
+        costScroll = 0;
+        lastSelectedCostIdx = -1;
         applyFilter();
     }
 
@@ -267,19 +274,20 @@ public class BlueprintCatalogScreen extends Screen {
     private void issueSelected(boolean openWorkbench) {
         if (filtered.isEmpty() || selectedIndex < 0 || selectedIndex >= filtered.size()) return;
         BlueprintCatalogIndex.CatalogEntry e = filtered.get(selectedIndex);
-        TarkovHealthNet.CHANNEL.sendToServer(new TarkovHealthNet.IssueCatalogBlueprintPacket(e.isVehicle, e.id));
         Minecraft mc = Minecraft.getInstance();
+        if (openWorkbench && !e.isVehicle) {
+            ItemStack draftBp = PresetBlueprintItem.createBlueprint(
+                e.id, e.name, "", e.country, null, PresetBlueprintItem.resolveBlueprintItem()
+            );
+            mc.setScreen(new ArmorerWorkbenchScreen(draftBp));
+            return;
+        }
+        TarkovHealthNet.CHANNEL.sendToServer(new TarkovHealthNet.IssueCatalogBlueprintPacket(e.isVehicle, e.id));
         if (mc.player != null) {
             mc.player.displayClientMessage(
-                Component.literal("Planta emitida: " + e.name + " (gr\u00e1tis)").withStyle(ChatFormatting.AQUA),
+                Component.literal("Blueprint emitida: " + e.name + " (gr\u00e1tis)").withStyle(ChatFormatting.AQUA),
                 true
             );
-        }
-        if (openWorkbench && !e.isVehicle) {
-            ItemStack bp = PresetBlueprintItem.createBlueprint(
-                e.id, e.name, "", e.country, null, SteelPactItems.PRESET_BLUEPRINT.get()
-            );
-            mc.setScreen(new ArmorerWorkbenchScreen(bp));
         }
     }
 
@@ -326,6 +334,14 @@ public class BlueprintCatalogScreen extends Screen {
             int max = Math.max(0, filtered.size() - visible);
             scrollOffset = Mth.clamp(scrollOffset - (int) Math.signum(delta) * 2, 0, max);
             return true;
+        }
+        if (costW > 0 && costH > 0 && mouseX >= costX && mouseX <= costX + costW && mouseY >= costY && mouseY <= costY + costH) {
+            if (!filtered.isEmpty() && selectedIndex < filtered.size()) {
+                List<HbmRecipeCostBridge.MaterialCost> costs = HbmRecipeCostBridge.getCostsForEntry(filtered.get(selectedIndex));
+                int maxRow = HbmRecipeCostBridge.maxScrollRow(costs.size(), 2, costH);
+                costScroll = Mth.clamp(costScroll - (int) Math.signum(delta), 0, maxRow);
+                return true;
+            }
         }
         if (!vehicleTab && mouseX >= prevX && mouseX <= prevX + prevW && mouseY >= prevY && mouseY <= prevY + 140) {
             modelZoom = Mth.clamp(modelZoom + (float) delta * 0.12F, 0.5F, 2.2F);
@@ -388,7 +404,12 @@ public class BlueprintCatalogScreen extends Screen {
         gg.fill(prevX, prevY, prevX + prevW, prevY + prevH, 0xCC11161C);
         gg.renderOutline(prevX, prevY, prevW, prevH, 0xFF2D3748);
 
+        HbmRecipeCostBridge.MaterialCost hoveredCost = null;
         if (!filtered.isEmpty() && selectedIndex < filtered.size()) {
+            if (selectedIndex != lastSelectedCostIdx) {
+                lastSelectedCostIdx = selectedIndex;
+                costScroll = 0;
+            }
             BlueprintCatalogIndex.CatalogEntry e = filtered.get(selectedIndex);
             int boxTop = prevY + 26;
             int boxH = Math.max(66, Math.min(108, prevH - 140));
@@ -396,7 +417,7 @@ public class BlueprintCatalogScreen extends Screen {
             gg.renderOutline(prevX + 6, boxTop, prevW - 12, boxH, 0xFF2D3748);
 
             if (!e.isVehicle) {
-                render3DGun(gg, e.displayStack, prevX + prevW / 2.0F, boxTop + boxH / 2.0F, Math.min(prevW - 20, boxH));
+                render3DGun(gg, e.displayStack, prevX + 7, boxTop + 1, prevX + prevW - 7, boxTop + boxH - 1);
             } else {
                 renderVehicleIcon(gg, e.displayStack, prevX + prevW / 2, boxTop + boxH / 2);
             }
@@ -418,35 +439,73 @@ public class BlueprintCatalogScreen extends Screen {
             gg.drawString(this.font, trimLabel(e.statsLine2, maxC), prevX + 7, ty, 0xFFE2E8F0, false);
             ty += 12;
             gg.drawString(this.font, "Custo HBM (Assembly):", prevX + 7, ty, 0xFF4FD1C5, false);
-            ty += 10;
-            gg.drawString(this.font, trimLabel(e.costLine, maxC), prevX + 7, ty, 0xFFCBD5E1, false);
+            ty += 11;
+
+            costX = prevX + 6;
+            costY = ty;
+            costW = prevW - 12;
+            costH = Math.max(24, (prevY + prevH - 50) - costY);
+            gg.fill(costX, costY, costX + costW, costY + costH, 0x880B0F14);
+            gg.renderOutline(costX, costY, costW, costH, 0xFF232C38);
+
+            List<HbmRecipeCostBridge.MaterialCost> costs = HbmRecipeCostBridge.getCostsForEntry(e);
+            if (!costs.isEmpty()) {
+                hoveredCost = HbmRecipeCostBridge.renderMaterialGrid(
+                    gg, this.font, costs, costX + 2, costY + 2, costW - 4, costH - 4, 2, costScroll, false, mouseX, mouseY
+                );
+            } else {
+                gg.drawString(this.font, trimLabel(e.costLine, maxC), costX + 4, costY + 6, 0xFFCBD5E1, false);
+            }
         } else {
+            costW = 0;
+            costH = 0;
             gg.drawCenteredString(this.font, "Nenhum resultado", prevX + prevW / 2, prevY + 60, 0xFF8B949E);
         }
 
         super.render(gg, mouseX, mouseY, partialTick);
+
+        if (hoveredCost != null) {
+            gg.renderTooltip(
+                this.font,
+                Component.literal(hoveredCost.name() + " x" + hoveredCost.totalCount()),
+                mouseX,
+                mouseY
+            );
+        }
     }
 
-    private void render3DGun(GuiGraphics gg, ItemStack stack, float cx, float cy, int boxSize) {
+    private void render3DGun(GuiGraphics gg, ItemStack stack, int minX, int minY, int maxX, int maxY) {
         if (stack == null || stack.isEmpty()) return;
+        int innerW = maxX - minX;
+        int innerH = maxY - minY;
+        if (innerW <= 2 || innerH <= 2) return;
         Minecraft mc = Minecraft.getInstance();
-        float scale = boxSize * 0.72F * modelZoom;
+        float cx = minX + innerW / 2.0F;
+        float cy = minY + innerH / 2.0F;
+        float scale = Math.min(innerW * 0.44F, innerH * 0.68F) * modelZoom;
+
+        gg.flush();
+        gg.enableScissor(minX, minY, maxX, maxY);
         PoseStack ps = gg.pose();
         ps.pushPose();
-        ps.translate(cx, cy, 200.0F);
-        ps.scale(scale, -scale, scale);
-        ps.mulPose(Axis.XP.rotationDegrees(modelPitch));
-        ps.mulPose(Axis.YP.rotationDegrees(modelYaw));
+        try {
+            ps.translate(cx, cy, 200.0F);
+            ps.scale(scale, -scale, scale);
+            ps.mulPose(Axis.XP.rotationDegrees(modelPitch));
+            ps.mulPose(Axis.YP.rotationDegrees(modelYaw));
 
-        Lighting.setupFor3DItems();
-        RenderSystem.enableDepthTest();
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        mc.getItemRenderer().renderStatic(
-            stack, ItemDisplayContext.FIXED, 0x00F000F0, OverlayTexture.NO_OVERLAY, ps, buffers, mc.level, 0
-        );
-        buffers.endBatch();
-        Lighting.setupForFlatItems();
-        ps.popPose();
+            Lighting.setupFor3DItems();
+            RenderSystem.enableDepthTest();
+            MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+            mc.getItemRenderer().renderStatic(
+                stack, ItemDisplayContext.FIXED, 0x00F000F0, OverlayTexture.NO_OVERLAY, ps, buffers, mc.level, 0
+            );
+            buffers.endBatch();
+        } finally {
+            gg.disableScissor();
+            Lighting.setupForFlatItems();
+            ps.popPose();
+        }
     }
 
     private void renderVehicleIcon(GuiGraphics gg, ItemStack stack, int cx, int cy) {
@@ -464,7 +523,8 @@ public class BlueprintCatalogScreen extends Screen {
             case 1 -> 0xFF9AE6B4;
             case 2 -> 0xFF90CDF4;
             case 3 -> 0xFFFBD38D;
-            default -> 0xFFFEB2B2;
+            case 4 -> 0xFFFEB2B2;
+            default -> 0xFFD6BCFA;
         };
     }
 

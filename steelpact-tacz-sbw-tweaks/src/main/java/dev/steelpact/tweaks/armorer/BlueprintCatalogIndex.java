@@ -90,6 +90,41 @@ public final class BlueprintCatalogIndex {
     private static volatile Map<String, ItemStack> vehicleContainerMap;
     private static volatile Map<String, String> vehiclePackCategoryMap;
 
+    private static volatile boolean steelPactTierResolved;
+    private static volatile Method spResolveGunTierMethod;
+    private static volatile Method spResolveVehicleTierMethod;
+
+    private static void ensureSteelPactTierApi() {
+        if (steelPactTierResolved) return;
+        synchronized (BlueprintCatalogIndex.class) {
+            if (steelPactTierResolved) return;
+            try {
+                Class<?> cls = Class.forName("steelpact.common.stock.equipment.EquipmentManager");
+                spResolveGunTierMethod = cls.getMethod("resolveGunTier", String.class);
+                spResolveVehicleTierMethod = cls.getMethod("resolveVehicleTier", String.class);
+            } catch (Throwable ignored) {
+                spResolveGunTierMethod = null;
+                spResolveVehicleTierMethod = null;
+            }
+            steelPactTierResolved = true;
+        }
+    }
+
+    private static int lookupSteelPactTier(boolean vehicle, String idStr) {
+        if (idStr == null || idStr.isBlank()) return 0;
+        ensureSteelPactTierApi();
+        Method m = vehicle ? spResolveVehicleTierMethod : spResolveGunTierMethod;
+        if (m == null) return 0;
+        try {
+            Object res = m.invoke(null, idStr);
+            if (res instanceof Integer i && i >= 1 && i <= 5) {
+                return i;
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0;
+    }
+
     private BlueprintCatalogIndex() {
     }
 
@@ -98,6 +133,13 @@ public final class BlueprintCatalogIndex {
         cachedVehicles = null;
         vehicleContainerMap = null;
         vehiclePackCategoryMap = null;
+        try {
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> HbmRecipeCostBridge::clearCache
+            );
+        } catch (Throwable ignored) {
+        }
     }
 
     public static boolean isAllowedGun(ResourceLocation id) {
@@ -334,6 +376,8 @@ public final class BlueprintCatalogIndex {
     }
 
     public static int classifyGunTier(String idStr, String type) {
+        int spTier = lookupSteelPactTier(false, idStr);
+        if (spTier >= 1 && spTier <= 5) return spTier;
         String p = idStr.toLowerCase(Locale.ROOT);
         if (containsAny(p, "javelin", "igla", "stinger", "fim92", "fgm172", "fgm148", "kornet", "konkurs", "metis", "nlaw", "tow", "starstreak")) return 3;
         if (containsAny(p, "awp", "awm", "m82", "barrett", "bfg", "ak50", "m200", "cheytac", "ntw", "ptrs", "ptrd", "dvl", "t5000", "sv98", "ax50", "m95", "vssk", "m107")) return 3;
@@ -379,6 +423,8 @@ public final class BlueprintCatalogIndex {
     }
 
     private static int classifyVehicleTier(String idStr, String cat) {
+        int spTier = lookupSteelPactTier(true, idStr);
+        if (spTier >= 1 && spTier <= 5) return spTier;
         String p = idStr.toLowerCase(Locale.ROOT);
         if ("Helic\u00f3ptero".equals(cat) || "Avi\u00e3o".equals(cat)) return 4;
         if (containsAny(p, "m1a", "m_1a", "abrams", "t_90", "t90", "t_80u", "t80u", "t80bvm", "t_14", "t14", "t15", "leopard_2", "leo2a6", "challenger", "leclerc", "merkava_mk4", "k2a1", "k1a1", "type_10", "type_90", "ztz_99", "ztz99", "vt_4", "vt5", "altay", "kf51", "bradley", "bmp2m", "bmp3m", "bmd_3", "bmd_4", "bmpt", "puma", "cv90", "boxer", "namer", "tunguska", "avenger", "lav_ad", "himars", "2s19", "pzh_2000", "qn_506", "bumerang")) return 3;

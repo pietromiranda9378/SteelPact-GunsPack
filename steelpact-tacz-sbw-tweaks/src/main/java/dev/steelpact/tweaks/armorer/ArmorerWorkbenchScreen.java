@@ -92,11 +92,14 @@ public class ArmorerWorkbenchScreen extends Screen {
 
     // Layout bounds
     private int vpX, vpY, vpW, vpH;
+    private int costX, costY, costW, costH;
+    private int costScroll = 0;
+    private List<HbmRecipeCostBridge.MaterialCost> currentCosts = List.of();
     private int panelX, panelY, panelW, panelH;
 
     public ArmorerWorkbenchScreen(ItemStack sourceStack) {
-        super(Component.literal("Bancada de Armeiro — SteelPact"));
-        if (sourceStack.getItem() == SteelPactItems.PRESET_BLUEPRINT.get()) {
+        super(Component.literal("Editar Armamento \u2014 SteelPact"));
+        if (PresetBlueprintItem.isAnyBlueprint(sourceStack)) {
             this.gunId = PresetBlueprintItem.getGunId(sourceStack);
             this.baseName = PresetBlueprintItem.getBaseName(sourceStack).isBlank()
                 ? (this.gunId != null ? this.gunId.toString() : "Desconhecida")
@@ -179,6 +182,26 @@ public class ArmorerWorkbenchScreen extends Screen {
             }
         }
         previewStack = gun;
+        refreshCostList();
+    }
+
+    private void refreshCostList() {
+        if (gunId == null) {
+            currentCosts = List.of();
+            return;
+        }
+        Map<String, String> rawAtts = new java.util.LinkedHashMap<>();
+        for (Map.Entry<AttachmentType, ResourceLocation> e : selectedAttachments.entrySet()) {
+            if (e.getKey() != null && e.getKey() != AttachmentType.NONE && e.getValue() != null) {
+                rawAtts.put(e.getKey().name(), e.getValue().toString());
+            }
+        }
+        currentCosts = HbmRecipeCostBridge.getGunCosts(gunId.toString(), rawAtts);
+        int cols = Math.max(3, (Math.max(costW, 200) - 10) / 72);
+        int maxRow = HbmRecipeCostBridge.maxScrollRow(currentCosts.size(), cols, Math.max(20, costH - 16));
+        if (costScroll > maxRow) {
+            costScroll = maxRow;
+        }
     }
 
     @Override
@@ -193,7 +216,12 @@ public class ArmorerWorkbenchScreen extends Screen {
         vpX = pad;
         vpY = 30;
         vpW = panelX - pad * 2;
-        vpH = this.height - 92;
+        costH = Math.min(64, Math.max(48, this.height / 5));
+        vpH = Math.max(84, (this.height - 92) - costH - 4);
+        costX = vpX;
+        costY = vpY + vpH + 4;
+        costW = vpW;
+        refreshCostList();
 
         int barY = this.height - 52;
         int fieldW = Math.max(110, (this.width - 280) / 2);
@@ -213,7 +241,7 @@ public class ArmorerWorkbenchScreen extends Screen {
         originBox.setHint(Component.literal("Ex.: Rep. de Valéria").withStyle(ChatFormatting.DARK_GRAY));
         addRenderableWidget(originBox);
 
-        addRenderableWidget(Button.builder(Component.literal("Gerar Blueprint de Preset"), b -> generateBlueprint())
+        addRenderableWidget(Button.builder(Component.literal("Emitir Blueprint"), b -> generateBlueprint())
             .bounds(this.width - pad - 165, barY + 12, 165, 22)
             .build());
 
@@ -247,7 +275,7 @@ public class ArmorerWorkbenchScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
             mc.player.displayClientMessage(
-                Component.literal("Blueprint de Preset gerado" + (des.isBlank() ? "!" : ": " + des + "!"))
+                Component.literal("Blueprint emitida" + (des.isBlank() ? "!" : ": " + des + "!"))
                     .withStyle(ChatFormatting.GREEN),
                 true
             );
@@ -311,6 +339,12 @@ public class ArmorerWorkbenchScreen extends Screen {
             modelZoom = Mth.clamp(modelZoom + (float) delta * 0.12F, 0.5F, 2.2F);
             return true;
         }
+        if (mouseX >= costX && mouseX <= costX + costW && mouseY >= costY && mouseY <= costY + costH) {
+            int cols = Math.max(3, (costW - 10) / 72);
+            int maxRow = HbmRecipeCostBridge.maxScrollRow(currentCosts.size(), cols, Math.max(20, costH - 16));
+            costScroll = Mth.clamp(costScroll - (int) Math.signum(delta), 0, maxRow);
+            return true;
+        }
         int listY = panelY + 136;
         if (mouseX >= panelX && mouseX <= panelX + panelW && mouseY >= listY && mouseY <= panelY + panelH) {
             AttachmentType type = SLOT_TYPES[activeSlotIndex];
@@ -333,13 +367,30 @@ public class ArmorerWorkbenchScreen extends Screen {
         // Top bar
         gg.fill(0, 0, this.width, 24, 0xCC11161C);
         gg.fill(0, 23, this.width, 24, 0xFF3E8E7E);
-        gg.drawString(this.font, "\u2692 BANCADA DE ARMEIRO \u2014 " + baseName, 12, 8, 0xFFE6EDF3, false);
+        gg.drawString(this.font, "\u2692 EDITAR ARMAMENTO \u2014 " + baseName, 12, 8, 0xFFE6EDF3, false);
 
         // 3D Viewport
         gg.fill(vpX, vpY, vpX + vpW, vpY + vpH, 0xAA0D1117);
         gg.renderOutline(vpX, vpY, vpW, vpH, 0xFF2D3748);
-        gg.drawString(this.font, "Arraste para girar 360\u00b0 | Scroll = zoom", vpX + 8, vpY + vpH - 14, 0xFF8B949E, false);
         render3DGun(gg, vpX + vpW / 2.0F, vpY + vpH / 2.0F);
+        gg.drawString(this.font, "Arraste para girar 360\u00b0 | Scroll = zoom", vpX + 8, vpY + vpH - 14, 0xFF8B949E, false);
+
+        // Live HBM Assembly production cost panel below 3D viewport
+        gg.fill(costX, costY, costX + costW, costY + costH, 0xCC0D1117);
+        gg.renderOutline(costX, costY, costW, costH, 0xFF2D3748);
+        gg.drawString(this.font, "CUSTO DE PRODU\u00c7\u00c3O (HBM ASSEMBLY)", costX + 6, costY + 4, 0xFF4FD1C5, false);
+        String attStatus = selectedAttachments.isEmpty()
+            ? "Configura\u00e7\u00e3o base"
+            : ("+" + selectedAttachments.size() + " acess\u00f3rio(s)");
+        int attStatusColor = selectedAttachments.isEmpty() ? 0xFF8B949E : 0xFF68D391;
+        gg.drawString(this.font, attStatus, costX + costW - this.font.width(attStatus) - 6, costY + 4, attStatusColor, false);
+
+        int cols = Math.max(3, (costW - 10) / 72);
+        HbmRecipeCostBridge.MaterialCost hoveredCost = HbmRecipeCostBridge.renderMaterialGrid(
+            gg, this.font, currentCosts,
+            costX + 4, costY + 15, costW - 8, costH - 18,
+            cols, costScroll, true, mouseX, mouseY
+        );
 
         // Right panel: Stats + Attachments
         gg.fill(panelX, panelY, panelX + panelW, panelY + panelH, 0xCC11161C);
@@ -356,26 +407,46 @@ public class ArmorerWorkbenchScreen extends Screen {
         gg.drawString(this.font, "Origem / Fac\u00e7\u00e3o:", 12 + fieldW + 10, barY + 4, 0xFF9FB1C1, false);
 
         super.render(gg, mouseX, mouseY, partialTick);
+
+        if (hoveredCost != null) {
+            List<Component> lines = new ArrayList<>();
+            lines.add(Component.literal(hoveredCost.name()).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
+            lines.add(Component.literal("Base da arma: x" + hoveredCost.baseCount()).withStyle(ChatFormatting.GRAY));
+            if (hoveredCost.deltaCount() > 0) {
+                lines.add(Component.literal("Acess\u00f3rios: +" + hoveredCost.deltaCount()).withStyle(ChatFormatting.GREEN));
+            }
+            lines.add(Component.literal("Total na Assembly: x" + hoveredCost.totalCount()).withStyle(ChatFormatting.AQUA));
+            gg.renderComponentTooltip(this.font, lines, mouseX, mouseY);
+        }
     }
 
     private void render3DGun(GuiGraphics gg, float cx, float cy) {
         if (previewStack.isEmpty()) {
             return;
         }
+        int minX = vpX + 1;
+        int minY = vpY + 1;
+        int maxX = vpX + vpW - 1;
+        int maxY = vpY + vpH - 1;
+        if (maxX <= minX || maxY <= minY) {
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
-        float scale = Math.min(vpW, vpH) * 0.62F * modelZoom;
+        float scale = Math.min(vpW * 0.36F, vpH * 0.56F) * modelZoom;
 
+        gg.flush();
+        gg.enableScissor(minX, minY, maxX, maxY);
         PoseStack ps = gg.pose();
         ps.pushPose();
-        ps.translate(cx, cy, 200.0F);
-        ps.scale(scale, -scale, scale);
-        ps.mulPose(Axis.XP.rotationDegrees(modelPitch));
-        ps.mulPose(Axis.YP.rotationDegrees(modelYaw));
-
-        Lighting.setupForEntityInInventory();
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         HostAttachmentVariantManager.pushHostGun(previewStack);
         try {
+            ps.translate(cx, cy, 200.0F);
+            ps.scale(scale, -scale, scale);
+            ps.mulPose(Axis.XP.rotationDegrees(modelPitch));
+            ps.mulPose(Axis.YP.rotationDegrees(modelYaw));
+
+            Lighting.setupForEntityInInventory();
+            MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
             mc.getItemRenderer().renderStatic(
                 previewStack,
                 ItemDisplayContext.FIXED,
@@ -389,10 +460,11 @@ public class ArmorerWorkbenchScreen extends Screen {
             buffers.endBatch();
         } finally {
             HostAttachmentVariantManager.popHostGun();
+            gg.disableScissor();
+            Lighting.setupFor3DItems();
+            ps.popPose();
+            RenderSystem.enableDepthTest();
         }
-        Lighting.setupFor3DItems();
-        ps.popPose();
-        RenderSystem.enableDepthTest();
     }
 
     private void renderStats(GuiGraphics gg, int x, int y) {

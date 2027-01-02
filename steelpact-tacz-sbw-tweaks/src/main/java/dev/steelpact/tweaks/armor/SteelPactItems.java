@@ -49,7 +49,6 @@ public final class SteelPactItems {
                 output.accept(PLATE_NIJ_3A.get());
                 output.accept(PLATE_NIJ_3.get());
                 output.accept(PLATE_NIJ_4.get());
-                output.accept(PRESET_BLUEPRINT.get());
             })
             .build());
 

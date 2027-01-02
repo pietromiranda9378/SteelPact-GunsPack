@@ -48,7 +48,7 @@ public final class ArmorerWorkbenchHandler {
         }
         ItemStack held = event.getEntity().getMainHandItem();
         boolean validGun = !held.isEmpty() && IGun.getIGunOrNull(held) != null;
-        boolean validBp = !held.isEmpty() && held.getItem() == SteelPactItems.PRESET_BLUEPRINT.get()
+        boolean validBp = PresetBlueprintItem.isAnyBlueprint(held)
             && PresetBlueprintItem.getGunId(held) != null;
 
         event.setCanceled(true);
@@ -56,10 +56,10 @@ public final class ArmorerWorkbenchHandler {
 
         if (!validGun && !validBp) {
             if (!event.getLevel().isClientSide()) {
-                String msg = (!held.isEmpty() && held.getItem() == SteelPactItems.PRESET_BLUEPRINT.get()
+                String msg = (PresetBlueprintItem.isAnyBlueprint(held)
                     && PresetBlueprintItem.isVehicleBlueprint(held))
                     ? "Plantas de ve\u00edculos v\u00e3o direto na Assembly Machine do HBM."
-                    : "Segure uma arma TaCZ ou planta de arma para abrir a Bancada de Armeiro.";
+                    : "Segure uma arma TaCZ ou blueprint de arma para Editar Armamento.";
                 event.getEntity().displayClientMessage(
                     Component.literal(msg).withStyle(ChatFormatting.YELLOW),
                     true

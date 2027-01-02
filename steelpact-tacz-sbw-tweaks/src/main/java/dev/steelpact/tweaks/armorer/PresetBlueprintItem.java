@@ -6,14 +6,17 @@ import com.tacz.guns.api.item.attachment.AttachmentType;
 import com.tacz.guns.api.item.builder.AttachmentItemBuilder;
 import com.tacz.guns.api.item.builder.GunItemBuilder;
 import dev.steelpact.tweaks.WeaponDesignationHandler;
+import dev.steelpact.tweaks.armor.SteelPactItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
@@ -42,8 +45,34 @@ public class PresetBlueprintItem extends Item {
     public static final String NBT_ORIGIN = "Origin";
     public static final String NBT_ATTACHMENTS = "Attachments";
 
+    public static final ResourceLocation HBM_BLUEPRINT_ID = new ResourceLocation("hbm", "steelpact_blueprint");
+
     public PresetBlueprintItem() {
         super(new Item.Properties().stacksTo(1));
+    }
+
+    /**
+     * Resolves the native HBM {@code hbm:steelpact_blueprint} item when HBM is present,
+     * falling back to the legacy {@code steelpact_tweaks:preset_blueprint} item otherwise.
+     */
+    public static Item resolveBlueprintItem() {
+        Item hbmItem = ForgeRegistries.ITEMS.getValue(HBM_BLUEPRINT_ID);
+        if (hbmItem != null && hbmItem != Items.AIR) {
+            return hbmItem;
+        }
+        return SteelPactItems.PRESET_BLUEPRINT.get();
+    }
+
+    /** Returns true for either native {@code hbm:steelpact_blueprint} or legacy {@code steelpact_tweaks:preset_blueprint}. */
+    public static boolean isAnyBlueprint(@Nullable ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        if (stack.getItem() == SteelPactItems.PRESET_BLUEPRINT.get()) {
+            return true;
+        }
+        ResourceLocation key = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return HBM_BLUEPRINT_ID.equals(key);
     }
 
     public static ItemStack createBlueprint(ResourceLocation gunId,
@@ -86,7 +115,7 @@ public class PresetBlueprintItem extends Item {
         CompoundTag tag = stack.getOrCreateTag();
         tag.putString(NBT_KIND, KIND_VEHICLE);
         tag.putString(NBT_VEHICLE_ID, vehicleId.toString());
-        tag.putInt(NBT_TIER, Math.max(1, Math.min(4, tier)));
+        tag.putInt(NBT_TIER, Math.max(1, Math.min(5, tier)));
         if (baseName != null && !baseName.isBlank()) {
             tag.putString(NBT_BASE_NAME, baseName.trim());
         }
@@ -272,6 +301,6 @@ public class PresetBlueprintItem extends Item {
         } else {
             tooltip.add(Component.literal("Attachments: " + atts.size() + " instalado(s)").withStyle(ChatFormatting.YELLOW));
         }
-        tooltip.add(Component.literal("Bancada 3D (customizar) ou Assembly Machine (HBM).").withStyle(ChatFormatting.DARK_AQUA));
+        tooltip.add(Component.literal("Editar Armamento (Bancada) ou Assembly Machine (HBM).").withStyle(ChatFormatting.DARK_AQUA));
     }
 }
